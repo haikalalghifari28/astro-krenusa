@@ -1,0 +1,28 @@
+---
+interface Props {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+}
+
+const { eyebrow, title, subtitle } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-[#382d26] py-28 lg:py-36">
+  <div class="relative mx-auto max-w-7xl px-6 text-center text-white">
+
+    <span class="font-semibold uppercase tracking-[0.3em] text-sm md:text-md lg:text-lg text-orange-500">
+      {eyebrow}
+    </span>
+
+    <h1 class="mt-6 text-2xl font-bold md:text-4xl lg:text-[40px]">
+      <Fragment set:html={title} />
+    </h1>
+
+    <p class="mx-auto mt-8 w-[80%] md:max-w-2xl text-sm leading-relaxed md:text-base lg:text-lg text-white/80">
+      {subtitle}
+    </p>
+
+  </div>
+
+</section>

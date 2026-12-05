@@ -1,0 +1,117 @@
+---
+interface StatItem {
+  target: number;
+  label: string;
+}
+
+interface Props {
+  items: readonly StatItem[];
+}
+
+const { items } = Astro.props;
+---
+
+<section id="statistics" class="relative overflow-hidden bg-slate-50">
+
+  <!-- Content -->
+  <div class="relative z-10 mx-auto max-w-7xl px-6 pb-18 lg:px-12 lg:pb-24">
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-center text-orange-500 lg:grid-cols-4">
+
+      {
+        items.map((stat) => (
+          <article>
+            <div
+              class="counter text-3xl md:text-4xl lg:text-5xl font-bold"
+              data-target={stat.target}
+            >
+              0
+            </div>
+
+            <p class="mt-4 text-lg md:text-xl lg:text-2xl text-orange-500">
+              {stat.label}
+            </p>
+          </article>
+        ))
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const counters = document.querySelectorAll(".counter");
+
+  let started = false;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+
+      entries.forEach((entry) => {
+
+        if (entry.isIntersecting && !started) {
+
+          started = true;
+
+          counters.forEach((counter) => {
+
+            const target = Number(
+              counter.getAttribute("data-target")
+            );
+
+            let current = 0;
+
+            const increment =
+              target / 80;
+
+            const updateCounter = () => {
+
+              current += increment;
+
+              if (current < target) {
+
+                counter.textContent =
+                  Math.floor(current) + "+";
+
+                requestAnimationFrame(
+                  updateCounter
+                );
+
+              } else {
+
+                counter.textContent =
+                  target + "+";
+
+              }
+
+            };
+
+            updateCounter();
+
+          });
+
+        }
+
+      });
+
+    },
+    {
+      threshold: 0.4,
+    }
+  );
+
+  const section =
+    document.getElementById(
+      "statistics"
+    );
+
+  if (section) {
+    observer.observe(section);
+  }
+
+});
+</script>

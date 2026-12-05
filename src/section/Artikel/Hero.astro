@@ -1,0 +1,31 @@
+---
+interface Props {
+  badge: string;
+  heading: string;
+  subtitle: string;
+}
+
+const { badge, heading, subtitle } = Astro.props;
+---
+
+<section class="relative overflow-hidden bg-linear-to-br from-amber-950 via-stone-900 to-black py-20 lg:py-26">
+
+  <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,.15),transparent_40%)]"></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 text-center">
+
+    <span class="inline-flex rounded-full border border-white/20 px-5 py-2 text-sm font-medium text-orange-400">
+      {badge}
+    </span>
+
+    <h1 class="mx-auto mt-8 max-w-4xl text-2xl font-bold leading-tight text-white md:text-3xl lg:text-[40px]">
+      {heading}
+    </h1>
+
+    <p class="mx-auto mt-8 max-w-3xl text-md md:text-lg leading-relaxed text-slate-300">
+      <Fragment set:html={subtitle} />
+    </p>
+
+  </div>
+
+</section>
