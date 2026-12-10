@@ -1,47 +1,149 @@
 ---
-import HeroImage from "../../images/sampul1.webp";
+import HeroImage from "../../images/tes.jpg";
 const { title, subtitle, ctaLabel } = Astro.props;
 ---
 
-<section class="relative h-screen overflow-hidden">
-
-  <!-- Background Image -->
-  <img
-    src={HeroImage.src}
-    alt=""
-    class="absolute inset-0 h-full w-full object-cover"
-  />
-  <div class="absolute inset-0 bg-black/70"></div>
-
-  <!-- Content -->
-  <div
-    class="relative z-10 flex h-full items-center justify-center"
+<section class="hero relative isolate overflow-hidden">
+  <!-- Corak abstrak: bentuk organik + garis mengalir -->
+  <svg
+    class="pointer-events-none absolute inset-0 h-full w-full"
+    viewBox="0 0 1440 600"
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+    aria-hidden="true"
   >
-    <div class="mx-auto max-w-5xl px-6 text-center text-white">
+    <!-- Bentuk organik lembut -->
+    <path
+      d="M860 -20 C 1000 140, 1200 70, 1460 210 L1460 -20 Z"
+      fill="#e0f2fe"
+    />
+    <path
+      d="M-20 620 C 140 470, 340 560, 520 620 Z"
+      fill="#e0f2fe"
+    />
+    <path
+      d="M1100 620 C 1230 520, 1360 560, 1460 480 L1460 620 Z"
+      fill="#f0f9ff"
+    />
 
-      <h1 class="text-[27px] font-bold leading-tight md:text-5xl lg:text-6xl">
+    <!-- Garis mengalir -->
+    <g stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round">
+      <path d="M-60 465 C 220 340, 440 570, 740 445 S 1240 290, 1500 420" opacity=".4" />
+      <path d="M-60 500 C 240 380, 460 600, 760 480 S 1260 330, 1500 460" opacity=".28" />
+      <path d="M-60 140 C 180 220, 380 40, 640 120 S 1040 230, 1500 90" opacity=".35" />
+      <path d="M-60 100 C 160 180, 360 0, 620 80 S 1020 190, 1500 50" opacity=".22" />
+    </g>
+
+    <!-- Aksen: satu garis tebal -->
+    <path
+      d="M-60 560 C 260 470, 520 600, 820 520 S 1260 430, 1500 500"
+      stroke="#0ea5e9"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".35"
+    />
+  </svg>
+
+  <div
+    class="mx-auto grid min-h-svh max-w-7xl items-center gap-10 px-6 pb-14 pt-28 md:pt-32 lg:grid-cols-12 lg:gap-12 lg:pb-20"
+  >
+    <!-- Kolom teks -->
+    <div class="lg:col-span-7">
+      <h1
+        class="font-extrabold leading-[1.12] tracking-tight text-[#14202E] text-2xl lg:text-5xl"
+      >
         <Fragment set:html={title} />
       </h1>
 
-      <p class="mx-auto mt-8 max-w-3xl text-sm leading-relaxed text-white/90 md:text-xl">
+      <p
+        class="mt-6 max-w-xl border-l-4 border-sky-500 pl-4 text-sm leading-relaxed text-[#3B4857] md:mt-8 md:text-lg"
+      >
         {subtitle}
       </p>
+    </div>
 
-      <div class="mt-10">
-        <a
-          href="https://wa.me/6281376928398"
-          target="_blank"
-          class="inline-flex items-center gap-2 rounded-full bg-green-600 px-6 py-2 md:px-7 md:py-3 text-xs md:text-lg font-bold tracking-wide text-white transition hover:bg-green-700"
+    <!-- Kolom visual -->
+    <div class="lg:col-span-5">
+      <div class="collage relative mx-auto w-full max-w-md pb-12 sm:max-w-lg lg:max-w-none lg:pb-16">
+        <!-- Blok biru di belakang foto utama -->
+        <div
+          class="offset-block absolute right-0 top-0 h-[88%] w-[80%] translate-x-3 -translate-y-3 bg-(--brand-500) sm:translate-x-4 sm:-translate-y-4"
+          aria-hidden="true"
         >
-         <!-- WhatsApp icon SVG -->
-          <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/>
-          </svg>
-          {ctaLabel}
-        </a>
-      </div>
+        </div>
 
+        <!-- Foto utama -->
+        <figure class="photo-main relative ml-auto aspect-4/5 w-[82%] overflow-hidden bg-(--brand-900)">
+          <img
+            src={HeroImage.src}
+            width={HeroImage.width}
+            height={HeroImage.height}
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+            class="absolute inset-0 h-full w-full object-cover"
+          />
+          <figcaption
+            class="absolute bottom-0 right-0 bg-(--brand-900) px-4 py-2 text-xs font-semibold text-white sm:text-sm"
+          >
+            Krenusa
+          </figcaption>
+        </figure>
+
+        <!-- Foto kedua: menimpa pojok kiri bawah -->
+        <figure class="photo-second absolute bottom-0 left-0 aspect-4/3 w-[60%] bg-(--brand-100) p-1.5 sm:p-2">
+          <div class="relative h-full w-full overflow-hidden bg-(--brand-900)">
+            <img
+              src={HeroImage.src}
+              width={HeroImage.width}
+              height={HeroImage.height}
+              loading="eager"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+            <!-- <figcaption
+              class="absolute bottom-0 left-0 bg-(--brand-700) px-2.5 py-1 text-[11px] font-semibold text-white sm:px-3 sm:text-xs"
+            >
+              Krenusa
+            </figcaption> -->
+          </div>
+        </figure>
+      </div>
     </div>
   </div>
-
 </section>
+
+<style>
+  .hero {
+    background-color: #fcfcfc;
+  }
+
+  /* Sudut dipotong seperti chamfer pelat baja */
+  .photo-main {
+    clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%);
+  }
+
+  .photo-second {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+  }
+
+  /* Satu gerakan saat halaman dimuat: blok biru terbuka dari bawah */
+  .offset-block {
+    animation: reveal-up 0.8s cubic-bezier(0.22, 0.8, 0.3, 1) 0.15s both;
+  }
+
+  @keyframes reveal-up {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .offset-block {
+      animation: none;
+    }
+  }
+</style>

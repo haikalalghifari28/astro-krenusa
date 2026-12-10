@@ -1,5 +1,7 @@
+
 ---
 import AboutImage from "../../images/sampul2.webp";
+import AboutImage2 from "../../images/sampul1.webp";
 
 interface Props {
   heading: string;
@@ -8,6 +10,8 @@ interface Props {
   cardDescription: string;
   readMore: string;
   readMoreHref: string;
+  imageAlt?: string;
+  imageAlt2?: string;
 }
 
 const {
@@ -17,93 +21,142 @@ const {
   cardDescription,
   readMore,
   readMoreHref,
+  imageAlt = "Tim PT Kreasi Nusantara Perkasa saat pekerjaan perkuatan struktur bangunan",
+  imageAlt2 = "Detail pekerjaan perkuatan struktur beton",
 } = Astro.props;
 ---
 
-<section
-  id="about-company"
-  class="relative overflow-hidden bg-white py-10 lg:py-16"
->
+<section id="about-company" class="relative overflow-hidden bg-white py-12 lg:py-20">
 
-  <!-- Background Top Shape -->
-  <div class="absolute left-0 top-0 h-80 w-full bg-[#382d26]">
-    <svg
-      class="absolute bottom-0 left-0 w-full"
-      viewBox="0 0 1440 120"
-      preserveAspectRatio="none"
-    >
-      <path
-        fill="#ffff"
-        d="M0,40 C480,140 960,140 1440,40 L1440,120 L0,120 Z"
-      />
-    </svg>
-  </div>
+  <!-- Corak abstrak: bentuk organik + garis mengalir -->
+  <svg
+    class="pointer-events-none absolute inset-0 h-full w-full"
+    viewBox="0 0 1440 600"
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+    aria-hidden="true"
+  >
+    <!-- Bentuk organik lembut -->
+    <path
+      d="M860 -20 C 1000 140, 1200 70, 1460 210 L1460 -20 Z"
+      fill="#e0f2fe"
+    />
+    <path
+      d="M-20 620 C 140 470, 340 560, 520 620 Z"
+      fill="#e0f2fe"
+    />
+    <path
+      d="M1100 620 C 1230 520, 1360 560, 1460 480 L1460 620 Z"
+      fill="#f0f9ff"
+    />
+
+    <!-- Garis mengalir -->
+    <g stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round">
+      <!-- <path d="M-60 430 C 200 300, 420 540, 720 410 S 1220 250, 1500 380" opacity=".55" /> -->
+      <path d="M-60 465 C 220 340, 440 570, 740 445 S 1240 290, 1500 420" opacity=".4" />
+      <!-- <path d="M-60 500 C 240 380, 460 600, 760 480 S 1260 330, 1500 460" opacity=".28" /> -->
+      <!-- <path d="M-60 140 C 180 220, 380 40, 640 120 S 1040 230, 1500 90" opacity=".35" /> -->
+      <!-- <path d="M-60 100 C 160 180, 360 0, 620 80 S 1020 190, 1500 50" opacity=".22" /> -->
+    </g>
+
+    <!-- Aksen: satu garis tebal -->
+    <path
+      d="M-60 560 C 260 470, 520 600, 820 520 S 1260 430, 1500 500"
+      stroke="#0ea5e9"
+      stroke-width="3"
+      stroke-linecap="round"
+      opacity=".35"
+    />
+  </svg>
 
   <div class="relative z-10 mx-auto max-w-7xl px-6 lg:px-12">
-    <!-- Heading -->
-    <article class="mx-auto max-w-4xl text-center">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
 
-      <h2 class="text-2xl font-bold leading-tight text-white md:text-[42px]">
-        <Fragment set:html={heading} />
-      </h2>
-
-      <p class="mt-6 text-md md:text-xl leading-relaxed text-slate-200">
-        <Fragment set:html={headingSubtitle} />
-      </p>
-
-    </article>
-
-    <!-- Content -->
-    <div class="relative mt-20 md:mt-30 grid items-center gap-12 lg:grid-cols-12">
-      <!-- CARD -->
-      <article
-        class="relative z-20 bg-white p-8 shadow-xl lg:col-span-5 lg:-mr-24 lg:p-12"
-        data-aos="fade-right"
-      >
-
-        <h3 class="text-xl md:text-3xl font-bold text-amber-950">
+      <!-- TEKS -->
+      <div class="lg:order-2 lg:col-span-6" data-aos="fade-left">
+        <p
+          class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-sky-600 ring-1 ring-sky-200"
+        >
           {cardTitle}
-        </h3>
-
-        <p class="mt-6 text-sm md:text-lg leading-relaxed text-slate-600">
-          {cardDescription}
         </p>
 
-        <a 
+        <h2
+          class="mt-5 text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-3xl lg:text-4"
+        >
+          <Fragment set:html={heading} />
+        </h2>
+
+        <p class="mt-4 text-sm font-medium leading-relaxed text-sky-600 md:text-base lg:text-lg">
+          <Fragment set:html={headingSubtitle} />
+        </p>
+
+        <div class="mt-6 border-l-4 border-sky-500 pl-4 md:pl-5">
+          <p class="text-xs leading-relaxed text-slate-600 md:text-base">
+            {cardDescription}
+          </p>
+        </div>
+
+        <a
           href={readMoreHref}
-          class="text-sm md:text-lg mt-8 inline-flex items-center gap-3 font-bold uppercase tracking-wide text-orange-500 transition hover:text-orange-600"
+          class="group mt-8 inline-flex items-center gap-3 rounded-full bg-sky-600 md:py-1.5 pl-6 pr-1.5 text-xs font-bold text-white shadow-lg shadow-sky-500/30 transition hover:bg-sky-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
         >
           {readMore}
-
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            class="h-5 w-5"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
+          <span
+            class="flex h-9 w-9 items-center justify-center rounded-full bg-white text-sky-600 transition group-hover:translate-x-0.5"
           >
-            <path
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
+            <svg
+              class="h-4 w-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              aria-hidden="true"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2.5"
+                d="M5 12h14m-6-6 6 6-6 6"
+              />
+            </svg>
+          </span>
         </a>
+      </div>
 
-      </article>
+      <!-- FOTO: dua foto bertumpuk, foto kecil keluar di kiri -->
+      <div class="lg:order-1 lg:col-span-6" data-aos="fade-right">
+        <div class="relative mx-auto w-full max-w-70 sm:max-w-85 lg:max-w-100">
 
-      <!-- IMAGE -->
-      <div class="lg:col-span-7" data-aos="fade-left">
-        <img
-          src={AboutImage.src}
-          alt="Professional engineering team discussing project plans"
-          class="h-full w-full object-cover shadow-2xl"
-        />
+          <!-- Foto utama -->
+          <div class="relative ml-auto aspect-690/978 w-[85%] overflow-hidden bg-sky-100">
+            <img
+              src={AboutImage.src}
+              width={AboutImage.width}
+              height={AboutImage.height}
+              alt={imageAlt}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+
+          <!-- Foto kecil -->
+          <div
+            class="absolute left-0 top-[26%] aspect-292/475 w-[36%] overflow-hidden bg-sky-100 ring-4 ring-white"
+          >
+            <img
+              src={AboutImage2.src}
+              width={AboutImage2.width}
+              height={AboutImage2.height}
+              alt={imageAlt2}
+              loading="lazy"
+              decoding="async"
+              class="absolute inset-0 h-full w-full object-cover"
+            />
+          </div>
+
+        </div>
       </div>
 
     </div>
-
   </div>
-
 </section>

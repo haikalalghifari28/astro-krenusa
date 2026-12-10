@@ -18,7 +18,7 @@ export function useTranslations(lang: keyof typeof ui) {
 // untuk dictionary per-halaman (home.ts, about.ts, dll)
 export function usePageTranslations<T extends Record<string, any>>(
   dictionary: T,
-  lang: keyof T
+  lang: keyof T,
 ) {
   return dictionary[lang] ?? dictionary[defaultLang as keyof T];
 }
@@ -63,3 +63,5 @@ export function getHreflangAlternates(url: URL, routeKey: RouteKey | null) {
     { hreflang: "x-default", href: idUrl },
   ];
 }
+
+export { getRelativeLocaleUrl };

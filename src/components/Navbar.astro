@@ -1,7 +1,7 @@
 ---
-import Logo from "../images/logo.png";
+import Logo from "../images/logo-krenusa.png";
 import { getLangFromUrl, useTranslations, getLocalizedPath, getRouteKeyFromPath } from '../i18n/utils';
-import { getRelativeLocaleUrl } from 'astro:i18n';
+import { getRelativeLocaleUrl } from '../i18n/utils';
 import benderaIndonesia from '../images/indonesia.png';
 import benderaInggris from '../images/amerika.svg';
 
@@ -37,145 +37,125 @@ const layanan = [
 >
     <div class="mx-auto flex h-20 max-w-7xl items-center justify-between px-5 lg:px-12">
 
-        <!-- MOBILE LOGO -->
-        <a href="/" class="lg:hidden">
-            <img src={Logo.src} alt="Logo" class="h-12" />
+        <!-- LOGO (satu untuk mobile & desktop, selalu di kiri) -->
+        <a href={getRelativeLocaleUrl(lang, '/')} class="shrink-0">
+            <img src={Logo.src} alt="Logo" class="h-12 w-auto lg:h-14" />
         </a>
 
-        <!-- DESKTOP LEFT -->
-        <nav class="hidden lg:flex items-center gap-12">
-            <a href={getRelativeLocaleUrl(lang, '/')} class="nav-link nav-hover text-sm font-semibold tracking-wide">
-                {t('nav.beranda')}
-            </a>
+        <!-- DESKTOP: menu + bahasa di kanan -->
+        <div class="hidden items-center gap-6 lg:flex xl:gap-8">
 
-            <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'about'))}
-                class="nav-link nav-hover text-sm font-semibold tracking-wide">
-                {t('nav.tentang')}
-            </a>
-            <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'projects'))}
-                class="nav-link nav-hover text-sm font-semibold tracking-wide">
-                {t('nav.proyek')}
-            </a>
+            <nav class="flex items-center gap-6 xl:gap-8">
+                <a href={getRelativeLocaleUrl(lang, '/')} class="nav-link nav-hover text-black text-sm font-semibold tracking-wide">
+                    {t('nav.beranda')}
+                </a>
 
-            <!-- DROPDOWN -->
-            <div class="group relative">
+                <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'about'))}
+                    class="nav-link nav-hover text-black text-sm font-semibold tracking-wide">
+                    {t('nav.tentang')}
+                </a>
 
-                <button
-                    class="nav-link nav-hover flex items-center gap-2 text-sm font-semibold tracking-wide"
-                >
-                    {t('nav.layanan')}
+                <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'projects'))}
+                    class="nav-link nav-hover text-black text-sm font-semibold tracking-wide">
+                    {t('nav.proyek')}
+                </a>
 
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        class="h-4 w-4 transition duration-300 group-hover:rotate-180"
-                        fill="none"
-                        viewBox="0 0 24 24"
-                        stroke="currentColor"
+                <!-- DROPDOWN -->
+                <div class="group relative">
+
+                    <button
+                        class="nav-link nav-hover flex items-center gap-2 text-black text-sm font-semibold tracking-wide"
+                        aria-haspopup="true"
                     >
-                        <path
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                            stroke-width="2"
-                            d="M19 9l-7 7-7-7"
-                        />
-                    </svg>
-                </button>
+                        {t('nav.layanan')}
 
-                <!-- Dropdown -->
-                <div
-                    class="invisible
-                    absolute
-                    top-full
-                    left-0
-                    mt-5
-                    w-72
-                    rounded-2xl
-                    bg-white
-                    p-3
-                    opacity-0
-                    shadow-xl
-                    transition-all
-                    duration-300
-                    translate-y-2
-                    group-hover:visible
-                    group-hover:translate-y-0
-                    group-hover:opacity-100
-                "
-                >
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            class="h-4 w-4 transition duration-300 group-hover:rotate-180 group-focus-within:rotate-180"
+                            fill="none"
+                            viewBox="0 0 24 24"
+                            stroke="currentColor"
+                        >
+                            <path
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                                stroke-width="2"
+                                d="M19 9l-7 7-7-7"
+                            />
+                        </svg>
+                    </button>
 
-                    {
-                        layanan.map((item) => (
-                            <a 
-                                href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, item.routeKey))}
-                                class="block rounded-xl px-4 py-3 text-slate-700 hover:bg-slate-100"
-                            >
-                                {t(item.key)}
-                            </a>
-                        ))
-                    }
+                    <!-- Dropdown (pt-5 menjaga hover tidak putus di celah) -->
+                    <div
+                        class="invisible absolute left-0 top-full translate-y-2 pt-5 opacity-0 transition-all duration-300 group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100"
+                    >
+                        <div class="w-72 rounded-2xl bg-white p-3 shadow-xl">
+                            {
+                                layanan.map((item) => (
+                                    <a
+                                        href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, item.routeKey))}
+                                        class="block rounded-xl px-4 py-3 text-slate-700 hover:bg-slate-100"
+                                    >
+                                        {t(item.key)}
+                                    </a>
+                                ))
+                            }
+                        </div>
+                    </div>
 
                 </div>
 
-            </div>
-        </nav>
+                <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'clients'))}
+                    class="nav-link nav-hover text-black text-sm font-semibold tracking-wide">
+                    {t('nav.klien')}
+                </a>
 
-        <!-- DESKTOP LOGO -->
-        <a
-            href="/"
-            class="absolute left-1/2 hidden -translate-x-1/2 lg:block"
-        >
-            <img
-                src={Logo.src}
-                alt="Logo"
-                class="h-16"
-            />
-        </a>
+                <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'contact'))}
+                    class="nav-link nav-hover text-black text-sm font-semibold tracking-wide">
+                    {t('nav.kontak')}
+                </a>
 
-        <!-- DESKTOP RIGHT -->
-        <nav class="hidden lg:flex items-center gap-14">
+                <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'articles'))}
+                    class="nav-link nav-hover text-black text-sm font-semibold tracking-wide">
+                    {t('nav.artikel')}
+                </a>
+            </nav>
 
-            <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'clients'))}
-                class="nav-link nav-hover text-sm font-semibold tracking-wide">
-                 {t('nav.klien')}
-            </a>
+            <!-- Pemisah -->
+            <span class="h-6 w-px bg-slate-300" aria-hidden="true"></span>
 
-            <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'contact'))}
-                class="nav-link nav-hover text-sm font-semibold tracking-wide">
-                {t('nav.kontak')}
-            </a>
-
-            <a href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'articles'))}
-                class="nav-link nav-hover text-sm font-semibold tracking-wide">
-                  {t('nav.artikel')}
-            </a>
-            
             <!-- TOMBOL GANTI BAHASA -->
             <div class="flex items-center gap-2 text-sm font-semibold bilingual">
-        
+
                 <a href={routeKey
                         ? getRelativeLocaleUrl('id', getLocalizedPath('id', routeKey))
                         : getRelativeLocaleUrl('id', pathWithoutLang)}
-                    class={`bilingual ${lang === 'id' ? 'text-white' : 'text-white/50 hover:text-white'}`}
+                    class={`bilingual transition ${lang === 'id' ? '' : 'opacity-50 hover:opacity-100'}`}
+                    aria-label="Bahasa Indonesia"
                 >
-                    <img src={benderaIndonesia.src} alt="Logo" class="h-4" />
+                    <img src={benderaIndonesia.src} alt="Bahasa Indonesia" class="h-4" />
                 </a>
-                <span class="text-white/40">/</span>
-                
+                <span class="text-slate-400">/</span>
+
                 <a href={routeKey
                         ? getRelativeLocaleUrl('en', getLocalizedPath('en', routeKey))
                         : getRelativeLocaleUrl('en', pathWithoutLang)}
-                    class={`bilingual ${lang === 'en' ? 'text-white' : 'text-white/50 hover:text-white'}`}
+                    class={`bilingual transition ${lang === 'en' ? '' : 'opacity-50 hover:opacity-100'}`}
+                    aria-label="English"
                 >
-                    <img src={benderaInggris.src} alt="Logo" class="h-4" />
+                    <img src={benderaInggris.src} alt="English" class="h-4" />
                 </a>
             </div>
 
-        </nav>
+        </div>
 
-        <!-- MOBILE BUTTON -->
+        <!-- MOBILE BUTTON (selalu biru) -->
         <button
             id="menu-btn"
-            class="lg:hidden text-white"
+            class="-mr-2 p-2 text-sky-500 lg:hidden"
+            aria-label="Menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
         >
 
             <svg
@@ -201,7 +181,7 @@ const layanan = [
     <!-- MOBILE MENU -->
     <div
         id="mobile-menu"
-        class="hidden border-t border-slate-200 bg-white lg:hidden"
+        class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
     >
 
         <nav class="flex flex-col py-4">
@@ -218,17 +198,17 @@ const layanan = [
             }
 
             <!-- Tombol Ganti Bahasa -->
-            <div class="flex items-center gap-2 text-sm font-semibold">
-        
+            <div class="mt-2 flex items-center gap-3 border-t border-slate-100 px-6 pt-4 text-sm font-semibold">
+
                 <a href={getRelativeLocaleUrl('id', pathWithoutLang)}
-                class={lang === 'id' ? 'text-white' : 'text-white/50 hover:text-white bilingual'}
+                    class={lang === 'id' ? 'text-sky-500' : 'text-slate-400 hover:text-sky-500'}
                 >
                     ID
                 </a>
-                <span class="text-white/40">/</span>
-                
+                <span class="text-slate-300">/</span>
+
                 <a href={getRelativeLocaleUrl('en', pathWithoutLang)}
-                    class={lang === 'en' ? 'text-white' : 'text-white/50 hover:text-white bilingual'}
+                    class={lang === 'en' ? 'text-sky-500' : 'text-slate-400 hover:text-sky-500'}
                 >
                     EN
                 </a>
@@ -251,7 +231,7 @@ const layanan = [
         bottom: -8px;
         width: 0;
         height: 2px;
-        background: #92400e;
+        background: #dd0101;
         transition: width .3s ease;
     }
 
@@ -301,20 +281,16 @@ document.addEventListener("DOMContentLoaded", () => {
             document
                 .querySelectorAll(".nav-link")
                 .forEach((el) => {
-                    el.classList.remove("text-white");
-                    el.classList.add("text-slate-800");
+                    el.classList.remove("text-black");
+                    el.classList.add("text-sky-500");
                 });
 
             document
                 .querySelectorAll(".bilingual")
                 .forEach((el) => {
-                    el.classList.remove("text-white");
-                    el.classList.add("text-slate-800");
+                    el.classList.remove("text-black");
+                    el.classList.add("text-sky-500");
                 });
-                
-
-            menuBtn.classList.remove("text-white");
-            menuBtn.classList.add("text-slate-800");
 
         } else {
 
@@ -330,19 +306,16 @@ document.addEventListener("DOMContentLoaded", () => {
             document
                 .querySelectorAll(".nav-link")
                 .forEach((el) => {
-                    el.classList.remove("text-slate-800");
-                    el.classList.add("text-white");
+                    el.classList.remove("text-sky-500");
+                    el.classList.add("text-black");
                 });
 
             document
                 .querySelectorAll(".bilingual")
                 .forEach((el) => {
-                    el.classList.remove("text-slate-800");
-                    el.classList.add("text-white");
+                    el.classList.remove("text-sky-500");
+                    el.classList.add("text-black");
                 });
-
-            menuBtn.classList.remove("text-slate-800");
-            menuBtn.classList.add("text-white");
         }
     }
 
@@ -371,7 +344,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
     window.addEventListener(
         "scroll",
-        updateNavbar
+        updateNavbar,
+        { passive: true }
     );
 
     menuBtn.addEventListener("click", () => {
@@ -380,6 +354,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const isOpen =
             !mobileMenu.classList.contains("hidden");
+
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
 
         updateIcon(isOpen);
 

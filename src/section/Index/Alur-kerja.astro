@@ -1,0 +1,112 @@
+---
+interface WorkflowStep {
+  step: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  eyebrow: string;
+  heading: string;
+  subtitle: string;
+  steps: readonly WorkflowStep[];
+}
+
+const { eyebrow, heading, subtitle, steps } = Astro.props;
+const lastIndex = steps.length - 1;
+---
+
+<section class="bg-white py-12 lg:py-20">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+
+    <!-- Heading -->
+    <header class="grid items-end gap-5 lg:grid-cols-12 lg:gap-12" data-aos="fade-up">
+      <div class="lg:col-span-7">
+        <p
+          class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-sky-600 ring-1 ring-sky-200"
+        >
+          {eyebrow}
+        </p>
+        <h2
+          class="mt-5 text-xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-3xl lg:text-[34px]"
+        >
+          {heading}
+        </h2>
+      </div>
+
+      <p
+        class="border-l-4 border-sky-500 pl-4 text-sm leading-relaxed text-slate-600 md:text-base lg:col-span-5"
+      >
+        {subtitle}
+      </p>
+    </header>
+
+    <!-- Langkah: timeline vertikal di mobile, kartu bertangga di desktop -->
+    <ol
+      class="mt-10 grid gap-8 lg:mt-14 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))] lg:gap-5"
+      style={`--cols:${steps.length}`}
+    >
+      {
+        steps.map((item, i) => {
+          const isLast = i === lastIndex;
+          return (
+            <li
+              class="relative pl-14 lg:mt-[calc(var(--i)*2rem)] lg:pl-0"
+              style={`--i:${i}`}
+              data-aos="fade-up"
+              data-aos-delay={i * 100}
+            >
+              {!isLast && (
+                <span
+                  class="absolute -bottom-8 left-5 top-11 w-0.5 bg-sky-200 lg:hidden"
+                  aria-hidden="true"
+                />
+              )}
+              <span
+                class="absolute left-0 top-0 flex h-10 w-10 items-center justify-center bg-sky-500 text-sm font-bold text-white lg:hidden"
+                aria-hidden="true"
+              >
+                {item.step}
+              </span>
+
+              <div
+                class={`lg:h-full lg:p-6 lg:transition lg:duration-300 ${
+                  isLast
+                    ? "lg:bg-linear-to-br lg:from-sky-600 lg:to-sky-700 lg:text-white"
+                    : "lg:bg-white lg:ring-1 lg:ring-sky-100 lg:hover:-translate-y-1 lg:hover:shadow-xl lg:hover:shadow-sky-500/10 lg:hover:ring-sky-500"
+                }`}
+              >
+                {/* Desktop: nomor besar + garis */}
+                <div class="hidden items-center gap-4 lg:flex" aria-hidden="true">
+                  <span
+                    class={`text-4xl font-extrabold leading-none ${isLast ? "text-white" : "text-sky-500"}`}
+                  >
+                    {item.step}
+                  </span>
+                  <span class={`h-px flex-1 ${isLast ? "bg-white/40" : "bg-sky-200"}`} />
+                </div>
+
+                <h3
+                  class={`pt-1.5 text-base font-bold md:text-lg lg:mt-5 lg:pt-0 ${
+                    isLast ? "text-slate-900 lg:text-white" : "text-slate-900"
+                  }`}
+                >
+                  {item.title}
+                </h3>
+
+                <p
+                  class={`mt-2 text-xs md:text-sm leading-relaxed ${
+                    isLast ? "text-slate-600 lg:text-white" : "text-slate-600"
+                  }`}
+                >
+                  {item.description}
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ol>
+
+  </div>
+</section>

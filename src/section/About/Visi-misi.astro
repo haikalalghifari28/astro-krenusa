@@ -8,6 +8,9 @@ interface Props {
   misiLabel: string;
   misiTitle: string;
   misiDescription: string;
+  komitmenLabel: string;
+  komitmenTitle: string;
+  komitmenDescription: string;
 }
 
 const {
@@ -17,65 +20,106 @@ const {
   misiLabel,
   misiTitle,
   misiDescription,
+  komitmenLabel,
+  komitmenTitle,
+  komitmenDescription,
 } = Astro.props;
 ---
 
-<section class="bg-[#382d26] py-10 md:py-24 text-amber-950">
-  <div class="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2">
-
-    <!-- VISI -->
+<section class="relative overflow-hidden bg-slate-50 py-14 lg:py-24">
+  <div class="relative mx-auto grid max-w-7xl gap-4 px-6 sm:gap-5 lg:grid-cols-12 lg:gap-6 lg:px-12">
+    
+    <!-- VISI: Ikon dan Teks dibuat berdekatan, sisa ruang diisi dekorasi -->
     <article
-      class="rounded-3xl bg-slate-100 p-10 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+      class="visi relative flex flex-col justify-start gap-8 overflow-hidden bg-linear-to-br from-sky-600 to-sky-800 p-8 text-white shadow-xl shadow-sky-900/10 lg:col-span-5 lg:row-span-2 lg:p-12"
       data-aos="fade-right"
-      data-aos-duration="1000"
     >
-      <div class="flex items-start justify-between">
-        <div>
-          <span class="text-orange-400 font-bold text-sm md:text-lg lg:text-xl">
+      <!-- Ikon Utama -->
+      <div class="relative z-10 flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-white text-sky-600 shadow-lg shadow-sky-950/20">
+        <Icon name="heroicons:eye" class="h-7 w-7" />
+      </div>
+
+      <!-- Konten Teks -->
+      <div class="relative z-10 mt-2">
+        <div class="flex items-center gap-3">
+          <span class="h-px w-8 bg-sky-300/70" aria-hidden="true"></span>
+          <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-200">
             {visiLabel}
-          </span>
-
-          <h2 class="mt-4 text-xl md:text-2xl lg:text-3xl font-bold">
-            {visiTitle}
-          </h2>
+          </p>
         </div>
 
-        <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-2xl bg-orange-500">
-          <Icon name="heroicons:eye" class="h-5 w-5 md:h-7 md:w-7 text-white" />
-        </div>
+        <h2 class="mt-4 text-2xl font-bold leading-tight tracking-tight md:text-3xl">
+          {visiTitle}
+        </h2>
+
+        <p class="mt-5 text-sm leading-relaxed text-sky-50/90 md:text-base md:leading-7">
+          {visiDescription}
+        </p>
       </div>
 
-      <p class="mt-6 leading-relaxed text-slate-600 text-sm md:text-md lg:text-lg">
-        {visiDescription}
-      </p>
+      <!-- Aksen dekoratif sudut kanan atas -->
+      <div class="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10" aria-hidden="true"></div>
+      <div class="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rounded-full border border-white/10" aria-hidden="true"></div>
     </article>
 
-    <!-- MISI -->
+    <!-- MISI (Tidak ada perubahan signifikan, tetap rapi) -->
     <article
-      class="rounded-3xl bg-slate-100 p-10 transition duration-300 hover:-translate-y-2 hover:shadow-xl"
+      class="group relative flex flex-col gap-5 overflow-hidden rounded-xl bg-white p-7 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-900/5 hover:ring-sky-400 sm:flex-row sm:gap-6 lg:col-span-7 lg:p-10"
       data-aos="fade-left"
-      data-aos-duration="1000"
     >
-      <div class="flex items-start justify-between">
-        <div>
-          <span class="text-orange-400 font-bold text-sm md:text-lg lg:text-xl">
-            {misiLabel}
-          </span>
-
-          <h2 class="mt-4 text-xl md:text-2xl lg:text-3xl font-bold">
-            {misiTitle}
-          </h2>
-        </div>
-
-        <div class="flex h-10 w-10 md:h-14 md:w-14 items-center justify-center rounded-2xl bg-orange-500">
-          <Icon name="heroicons:shield-check" class="h-5 w-5 md:h-7 md:w-7 text-white" />
-        </div>
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white shadow-md shadow-sky-500/30 transition duration-300 group-hover:bg-sky-600">
+        <Icon name="heroicons:flag" class="h-7 w-7" />
       </div>
 
-      <p class="mt-6 leading-relaxed text-slate-600 text-sm md:text-md lg:text-lg">
-        {misiDescription}
-      </p>
+      <div class="min-w-0 flex-1">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-600">
+          {misiLabel}
+        </p>
+        <h2 class="mt-2 text-xl font-bold leading-snug tracking-tight text-slate-900 md:text-2xl">
+          {misiTitle}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 md:text-base md:leading-7">
+          {misiDescription}
+        </p>
+      </div>
     </article>
 
+    <!-- KOMITMEN (Tidak ada perubahan signifikan, tetap rapi) -->
+    <article
+      class="group relative flex flex-col gap-5 overflow-hidden rounded-xl bg-white p-7 ring-1 ring-slate-200 transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-sky-900/5 hover:ring-sky-400 sm:flex-row sm:gap-6 lg:col-span-7 lg:p-10"
+      data-aos="fade-left"
+      data-aos-delay="100"
+    >
+      <span class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-sky-400 to-sky-600" aria-hidden="true"></span>
+
+      <div class="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-sky-500 text-white shadow-md shadow-sky-500/30 transition duration-300 group-hover:bg-sky-600">
+        <Icon name="heroicons:shield-check" class="h-7 w-7" />
+      </div>
+
+      <div class="min-w-0 flex-1">
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-sky-600">
+          {komitmenLabel}
+        </p>
+        <h2 class="mt-2 text-xl font-bold leading-snug tracking-tight text-slate-900 md:text-2xl">
+          {komitmenTitle}
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600 md:text-base md:leading-7">
+          {komitmenDescription}
+        </p>
+      </div>
+    </article>
   </div>
 </section>
+
+<style>
+  /* Sudut kanan atas dipotong */
+  .visi {
+    clip-path: polygon(
+      0 0,
+      calc(100% - 40px) 0,
+      100% 40px,
+      100% 100%,
+      0 100%
+    );
+  }
+</style>

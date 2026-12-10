@@ -6,37 +6,42 @@ export const about = {
     },
     hero: {
       eyebrow: "Tentang Perusahaan",
-      title: "Konsultan Bangunan & <br />Audit Struktur Profesional",
+      title: "Konsultan & Jasa Perkuatan <br /> Struktur Bangunan Profesional",
       subtitle:
-        "PT Join Teknologi Internasional merupakan firma multidisiplin independen yang menyediakan layanan audit struktur, konsultansi teknik, dan manajemen proyek konstruksi untuk berbagai sektor industri di Indonesia.",
+        "Solusi inovatif untuk memulihkan kekuatan, meningkatkan kapasitas, dan memperpanjang usia bangunan anda melalui teknologi modern dan metode pengerjaan yang tepat",
     },
     profile: {
       eyebrow: "Profil Perusahaan",
       heading: "Membangun Kepercayaan <br />Melalui Solusi Teknik",
       paragraph1:
-        "PT. Join Teknologi Internasional adalah firma multidisiplin independen yang berdedikasi untuk memberikan layanan manajemen lengkap di bidang konstruksi dan infrastruktur.",
+        "PT Kreasi Nusantara Perkasa (KRENUSA) merupakan perusahaan yang bergerak di bidang jasa perbaikan dan perkuatan struktur bangunan serta infrastruktur. ",
       paragraph2:
-        "Sebagai konsultan audit struktur yang berpengalaman, kami memahami bahwa keamanan aset properti merupakan prioritas utama setiap pemilik bangunan.",
+        "Kami menghadirkan solusi teknis melalui penerapan teknologi Fiber Reinforced Polymer (FRP), perbaikan retak beton, rehabilitasi struktur, serta evaluasi kondisi bangunan. Dengan pendekatan yang tepat dan pemilihan metode sesuai kebutuhan struktur, kami berkomitmen membantu menjaga kekuatan, keamanan, dan keandalan bangunan Anda.",
     },
     keahlian: {
       heading: "Keahlian Kami",
       subtitle:
-        "Kami hadir dengan tim konsultan ahli yang memiliki kualifikasi bersertifikat dan pengalaman praktis yang relevan. Kami spesialis dalam menangani berbagai aspek teknis.",
+        "PT Kreasi Nusantara Perkasa menghadirkan layanan profesional di bidang perbaikan, rehabilitasi, dan perkuatan struktur bangunan serta infrastruktur melalui teknologi modern dan metode pengerjaan yang tepat.",
       items: [
         {
-          title: "Assessment & Building Audit",
+          title: "Jasa Perkuatan Struktur Beton dengan FRP",
           description:
-            "Evaluasi menyeluruh terhadap kesehatan struktur bangunan untuk memastikan keamanan operasional dan kepatuhan terhadap izin SLF.",
+            "Solusi perkuatan struktur beton menggunakan teknologi Fiber Reinforced Polymer (FRP) untuk meningkatkan kapasitas, kekuatan, dan ketahanan struktur bangunan secara efektif tanpa menambah beban berlebih.",
         },
         {
-          title: "Planning & Design",
+          title: "Jasa Rehabilitasi Struktur Bangunan",
           description:
-            "Perencanaan desain struktur yang mengutamakan efisiensi material tanpa mengesampingkan keamanan dan ketahanan gempa.",
+            "Layanan pemulihan dan peningkatan kondisi struktur bangunan yang mengalami kerusakan atau penurunan kinerja, guna mengembalikan fungsi, keamanan, dan keandalan struktur sesuai kebutuhan.",
         },
         {
-          title: "Analysis & Project Management",
+          title: "Jasa Perbaikan Retak Beton (Concrete Injection)",
           description:
-            "Manajemen proyek terpadu untuk memastikan setiap fase konstruksi berjalan sesuai jadwal, anggaran, dan standar kualitas.",
+            "Penanganan retak pada beton melalui metode concrete injection untuk mengisi celah retakan, membantu memulihkan integritas struktur, serta mengurangi risiko kerusakan yang lebih luas.",
+        },
+        {
+          title: "Jasa Konsultasi & Audit Struktur Bangunan",
+          description:
+            "Layanan konsultasi dan pemeriksaan teknis struktur bangunan untuk mengevaluasi kondisi, kapasitas, serta tingkat keamanan struktur sebagai dasar rekomendasi perbaikan dan perkuatan.",
         },
       ],
     },
@@ -49,10 +54,14 @@ export const about = {
       misiTitle: "Memberikan Solusi Terbaik",
       misiDescription:
         "Memberikan layanan audit struktur dan manajemen konstruksi yang akurat, inovatif, dan berstandar tinggi demi menjamin keamanan serta nilai jangka panjang aset setiap klien.",
+      komitmenLabel: "KOMITMEN",
+      komitmenTitle: "Kualitas dan Keselamatan di Setiap Pekerjaan",
+      komitmenDescription:
+        "Kami berkomitmen menghadirkan pekerjaan perkuatan struktur yang aman, tepat waktu, dan sesuai standar, dengan material berkualitas, tenaga ahli berpengalaman, serta komunikasi yang transparan mulai dari survei hingga serah terima.",
     },
     alur: {
       eyebrow: "Alur Kerja Kami",
-      heading: "4 Tahap Audit Struktur",
+      heading: "4 Tahap Perkuatan Struktur",
       subtitle:
         "Solusi teknis menyeluruh untuk memastikan kepatuhan standar SNI dan keamanan jangka panjang bangunan Anda.",
       steps: [
@@ -90,37 +99,42 @@ export const about = {
     },
     hero: {
       eyebrow: "About the Company",
-      title: "Building Consultant & <br />Professional Structural Audit",
+      title: "Konsultan & Jasa Perkuatan <br /> Struktur Bangunan Profesional",
       subtitle:
-        "PT Join Teknologi Internasional is an independent multidisciplinary firm providing structural audit services, engineering consultancy, and construction project management for various industry sectors in Indonesia.",
+        "Innovative solutions to restore strength, increase capacity, and extend the lifespan of your building through modern technology and precise construction methods",
     },
     profile: {
       eyebrow: "Company Profile",
       heading: "Building Trust <br />Through Engineering Solutions",
       paragraph1:
-        "PT. Join Teknologi Internasional is an independent multidisciplinary firm dedicated to providing complete management services in the construction and infrastructure sector.",
+        "PT Kreasi Nusantara Perkasa (KRENUSA) is a company specializing in building and infrastructure repair and structural strengthening services.",
       paragraph2:
-        "As an experienced structural audit consultant, we understand that the safety of property assets is the top priority for every building owner.",
+        "We provide technical solutions through the application of Fiber Reinforced Polymer (FRP) technology, concrete crack repair, structural rehabilitation, and structural condition assessments. Through the right approach and carefully selected methods tailored to each structural requirement, we are committed to maintaining the strength, safety, and reliability of your buildings.",
     },
     keahlian: {
       heading: "Our Expertise",
       subtitle:
-        "We bring a team of expert consultants with certified qualifications and relevant practical experience. We specialize in handling various technical aspects.",
+        "PT Kreasi Nusantara Perkasa provides professional services in building and infrastructure repair, rehabilitation, and structural strengthening, utilizing modern technology and appropriate engineering methods.",
       items: [
         {
-          title: "Assessment & Building Audit",
+          title: "FRP Concrete Structural Strengthening",
           description:
-            "A comprehensive evaluation of a building's structural health to ensure operational safety and compliance with SLF permits.",
+            "Structural strengthening solutions using Fiber Reinforced Polymer (FRP) technology to enhance the load-bearing capacity, strength, and durability of concrete structures without adding excessive weight.",
         },
         {
-          title: "Planning & Design",
+          title: "Building Structural Rehabilitation",
           description:
-            "Structural design planning that prioritizes material efficiency without compromising safety and earthquake resistance.",
+            "Comprehensive rehabilitation services for damaged or deteriorated building structures, aimed at restoring structural performance, safety, and reliability in accordance with project requirements.",
         },
         {
-          title: "Analysis & Project Management",
+          title: "Concrete Crack Repair (Concrete Injection)",
           description:
-            "Integrated project management to ensure every construction phase runs on schedule, on budget, and to quality standards.",
+            "Specialized concrete crack repair using injection techniques to fill cracks, help restore structural integrity, and minimize the risk of further deterioration.",
+        },
+        {
+          title: "Structural Consulting & Building Assessment",
+          description:
+            "Professional structural consultation and technical assessment to evaluate building conditions, structural capacity, and safety, providing a reliable basis for repair and strengthening recommendations.",
         },
       ],
     },
@@ -132,11 +146,15 @@ export const about = {
       misiLabel: "MISSION",
       misiTitle: "Delivering the Best Solutions",
       misiDescription:
-        "Providing accurate, innovative, and high-standard structural audit and construction management services to ensure the safety and long-term value of every client's assets.",
+        "To provide accurate, innovative, and high-standard structural audit and construction management services that ensure the safety and long-term value of every client's assets.",
+      komitmenLabel: "COMMITMENT",
+      komitmenTitle: "Quality and Safety in Every Project",
+      komitmenDescription:
+        "We are committed to delivering structural strengthening work that is safe, on schedule, and compliant with standards, using quality materials, experienced experts, and transparent communication from survey through handover.",
     },
     alur: {
       eyebrow: "Our Workflow",
-      heading: "4 Stages of Structural Audit",
+      heading: "4 Stages of Structural Strengthening",
       subtitle:
         "Comprehensive technical solutions to ensure SNI standard compliance and the long-term safety of your building.",
       steps: [

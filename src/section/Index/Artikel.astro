@@ -28,126 +28,202 @@ const allArticles = await getCollection('articles');
 const articles = allArticles.filter((a) => a.data.lang === lang);
 const articlesBasePath = getLocalizedPath(lang, 'articles');
 
-// Urutkan artikel berdasarkan tanggal terbaru
-articles.sort((a, b) => {
-  const dateA = a.data.publishDate instanceof Date ? a.data.publishDate : new Date(a.data.publishDate);
-  const dateB = b.data.publishDate instanceof Date ? b.data.publishDate : new Date(b.data.publishDate);
-  return dateB.getTime() - dateA.getTime();
-});
+const toDate = (date: Date | string) => (date instanceof Date ? date : new Date(date));
 
-// 🔥 BATASI: Hanya tampilkan 3 artikel terbaru
+// Urutkan artikel berdasarkan tanggal terbaru
+articles.sort((a, b) => toDate(b.data.publishDate).getTime() - toDate(a.data.publishDate).getTime());
+
+// Hanya tampilkan 3 artikel terbaru
 const MAX_ARTICLES = 3;
-const limitedArticles = articles.slice(0, MAX_ARTICLES);
 
 function formatDate(date: Date | string) {
-  const d = date instanceof Date ? date : new Date(date);
-  return d.toLocaleDateString(dateLocale, {
+  return toDate(date).toLocaleDateString(dateLocale, {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
   });
 }
+
+const items = articles.slice(0, MAX_ARTICLES).map((article) => ({
+  href: getRelativeLocaleUrl(lang, `${articlesBasePath}/${article.id}`),
+  title: article.data.title,
+  description: article.data.description,
+  category: article.data.category,
+  coverImage: article.data.coverImage,
+  coverAlt: article.data.coverAlt,
+  iso: toDate(article.data.publishDate).toISOString(),
+  dateLabel: formatDate(article.data.publishDate),
+}));
+
+// Artikel pertama menjadi artikel utama, sisanya di samping
+const [featured, ...rest] = items;
+const allArticlesHref = getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'articles'));
 ---
 
 <section
-    aria-labelledby="artikel-heading"
-    class="py-10 bg-white"
-    itemscope
-    itemtype="https://schema.org/Blog"
-  >
-    <div class="w-full md:max-w-[85%] mx-auto px-4 sm:px-6 lg:px-8">
-
-    <!-- Header -->
-    <div class="mb-12">
+  aria-labelledby="artikel-heading"
+  class="bg-sky-50 py-12 lg:py-20"
+  itemscope
+  itemtype="https://schema.org/Blog"
+>
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <!-- Heading -->
+    <header class="grid items-end gap-5 lg:grid-cols-12 lg:gap-12" data-aos="fade-up">
       <h2
         id="artikel-heading"
-        class="text-xl md:text-2xl lg:text-4xl font-bold text-amber-950 mb-3 leading-tight"
+        class="text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-3xl lg:col-span-7 lg:text-[34px]"
         itemprop="name"
       >
         {heading}
       </h2>
-      <p class="text-gray-700 text-sm md:text-md lg:text-lg max-w-xl leading-relaxed">
+      <p
+        class="border-l-4 border-sky-500 pl-4 text-sm leading-relaxed text-slate-600 md:text-base lg:col-span-5"
+      >
         {subtitle}
       </p>
-    </div>
+    </header>
 
-      {limitedArticles.length === 0 ? (
-        <div class="text-center py-10">
-          <p class="text-gray-500">{emptyMessage}</p>
+    {
+      !featured ? (
+        <div class="py-10 text-center">
+          <p class="text-slate-500">{emptyMessage}</p>
         </div>
       ) : (
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-10">
-          {limitedArticles.map(article => (
-            <article
-              class="group bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100
-                     hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
-              itemscope
-              itemtype="https://schema.org/BlogPosting"
+        <div class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-12 lg:gap-5">
+          {/* ARTIKEL UTAMA */}
+          <article
+            class={`feat group relative overflow-hidden bg-slate-900 ${rest.length ? "lg:col-span-7" : "lg:col-span-12"}`}
+            itemscope
+            itemtype="https://schema.org/BlogPosting"
+            data-aos="fade-up"
+          >
+            <a
+              href={featured.href}
+              class="relative flex min-h-85 flex-col justify-end focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:min-h-105 lg:h-full lg:min-h-120"
+              aria-label={featured.title}
             >
-              <a 
-                href={getRelativeLocaleUrl(lang, `${articlesBasePath}/${article.id}`)}
-                class="flex flex-col h-full"
-                aria-label={article.data.title}
-              >
-                <div class="relative overflow-hidden h-44 shrink-0">
-                  <img
-                    src={article.data.coverImage}
-                    alt={article.data.coverAlt}
-                    width="400"
-                    height="220"
-                    loading="lazy"
-                    class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    itemprop="image"
-                  />
-                  <div class="absolute inset-0 bg-linear-to-t from-black/60 via-black/20 to-transparent"></div>
-                  <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-                    <span class="text-[9px] text-white/80 uppercase tracking-widest font-medium truncate mr-2">
-                      {article.data.category}
-                    </span>
-                  </div>
-                </div>
+              <img
+                src={featured.coverImage}
+                alt={featured.coverAlt}
+                width="800"
+                height="500"
+                loading="lazy"
+                class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                itemprop="image"
+              />
+              <div class="absolute inset-0 bg-linear-to-t from-slate-900/90 via-slate-900/40 to-transparent" />
 
-                <div class="p-5 flex flex-col flex-1">
-                  <h3
-                    class="text-gray-900 text-sm md:text-md lg:text-lg font-bold leading-snug mb-2 line-clamp-2
-                           group-hover:text-[#1a73e8] transition-colors"
-                    itemprop="headline"
+              <div class="relative p-6 md:p-8">
+                <span class="inline-block bg-sky-500 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-white">
+                  {featured.category}
+                </span>
+                <h3
+                  class="mt-4 line-clamp-3 text-lg font-bold leading-snug text-white md:text-2xl"
+                  itemprop="headline"
+                >
+                  {featured.title}
+                </h3>
+                <p
+                  class="mt-3 line-clamp-2 max-w-xl text-xs md:text-sm leading-relaxed text-white/90"
+                  itemprop="description"
+                >
+                  {featured.description}
+                </p>
+                <time datetime={featured.iso} class="mt-4 block text-xs text-sky-100" itemprop="datePublished">
+                  {featured.dateLabel}
+                </time>
+              </div>
+            </a>
+            <meta itemprop="author" content="PT. Kreasi Nusantara Perkasa" />
+          </article>
+
+          {/* ARTIKEL SAMPING */}
+          {rest.length > 0 && (
+            <div class="flex flex-col gap-4 lg:col-span-5 lg:gap-5">
+              {rest.map((article, i) => (
+                <article
+                  class="group flex-1 bg-white ring-1 ring-sky-100 transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-sky-500/10 hover:ring-sky-500"
+                  itemscope
+                  itemtype="https://schema.org/BlogPosting"
+                  data-aos="fade-up"
+                  data-aos-delay={(i + 1) * 100}
+                >
+                  <a
+                    href={article.href}
+                    class="flex h-full flex-col focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:flex-row"
+                    aria-label={article.title}
                   >
-                    {article.data.title}
-                  </h3>
-                  <p class="text-gray-500 text-xs md:text-sm lg:text-md leading-relaxed line-clamp-3 flex-1" itemprop="description">
-                    {article.data.description}
-                  </p>
-                  <div class="flex items-center gap-2 mt-3 pt-3 border-t border-gray-100">
-                    <time
-                      datetime={article.data.publishDate instanceof Date ? article.data.publishDate.toISOString() : new Date(article.data.publishDate).toISOString()}
-                      class="text-[10px] text-gray-400"
-                      itemprop="datePublished"
-                    >
-                      {formatDate(article.data.publishDate)}
-                    </time>
-                  </div>
-                </div>
-              </a>
-              <meta itemprop="author" content="PT. Join Teknologi Internasional" />
-            </article>
-          ))}
-        </div>
-      )}
+                    <div class="relative h-44 shrink-0 overflow-hidden sm:h-auto sm:w-40 xl:w-48">
+                      <img
+                        src={article.coverImage}
+                        alt={article.coverAlt}
+                        width="400"
+                        height="300"
+                        loading="lazy"
+                        class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        itemprop="image"
+                      />
+                    </div>
 
-      <div>
-        <a 
-          href={getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'articles'))}
-          class="inline-flex items-center gap-2 px-2 py-2 md:px-4 md:py-3 bg-orange-500 text-white
-                font-bold text-xs md:text-sm tracking-wider rounded-lg
-                hover:bg-orange-600 active:scale-95 transition-all duration-200"
-          aria-label={readMoreAriaLabel}
+                    <div class="flex flex-1 flex-col p-5">
+                      <span class="text-[11px] font-bold uppercase tracking-widest text-sky-600">
+                        {article.category}
+                      </span>
+                      <h3
+                        class="mt-2 line-clamp-2 text-sm md:text-base font-bold leading-snug text-slate-900 transition-colors group-hover:text-sky-600"
+                        itemprop="headline"
+                      >
+                        {article.title}
+                      </h3>
+                      <p
+                        class="mt-2 line-clamp-2 flex-1 text-xs md:text-sm leading-relaxed text-slate-600"
+                        itemprop="description"
+                      >
+                        {article.description}
+                      </p>
+                      <time
+                        datetime={article.iso}
+                        class="mt-3 border-t border-sky-100 pt-3 text-xs text-slate-500"
+                        itemprop="datePublished"
+                      >
+                        {article.dateLabel}
+                      </time>
+                    </div>
+                  </a>
+                  <meta itemprop="author" content="PT. Kreasi Nusantara Perkasa" />
+                </article>
+              ))}
+            </div>
+          )}
+        </div>
+      )
+    }
+
+    <!-- Semua artikel -->
+    <div class="mt-10 text-center lg:mt-14" data-aos="fade-up">
+      <a
+        href={allArticlesHref}
+        class="group inline-flex items-center gap-3 rounded-full border-2 border-sky-500 px-4 py-2 md:px-6 md:py-2.5 text-sm font-bold text-sky-600 transition hover:bg-sky-500 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600"
+        aria-label={readMoreAriaLabel}
+      >
+        {readMoreLabel}
+        <svg
+          class="h-4 w-4 transition-transform group-hover:translate-x-1"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          aria-hidden="true"
         >
-          {readMoreLabel}
-          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
-          </svg>
-        </a>
-      </div>
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14m-6-6 6 6-6 6" />
+        </svg>
+      </a>
     </div>
-  </section>
+  </div>
+</section>
+
+<style>
+  /* Sudut kanan atas dipotong (chamfer), selaras dengan section lain */
+  .feat {
+    clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%);
+  }
+</style>

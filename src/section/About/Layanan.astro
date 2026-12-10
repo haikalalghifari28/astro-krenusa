@@ -2,77 +2,178 @@
 import { Icon } from "astro-icon/components";
 
 interface ServiceItem {
-    title: string;
-    description: string;
-    link?: string;
+  title: string;
+  description: string;
+  link?: string;
 }
 
 interface ReasonItem {
-    title: string;
-    description: string;
+  title: string;
+  description: string;
 }
 
 interface Props {
   heading: string;
   subtitle: string;
   services: readonly ServiceItem[];
+  whyUsHeading: string;
+  reasons: readonly ReasonItem[];
+  readMoreLabel?: string;
 }
 
-const { heading, subtitle, services } = Astro.props;
+const {
+  heading,
+  subtitle,
+  services,
+  whyUsHeading,
+  reasons,
+  readMoreLabel = "Selengkapnya",
+} = Astro.props;
 
+// Icon layanan mengikuti urutan array services
 const serviceIcons = [
-  "heroicons:calculator",
   "heroicons:building-office-2",
-  "heroicons:cog-6-tooth",
   "heroicons:wrench-screwdriver",
-  "heroicons:document-check",
-  "heroicons:map",
+  "heroicons:beaker",
+  "heroicons:clipboard-document-check",
+];
+
+// Icon alasan memilih kami
+const reasonIcons = [
+  "heroicons:academic-cap",
+  "heroicons:cog-6-tooth",
+  "heroicons:check-badge",
+  "heroicons:building-office-2",
 ];
 
 const servicesWithIcon = services.map((item, index) => ({
   ...item,
-  icon: serviceIcons[index],
+  icon: serviceIcons[index] ?? "heroicons:building-office-2",
+}));
+
+const reasonsWithIcon = reasons.map((item, index) => ({
+  ...item,
+  icon: reasonIcons[index] ?? "heroicons:check-circle",
 }));
 ---
 
 <!-- LAYANAN -->
-<section id="services" class="bg-white py-14 lg:py-24">
-  <div class="mx-auto max-w-7xl px-6">
+<section id="services-about" class="bg-sky-50 py-12 lg:py-20">
+  <div class="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
 
-    <header class="mx-auto max-w-4xl text-center">
-      <h2 class="text-2xl md:text-3xl lg:text-[40px] font-bold text-amber-950">
-        {heading}
-      </h2>
+    <!-- Judul (menempel saat scroll di desktop) -->
+    <header class="lg:col-span-4" data-aos="fade-right">
+      <div class="lg:sticky lg:top-28">
+        <span class="block h-1 w-12 bg-sky-500" aria-hidden="true"></span>
 
-      <p class="mx-auto mt-6 max-w-3xl text-sm md:text-lg leading-relaxed text-slate-600">
-        {subtitle}
-      </p>
+        <h2
+          class="mt-5 text-xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-3xl lg:text-[34px]"
+        >
+          {heading}
+        </h2>
+
+        <p class="mt-4 text-xs leading-relaxed text-slate-600 md:text-base">
+          {subtitle}
+        </p>
+      </div>
     </header>
 
-    <div class="mt-20 grid gap-12 md:grid-cols-2">
+    <!-- Daftar layanan: baris bertumpuk -->
+    <div class="space-y-3 lg:col-span-8">
       {
-        servicesWithIcon.map((service) => (
-          <a href={service.link}
-          class="block"
+        servicesWithIcon.map((service, i) => {
+          const Tag = service.link ? "a" : "article";
+
+          return (
+            <Tag
+              href={service.link}
+              class="group relative flex items-start gap-4 overflow-hidden bg-white p-5 ring-1 ring-sky-100 transition duration-300 hover:shadow-lg hover:shadow-sky-500/10 hover:ring-sky-500 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-sky-600 sm:gap-6 sm:p-6"
+              data-aos="fade-up"
+              data-aos-delay={(i % 4) * 100}
+            >
+              {/* Garis aksen di kiri saat hover */}
+              <span
+                class="absolute left-0 top-0 h-full w-1 origin-top scale-y-0 bg-sky-500 transition-transform duration-300 group-hover:scale-y-100"
+                aria-hidden="true"
+              />
+
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center bg-sky-500 text-white sm:h-14 sm:w-14">
+                <Icon name={service.icon} class="h-6 w-6 sm:h-7 sm:w-7" />
+              </div>
+
+              <div class="min-w-0 flex-1 pr-8">
+                <h3 class="text-sm font-bold leading-snug text-slate-900 md:text-lg">
+                  {service.title}
+                </h3>
+
+                <p class="mt-2 text-xs leading-relaxed text-slate-600 md:text-sm">
+                  {service.description}
+                </p>
+
+                {service.link && (
+                  <span class="mt-4 inline-flex items-center gap-2 text-xs font-bold text-sky-600 md:text-sm">
+                    {readMoreLabel}
+                    <svg
+                      class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                      stroke="currentColor"
+                      aria-hidden="true"
+                    >
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </span>
+                )}
+              </div>
+
+              <span
+                class="absolute right-5 top-4 text-2xl font-extrabold text-sky-100 sm:text-3xl"
+                aria-hidden="true"
+              >
+                {String(i + 1).padStart(2, "0")}
+              </span>
+            </Tag>
+          );
+        })
+      }
+    </div>
+
+  </div>
+</section>
+
+<!-- KENAPA MEMILIH KAMI -->
+<section class="bg-white py-12 lg:py-20">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+
+    <header class="mx-auto max-w-2xl text-center" data-aos="fade-up">
+      <span class="mx-auto block h-1 w-12 bg-sky-500" aria-hidden="true"></span>
+      <h2
+        class="mt-5 text-xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-2xl lg:text-[34px]"
+      >
+        {whyUsHeading}
+      </h2>
+    </header>
+
+    <div class="mt-10 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-0">
+      {
+        reasonsWithIcon.map((reason, i) => (
+          <article
+            class={`group px-2 text-center lg:px-8 ${i > 0 ? "lg:border-l lg:border-sky-100" : ""}`}
+            data-aos="fade-up"
+            data-aos-delay={(i % 4) * 100}
           >
-          <article class="flex gap-6">
-
-            <div class="flex h-20 w-20 md:h-24 md:w-24 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
-              <Icon name={service.icon} class="h-10 w-10 md:h-14 md:w-14" />
+            <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-sky-50 text-sky-600 ring-1 ring-sky-200 transition-colors duration-300 group-hover:bg-sky-500 group-hover:text-white">
+              <Icon name={reason.icon} class="h-6 w-6" />
             </div>
 
-            <div>
-              <h3 class="text-lg md:text-xl font-bold text-amber-950">
-                {service.title}
-              </h3>
+            <h3 class="mt-5 text-sm font-bold text-slate-900 md:text-lg">
+              {reason.title}
+            </h3>
 
-              <p class="mt-3 leading-relaxed text-xs md:text-base text-slate-600">
-                {service.description}
-              </p>
-            </div>
-
+            <p class="mt-2 text-xs leading-relaxed text-slate-600 md:text-sm">
+              {reason.description}
+            </p>
           </article>
-          </a>
         ))
       }
     </div>

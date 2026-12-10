@@ -1,121 +1,154 @@
 ---
-import Logo from "../images/logo.png";
-import { getLangFromUrl, useTranslations } from '../i18n/utils';
+import { Icon } from "astro-icon/components";
+import Logo from "../images/logo-krenusa.png";
+import { getLangFromUrl, useTranslations, getLocalizedPath } from '../i18n/utils';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
 
+const COMPANY = "PT Kreasi Nusantara Perkasa";
+const WHATSAPP_NUMBER = "6287881328833";
+const EMAIL = "info@krenusa.co.id";
+
 const navLinks = [
     { key: "nav.beranda", href: "/" },
-    { key: "nav.tentang", href: "/tentang-kami" },
+    { key: "nav.tentang", route: "about" },
     { key: "nav.layanan", href: "/layanan" },
-    { key: "nav.proyek", href: "/proyek" },
-    { key: "nav.klien", href: "/klien" },
-    { key: "nav.kontak", href: "/kontak" },
-    { key: "nav.artikel", href: "/artikel" },
+    { key: "nav.proyek", route: "projects" },
+    { key: "nav.klien", route: "clients" },
+    { key: "nav.kontak", route: "contact" },
+    { key: "nav.artikel", route: "articles" },
 ] as const;
 
 const serviceLinks = [
-    { key: "footer.service.audit", href: "/layanan/audit-struktur" },
-    { key: "footer.service.pbg", href: "/layanan/perizinan-pbg" },
-    { key: "footer.service.mep", href: "/layanan/perencanaan-mep" },
-    { key: "footer.service.mkp", href: "/layanan/manajemen-konstruksi" },
-    { key: "footer.service.geoteknik", href: "/layanan/penyelidikan-tanah-geoteknik" },
-    { key: "footer.service.slf", href: "/layanan/slf" },
-
+    { key: "footer.service.audit", route: "serviceAudit" },
+    { key: "footer.service.pbg", route: "servicePbg" },
+    { key: "footer.service.mep", route: "serviceMep" },
+    { key: "footer.service.mkp", route: "serviceMkp" },
+    { key: "footer.service.geoteknik", route: "servicePtg" },
+    { key: "footer.service.slf", route: "serviceSlf" },
 ] as const;
+
+const hrefOf = (item: { href: string } | { route: string }) =>
+    "route" in item
+        ? getRelativeLocaleUrl(lang, getLocalizedPath(lang, item.route as any))
+        : getRelativeLocaleUrl(lang, item.href);
 ---
 
 <style>
   .footer-link {
+    display: inline-block;
     color: rgb(148 163 184);
-    transition: all 0.3s ease;
+    transition: color 0.3s ease, transform 0.3s ease;
   }
 
   .footer-link:hover {
     color: white;
+    transform: translateX(4px);
   }
 </style>
 
 <footer class="bg-black text-white">
-  <div class="mx-auto max-w-7xl px-6 py-16 lg:px-12">
+  <div class="mx-auto max-w-7xl px-6 py-10 lg:px-12 lg:py-12">
 
-    <div class="grid gap-12 md:grid-cols-2 lg:grid-cols-4">
+    <div class="grid gap-8 lg:grid-cols-12 lg:gap-12">
 
-      <!-- COMPANY -->
-      <section>
+      <!-- KIRI: brand + kontak -->
+      <section class="lg:col-span-5">
         <img
           src={Logo.src}
-          alt="PT Join Teknologi Internasional"
-          class="h-16"
+          alt={COMPANY}
+          class="h-12 w-auto"
         />
 
-        <p class="mt-6 text-sm leading-relaxed text-slate-400">
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
           {t('footer.companyDesc')}
         </p>
+
+        <address class="mt-6 not-italic">
+          <h3 class="text-sm font-bold uppercase tracking-widest text-white">
+            {t('footer.contactHeading')}
+          </h3>
+
+          <ul class="mt-4 space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center border border-slate-800 text-white">
+                <Icon name="heroicons:map-pin" class="h-4 w-4" />
+              </span>
+              <span class="pt-1.5">{t('footer.address')}</span>
+            </li>
+
+            <li class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center border border-slate-800 text-white">
+                <Icon name="heroicons:phone" class="h-4 w-4" />
+              </span>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener"
+                class="footer-link pt-1.5"
+              >
+                +{WHATSAPP_NUMBER}
+              </a>
+            </li>
+
+            {EMAIL && (
+              <li class="flex items-start gap-3">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center border border-slate-800 text-white">
+                  <Icon name="heroicons:envelope" class="h-4 w-4" />
+                </span>
+                <a href={`mailto:${EMAIL}`} class="footer-link break-all pt-1.5">
+                  {EMAIL}
+                </a>
+              </li>
+            )}
+          </ul>
+        </address>
       </section>
 
-      <!-- MENU -->
-      <nav aria-labelledby="footer-menu">
-        <h3 id="footer-menu" class="text-lg font-semibold">
-          {t('footer.navHeading')}
-        </h3>
+      <!-- KANAN: menu + layanan -->
+      <div class="grid gap-8 sm:grid-cols-2 lg:col-span-7 lg:gap-10 lg:border-l lg:border-slate-800 lg:pl-12">
 
-        <ul class="mt-6 space-y-3">
-          {
-            navLinks.map((item) => (
-              <li>
-                <p class="footer-link">
-                  {t(item.key)}
-                </p>
-              </li>
-            ))
-          }
-        </ul>
-      </nav>
+        <!-- MENU -->
+        <nav aria-labelledby="footer-menu">
+          <h3 id="footer-menu" class="text-sm font-bold uppercase tracking-widest text-white">
+            {t('footer.navHeading')}
+          </h3>
 
-      <!-- SERVICES -->
-      <section>
-        <h3 class="text-lg font-semibold">
-          {t('footer.servicesHeading')}
-        </h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            {
+              navLinks.map((item) => (
+                <li>
+                  <a href={hrefOf(item)} class="footer-link">
+                    {t(item.key)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
 
-        <ul class="mt-6 space-y-3">
-          {
-            serviceLinks.map((item) => (
-              <li>
-                <p class="footer-link">
-                  {t(item.key)}
-                </p>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+        <!-- LAYANAN -->
+        <nav aria-labelledby="footer-services">
+          <h3 id="footer-services" class="text-sm font-bold uppercase tracking-widest text-white">
+            {t('footer.servicesHeading')}
+          </h3>
 
-      <!-- CONTACT -->
-      <address class="not-italic">
-        <h3 class="text-lg font-semibold">
-          {t('footer.contactHeading')}
-        </h3>
+          <ul class="mt-4 space-y-2 text-sm">
+            {
+              serviceLinks.map((item) => (
+                <li>
+                  <a href={hrefOf(item)} class="footer-link">
+                    {t(item.key)}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
 
-        <ul class="mt-6 space-y-4 text-slate-400">
-          <li>{t('footer.address')}</li>
-
-          <li>
-            <a href="https://wa.me/6281376928398" target="_blank" class="footer-link">
-              +6281376928398
-            </a>
-          </li>
-
-          <li>
-            <a href="mailto:marketing@jointeknologi.co.id" class="footer-link">
-              marketing@jointeknologi.co.id
-            </a>
-          </li>
-        </ul>
-      </address>
+      </div>
 
     </div>
 
@@ -123,9 +156,9 @@ const serviceLinks = [
 
   <!-- Bottom -->
   <div class="border-t border-slate-800">
-    <div class="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-6 text-sm text-slate-500 md:flex-row md:items-center md:justify-between lg:px-12">
+    <div class="mx-auto max-w-7xl px-6 py-4 text-xs text-slate-500 sm:text-sm lg:px-12">
       <p>
-        © {new Date().getFullYear()} PT Join Teknologi Internasional. {t('footer.rights')}
+        © {new Date().getFullYear()} {COMPANY}. {t('footer.rights')}
       </p>
     </div>
   </div>

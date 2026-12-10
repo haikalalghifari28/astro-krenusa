@@ -11,6 +11,7 @@ import Klien from '../section/Index/Klien.astro';
 import Proyek from '../section/Index/Proyek.astro';
 import Faq from '../section/Index/Faq.astro';
 import Artikel from '../section/Index/Artikel.astro';
+import Alur from '../section/Index/Alur-kerja.astro';
 import Cta from '../section/Index/Cta.astro';
 import Footer from '../components/Footer.astro';
 import KapanAudit from '../section/Index/Kapan-audit.astro';
@@ -36,7 +37,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
         readMore={t.about.readMore}
         readMoreHref={getRelativeLocaleUrl(lang, '/tentang-kami')}
     />
-	<KapanAudit
+	<!-- <KapanAudit
 		eyebrow={t.kapanAudit.eyebrow}
 		heading={t.kapanAudit.heading}
 		subtitle={t.kapanAudit.subtitle}
@@ -46,7 +47,7 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 		ctaDescription={t.kapanAudit.cta.description}
 		ctaButtonLabel={t.kapanAudit.cta.buttonLabel}
 		lang={lang}
-	/>
+	/> -->
 	<Layanan
 		heading={t.layananSection.heading}
 		subtitle={t.layananSection.subtitle}
@@ -59,6 +60,12 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 		heading={t.klienSection.heading}
 		logoAlt={t.klienSection.logoAlt}
 	/>
+	<Alur
+        eyebrow={t.alur.eyebrow}
+        heading={t.alur.heading}
+        subtitle={t.alur.subtitle}
+        steps={t.alur.steps}
+    />
 	<Proyek
 		eyebrow={t.proyekSection.eyebrow}
 		heading={t.proyekSection.heading}

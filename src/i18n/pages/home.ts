@@ -8,122 +8,104 @@ export const home = {
         "Jasa konsultan bangunan profesional: audit struktur, desain struktur, investigasi geoteknik, dan manajemen konstruksi terpercaya di Indonesia.",
     },
     hero: {
-      title: "Jasa Konsultan Bangunan<br />Terpercaya di Indonesia",
+      title:
+        "Jasa Perkuatan Struktur Bangunan & Infrastruktur<br />Terpercaya di Indonesia",
       subtitle:
-        "Pastikan keamanan dan kelayakan struktur bangunan Anda dengan jasa konsultan bersertifikat dan terpercaya di Indonesia.",
+        "Pastikan keamanan dan kelayakan struktur bangunan Anda dengan Jasa Konsultan Perkuatan Struktur Bersertifikat dan Terpercaya di Indonesia.",
       cta: "Konsultasi",
     },
     about: {
-      heading: "Audit Struktur Bangunan Teliti,<br />Keamanan Terpercaya",
+      heading: "Spesialis Perbaikan & Perkuatan<br />Struktur Bangunan",
       headingSubtitle:
-        "Solusi teknis menyeluruh untuk memastikan kepatuhan standar SNI<br />dan keamanan jangka panjang bangunan Anda.",
+        "Solusi inovatif untuk memulihkan kekuatan, meningkatkan kapasitas, dan memperpanjang usia layanan bangunan.",
       cardTitle: "Tentang Kami",
       cardDescription:
-        "PT. Join Teknologi Internasional adalah firma multidisiplin independen yang berdedikasi untuk memberikan layanan manajemen lengkap di bidang konstruksi dan infrastruktur. Sebagai konsultan audit struktur yang berpengalaman, kami memahami bahwa keamanan aset properti Anda adalah prioritas utama.",
+        "PT Kreasi Nusantara Perkasa (KRENUSA) merupakan perusahaan yang bergerak di bidang jasa perbaikan dan perkuatan struktur bangunan serta infrastruktur. Kami menghadirkan solusi teknis melalui penerapan teknologi Fiber Reinforced Polymer (FRP), perbaikan retak beton, rehabilitasi struktur, serta evaluasi kondisi bangunan. Dengan pendekatan yang tepat dan pemilihan metode sesuai kebutuhan struktur, kami berkomitmen membantu menjaga kekuatan, keamanan, dan keandalan bangunan Anda.",
       readMore: "Selengkapnya",
     },
-    kapanAudit: {
-      eyebrow: "Audit Struktur Bangunan",
-      heading: "Kapan Gedung Anda Perlu Diaudit?",
-      subtitle:
-        "Penurunan kualitas struktur tidak selalu terlihat secara kasat mata. Audit struktur membantu mengidentifikasi potensi risiko sebelum menjadi masalah yang membahayakan penghuni maupun aset bangunan.",
-      conditions: [
-        {
-          title: "Perpanjangan SLF",
-          description:
-            "Memerlukan laporan hasil audit struktur sebagai dokumen pendukung pengurusan Sertifikat Laik Fungsi (SLF).",
-        },
-        {
-          title: "Bangunan Berusia Tua",
-          description:
-            "Bangunan yang telah digunakan lebih dari 10–20 tahun perlu dievaluasi untuk memastikan penurunan mutu material tidak mengganggu keamanan.",
-        },
-        {
-          title: "Kerusakan Struktur",
-          description:
-            "Muncul retak pada balok, kolom, pelat, atau indikasi korosi tulangan yang berpotensi memengaruhi kekuatan bangunan.",
-        },
-        {
-          title: "Alih Fungsi Bangunan",
-          description:
-            "Perubahan fungsi atau penambahan lantai dapat meningkatkan beban struktur sehingga perlu dilakukan evaluasi ulang.",
-        },
-        {
-          title: "Pasca Gempa & Kebakaran",
-          description:
-            "Audit diperlukan untuk memastikan struktur tetap aman digunakan setelah terdampak bencana atau kejadian ekstrem.",
-        },
-      ],
-      cta: {
-        badge: "Join Insight",
-        title: "Panduan Audit Struktur",
-        description:
-          "Pelajari tanda-tanda bangunan yang memerlukan audit struktur dan langkah pencegahan yang dapat dilakukan sejak dini.",
-        buttonLabel: "Baca Artikel",
-      },
-    },
     layananSection: {
-      heading: "Layanan Kami",
+      heading: "Layanan Perbaikan & Perkuatan Struktur Bangunan Terpercaya",
       subtitle:
-        "Sebagai konsultan teknik sipil, kami menyediakan berbagai layanan profesional untuk memastikan proyek berjalan optimal.",
+        "PT Kreasi Nusantara Perkasa menghadirkan layanan profesional di bidang perbaikan, rehabilitasi, dan perkuatan struktur bangunan serta infrastruktur melalui teknologi modern dan metode pengerjaan yang tepat.",
       services: [
         {
-          title: "Jasa Audit & Hitung Struktur Bangunan",
+          title: "Jasa Perkuatan Struktur Beton dengan FRP",
           description:
-            "Jasa hitung struktur bangunan dengan pemodelan digital & Non-Destructive Test (NDT) untuk laporan teknis valid.",
-          link: "/layanan/audit-struktur/",
+            "Solusi perkuatan kolom, balok, dan elemen beton menggunakan teknologi Fiber Reinforced Polymer (FRP) berbahan serat karbon maupun serat kaca untuk meningkatkan kapasitas dan kekuatan struktur.",
+          link: "/layanan/perkuatan-struktur-frp/",
         },
         {
-          title: "Perizinan Bangunan Gedung (PBG)",
+          title: "Jasa Rehabilitasi Struktur Bangunan",
           description:
-            "Transformasi dari IMB ke PBG dengan proses yang transparan dan tepat waktu.",
-          link: "/layanan/perizinan-pbg/",
+            "Penanganan dan pemulihan struktur bangunan yang mengalami penurunan kondisi, kerusakan, korosi, maupun perubahan kebutuhan kapasitas untuk mengembalikan fungsi dan keandalan struktur.",
+          link: "/layanan/rehabilitasi-struktur/",
         },
         {
-          title: "Perencanaan Mekanikal, Elektrikal, & Plumbing (MEP)",
+          title: "Jasa Perbaikan Retak Beton (Concrete Injection)",
           description:
-            "Desain teknik mendetail mencakup sipil, ME (Mekanikal Elektrikal), dan plumbing atau MEP.",
-          link: "/layanan/perencanaan-mep/",
+            "Penanganan retak pada beton menggunakan metode injeksi material khusus seperti epoxy sesuai karakteristik kerusakan untuk mengisi celah dan memulihkan integritas beton.",
+          link: "/layanan/perbaikan-retak-beton/",
         },
         {
-          title: "Manajemen Konstruksi & Pengawasan",
+          title: "Jasa Konsultasi & Audit Struktur Bangunan",
           description:
-            "Memastikan proyek berjalan sesuai spesifikasi teknik dan standar keselamatan.",
-          link: "/layanan/manajemen-konstruksi/",
-        },
-        {
-          title: "Sertifikat Laik Fungsi (SLF)",
-          description:
-            "Jasa pengurusan SLF mulai dari kajian teknis hingga terbit sertifikat untuk pemenuhan regulasi pemerintah.",
-          link: "/layanan/slf/",
-        },
-        {
-          title: "Penyelidikan Tanah & Geoteknik",
-          description:
-            "Sondir dan Boring untuk memastikan daya dukung pondasi bangunan.",
-          link: "/layanan/penyelidikan-tanah-geoteknik/",
+            "Pemeriksaan dan evaluasi kondisi struktur melalui inspeksi visual, pengujian teknis, serta analisis struktur untuk mengidentifikasi kerusakan dan menentukan rekomendasi perbaikan maupun perkuatan.",
+          link: "/layanan/konsultasi-audit-struktur/",
         },
       ],
-      whyUsHeading: "Mengapa Memilih Kami?",
+      whyUsHeading: "Mengapa Memilih KRENUSA?",
       reasons: [
         {
-          title: "Tenaga Ahli Bersertifikat",
-          description: "Tim engineer berpengalaman dengan lisensi resmi.",
+          title: "Tenaga Ahli Berpengalaman",
+          description:
+            "Didukung tenaga ahli dan aplikator kompeten yang berpengalaman dalam pekerjaan perbaikan dan perkuatan struktur bangunan.",
         },
         {
-          title: "Peralatan Modern & Terbaru",
+          title: "Teknologi & Material Modern",
           description:
-            "Menggunakan alat ukur kalibrasi terbaru untuk akurasi data.",
+            "Menggunakan teknologi Fiber Reinforced Polymer (FRP) dan material berkualitas untuk solusi perkuatan struktur yang efektif.",
         },
         {
-          title: "Laporan Komprehensif",
+          title: "Solusi Efisien & Tepat Sasaran",
           description:
-            "Hasil audit detail yang diakui oleh instansi teknis terkait.",
+            "Pemilihan metode pekerjaan disesuaikan dengan kondisi struktur, kebutuhan teknis, serta efisiensi waktu dan biaya.",
         },
         {
-          title: "Layanan Seluruh Indonesia",
+          title: "Pengalaman Berbagai Proyek",
           description:
-            "Berbasis di Alam Sutera, siap melayani proyek di berbagai wilayah.",
+            "Berpengalaman menangani berbagai pekerjaan perbaikan dan perkuatan struktur pada bangunan maupun infrastruktur.",
+        },
+      ],
+    },
+    alur: {
+      eyebrow: "Alur Kerja Kami",
+      heading: "4 Tahap Perkuatan Struktur",
+      subtitle:
+        "Solusi teknis menyeluruh untuk memastikan kepatuhan standar SNI dan keamanan jangka panjang bangunan Anda.",
+      steps: [
+        {
+          step: "01",
+          title: "Survei Awal",
+          description:
+            "Peninjauan lokasi dan pengumpulan dokumen teknis untuk menentukan ruang lingkup pengujian.",
+        },
+        {
+          step: "02",
+          title: "Pengujian Lapangan",
+          description:
+            "Pengujian material menggunakan metode NDT dan DT untuk memperoleh data teknis yang akurat.",
+        },
+        {
+          step: "03",
+          title: "Analisis Data",
+          description:
+            "Data hasil pengujian dianalisis menggunakan perangkat lunak struktur modern.",
+        },
+        {
+          step: "04",
+          title: "Penyerahan Laporan",
+          description:
+            "Penyusunan laporan teknis lengkap beserta rekomendasi perbaikan dan penguatan struktur.",
         },
       ],
     },
@@ -167,37 +149,68 @@ export const home = {
       ],
     },
     faqSection: {
-      heading: "Pertanyaan Umum Seputar Konsultan Audit Struktur",
+      heading: "Pertanyaan Umum Seputar Jasa Perkuatan Struktur Bangunan",
       subtitle:
-        "Temukan jawaban atas pertanyaan yang sering diajukan mengenai prosedur, biaya, waktu, dan legalitas audit struktur bangunan.",
+        "Temukan jawaban atas pertanyaan yang sering diajukan mengenai metode, biaya, waktu pengerjaan, dan kualitas pekerjaan perkuatan struktur bangunan.",
       items: [
         {
-          question: "Apa itu jasa konsultan audit struktur?",
+          question: "Apa itu jasa perkuatan struktur bangunan?",
           answer:
-            "Jasa konsultan audit struktur adalah layanan pemeriksaan menyeluruh terhadap kesehatan dan keamanan bangunan untuk memastikan struktur masih layak huni dan aman digunakan.",
+            "Jasa perkuatan struktur bangunan adalah layanan untuk menambah atau mengembalikan kapasitas elemen struktur seperti kolom, balok, dan pelat agar bangunan tetap aman dan sanggup memikul beban. Pekerjaan ini dilakukan pada struktur yang sudah berdiri, tanpa perlu membongkar bangunan secara total.",
         },
         {
-          question: "Kapan sebuah bangunan membutuhkan audit struktur?",
+          question: "Kapan sebuah bangunan perlu diperkuat?",
           answer:
-            "Bangunan membutuhkan audit jika terjadi retakan yang mencurigakan, perubahan fungsi bangunan (misal: rumah menjadi gudang), setelah terjadi gempa atau kebakaran, atau jika usia bangunan sudah lebih dari 20 tahun.",
+            "Perkuatan umumnya diperlukan jika terdapat retak struktural, beton yang mengalami penurunan mutu atau korosi tulangan, perubahan fungsi bangunan yang menambah beban, penambahan lantai, kerusakan akibat gempa atau kebakaran, serta ketika hasil audit struktur menunjukkan kapasitas elemen tidak lagi memenuhi persyaratan.",
         },
         {
-          question: "Berapa biaya jasa audit struktur?",
+          question: "Apa saja metode perkuatan struktur yang digunakan?",
           answer:
-            "Biaya bersifat sangat variatif tergantung luas bangunan, lokasi, dan tingkat kerumitan pengujian yang diperlukan. Hubungi kami untuk mendapatkan penawaran harga terbaik.",
+            "Metode yang umum digunakan antara lain carbon FRP (fiber reinforced polymer), jacketing beton, steel plate bonding, injeksi epoksi dan grouting untuk retak, serta penambahan elemen baja. Pemilihan metode disesuaikan dengan kondisi struktur, jenis kerusakan, beban rencana, dan kebutuhan operasional bangunan.",
         },
         {
           question:
-            "Apakah laporan audit struktur dapat digunakan untuk pengurusan SLF?",
+            "Apa perbedaan perkuatan struktur dengan renovasi atau perbaikan biasa?",
           answer:
-            "Ya, laporan dari PT Join Teknologi Internasional disusun secara teknis dan profesional sehingga dapat menjadi basis data pendukung untuk pengurusan Sertifikat Laik Fungsi (SLF).",
+            "Renovasi atau perbaikan biasa umumnya berfokus pada tampilan atau fungsi ruang. Perkuatan struktur berfokus pada kapasitas pikul beban dan keamanan, sehingga membutuhkan evaluasi teknis, perhitungan, dan metode kerja khusus agar elemen struktur benar-benar bertambah kuat.",
+        },
+        {
+          question: "Apakah perlu audit struktur sebelum melakukan perkuatan?",
+          answer:
+            "Sangat dianjurkan. Audit atau investigasi struktur menunjukkan kondisi aktual bangunan, seperti mutu beton, kondisi tulangan, dan penyebab kerusakan. Data ini menjadi dasar untuk menentukan elemen mana yang perlu diperkuat dan metode yang paling tepat, sehingga solusi lebih efektif dan efisien.",
+        },
+        {
+          question: "Berapa biaya jasa perkuatan struktur bangunan?",
+          answer:
+            "Biaya bergantung pada jumlah dan jenis elemen yang diperkuat, luas area pekerjaan, metode yang dipilih, tingkat kerusakan, serta kondisi dan akses di lokasi. Karena itu penawaran disusun setelah survei awal. Hubungi kami untuk konsultasi awal dan estimasi biaya.",
+        },
+        {
+          question: "Berapa lama waktu pengerjaan perkuatan struktur?",
+          answer:
+            "Durasi bervariasi mengikuti lingkup pekerjaan dan metode yang digunakan. Perkuatan skala kecil dapat selesai relatif cepat, sedangkan proyek besar membutuhkan tahapan yang lebih panjang. Jadwal kerja yang jelas disusun bersama Anda setelah survei dan penentuan metode.",
+        },
+        {
+          question:
+            "Apakah bangunan harus dikosongkan selama pekerjaan perkuatan?",
+          answer:
+            "Tidak selalu. Beberapa metode, seperti carbon FRP, dapat dikerjakan tanpa pembongkaran besar sehingga gangguan terhadap aktivitas bangunan relatif kecil. Keputusan akhir bergantung pada metode, kondisi struktur, dan hasil evaluasi keselamatan di lokasi.",
+        },
+        {
+          question: "Apa itu carbon FRP dan apa keunggulannya?",
+          answer:
+            "Carbon FRP adalah material komposit berbahan serat karbon dengan perekat epoksi yang dipasang pada permukaan beton untuk menambah kapasitas lentur, geser, atau kekangan kolom. Keunggulannya antara lain ringan, kuat, tidak berkarat, dan tidak menambah dimensi elemen secara signifikan. Pada bangunan yang berisiko kebakaran, FRP perlu dilengkapi lapisan pelindung.",
+        },
+        {
+          question: "Elemen dan jenis bangunan apa saja yang bisa diperkuat?",
+          answer:
+            "Perkuatan dapat dilakukan pada kolom, balok, pelat lantai, dan dinding beton. Layanan ini sesuai untuk berbagai jenis bangunan dan infrastruktur, seperti gedung, pabrik, gudang, jembatan, dan dermaga, selama kondisi strukturnya telah dievaluasi.",
         },
       ],
     },
     artikelSection: {
-      heading: "Informasi Dan Berita Terbaru",
+      heading: "Artikel & Berita Terbaru",
       subtitle:
-        "Jelajahi artikel dan panduan terbaru dari kami untuk memahami pentingnya audit, sertifikasi, dan desain teknis dalam memastikan kesuksesan proyek Anda.",
+        "Jelajahi artikel dan panduan terbaru dari kami untuk memahami pentingnya perbaikan, perkuatan, keamanan dan infrastruktur bangunan dalam memastikan kesuksesan proyek Anda.",
       emptyMessage: "Belum ada artikel.",
       readMoreLabel: "Baca Lebih Banyak Artikel",
       readMoreAriaLabel:
@@ -210,10 +223,10 @@ export const home = {
       logoAlt: "Logo Klien",
     },
     ctaSection: {
-      heading: "Siap Memulai Proyek Anda?",
+      heading: "Siap Memperkuat Struktur Bangunan Anda?",
       description:
-        "Konsultasikan kebutuhan audit struktur, desain bangunan, maupun investigasi geoteknik bersama tim profesional kami secara <b>Gratis!</b>",
-      buttonLabel: "Konsultasi",
+        "Konsultasikan kebutuhan perbaikan dan perkuatan struktur bangunan maupun gedung Anda bersama tim ahli kami secara <b>Gratis!</b>",
+      buttonLabel: "Konsultasi Gratis",
     },
   },
 
@@ -226,122 +239,104 @@ export const home = {
         "Professional building consultancy services: structural audits, structural design, geotechnical investigations, and trusted construction management in Indonesia.",
     },
     hero: {
-      title: "Trusted Building Consultant<br />Services in Indonesia",
+      title:
+        "Building Repair & Structural Strengthening<br />Services in Indonesia",
       subtitle:
-        "Ensure the safety and structural integrity of your building with certified and trusted consulting services in Indonesia.",
+        "Enhance the safety and structural integrity of your buildings with professional building repair and structural strengthening solutions, delivered through proven engineering methods and innovative technologies.",
       cta: "Consultation",
     },
     about: {
-      heading: "Thorough Building Structure Audit,<br />Trusted Safety",
+      heading: "Specialists in Building Repair &<br />Structural Strengthening",
       headingSubtitle:
-        "Comprehensive technical solutions to ensure SNI standard compliance<br />and the long-term safety of your building.",
+        "Innovative solutions to restore structural strength, enhance load-bearing capacity, and extend the service life of buildings.",
       cardTitle: "About Us",
       cardDescription:
-        "PT. Join Teknologi Internasional is an independent multidisciplinary firm dedicated to providing complete management services in construction and infrastructure. As an experienced structural audit consultant, we understand that the safety of your property assets is our top priority.",
-      readMore: "Read More",
-    },
-    kapanAudit: {
-      eyebrow: "Building Structure Audit",
-      heading: "When Does Your Building Need an Audit?",
-      subtitle:
-        "Structural quality decline isn't always visible to the naked eye. A structural audit helps identify potential risks before they become issues that endanger occupants or building assets.",
-      conditions: [
-        {
-          title: "SLF Renewal",
-          description:
-            "Requires a structural audit report as a supporting document for processing the Certificate of Functional Suitability (SLF).",
-        },
-        {
-          title: "Aging Buildings",
-          description:
-            "Buildings that have been in use for more than 10–20 years need to be evaluated to ensure material degradation doesn't compromise safety.",
-        },
-        {
-          title: "Structural Damage",
-          description:
-            "Cracks appearing in beams, columns, slabs, or signs of rebar corrosion that could affect the building's strength.",
-        },
-        {
-          title: "Change of Building Function",
-          description:
-            "A change in function or the addition of floors can increase structural load, requiring re-evaluation.",
-        },
-        {
-          title: "Post-Earthquake & Fire",
-          description:
-            "An audit is needed to ensure the structure remains safe to use after being affected by a disaster or extreme event.",
-        },
-      ],
-      cta: {
-        badge: "Join Insight",
-        title: "Structural Audit Guide",
-        description:
-          "Learn the warning signs a building needs a structural audit and preventive steps you can take early on.",
-        buttonLabel: "Read Article",
-      },
+        "PT Kreasi Nusantara Perkasa (KRENUSA) is a company specializing in building and infrastructure repair and structural strengthening services. We provide technical solutions through the application of Fiber Reinforced Polymer (FRP) technology, concrete crack repair, structural rehabilitation, and structural condition assessments. Through the right approach and carefully selected methods tailored to each structural requirement, we are committed to maintaining the strength, safety, and reliability of your buildings.",
+      readMore: "Learn More",
     },
     layananSection: {
-      heading: "Our Services",
+      heading: "Trusted Building Repair & Structural Strengthening Services",
       subtitle:
-        "As a civil engineering consultant, we provide various professional services to ensure your project runs optimally.",
+        "PT Kreasi Nusantara Perkasa provides professional building and infrastructure repair, rehabilitation, and structural strengthening services through modern technologies and proven engineering methods.",
       services: [
         {
-          title: "Building Structure Audit & Calculation Services",
+          title: "FRP Concrete Structural Strengthening",
           description:
-            "Structural calculation services with digital modeling & Non-Destructive Testing (NDT) for valid technical reports.",
-          link: "/en/services/structural-audit/",
+            "Structural strengthening solutions for concrete columns, beams, and other structural elements using Fiber Reinforced Polymer (FRP) technology, including carbon and glass fiber materials, to enhance structural capacity and strength.",
+          link: "/en/services/frp-structural-strengthening/",
         },
         {
-          title: "Building Construction Permit (PBG)",
+          title: "Building Structural Rehabilitation",
           description:
-            "Transformation from IMB to PBG with a transparent and timely process.",
-          link: "/en/services/building-permits/",
+            "Repair and rehabilitation of buildings experiencing structural deterioration, damage, corrosion, or changing load requirements to restore structural functionality and reliability.",
+          link: "/en/services/structural-rehabilitation/",
         },
         {
-          title: "Mechanical, Electrical, & Plumbing (MEP) Planning",
+          title: "Concrete Crack Repair (Injection Method)",
           description:
-            "Detailed engineering design covering civil, ME (Mechanical Electrical), and plumbing or MEP.",
-          link: "/en/services/mep-planning/",
+            "Concrete crack repair using specialized injection methods, including epoxy injection, selected according to the characteristics of the damage to fill cracks and restore concrete integrity.",
+          link: "/en/services/concrete-crack-repair/",
         },
         {
-          title: "Construction Management & Supervision",
+          title: "Structural Engineering Consultation & Assessment",
           description:
-            "Ensuring the project runs according to technical specifications and safety standards.",
-          link: "/en/services/construction-management/",
-        },
-        {
-          title: "Certificate of Functional Suitability (SLF)",
-          description:
-            "SLF processing services from technical review to certificate issuance for government regulation compliance.",
-          link: "/en/services/slf/",
-        },
-        {
-          title: "Soil & Geotechnical Investigation",
-          description:
-            "Sondir and Boring tests to ensure the foundation's bearing capacity.",
-          link: "/en/services/geotechnical-investigation/",
+            "Structural inspections and condition assessments through visual inspections, technical testing, and structural analysis to identify damage and determine appropriate repair and strengthening recommendations.",
+          link: "/en/services/structural-consultation-assessment/",
         },
       ],
-      whyUsHeading: "Why Choose Us?",
+      whyUsHeading: "Why Choose KRENUSA?",
       reasons: [
         {
-          title: "Certified Expert Personnel",
-          description: "Experienced engineering team with official licenses.",
+          title: "Experienced Professionals",
+          description:
+            "Supported by competent engineers and skilled applicators with experience in building repair and structural strengthening projects.",
         },
         {
-          title: "Modern & Latest Equipment",
+          title: "Modern Technology & Materials",
           description:
-            "Using the latest calibrated measuring tools for data accuracy.",
+            "Utilizing Fiber Reinforced Polymer (FRP) technology and quality materials to deliver effective structural strengthening solutions.",
         },
         {
-          title: "Comprehensive Reports",
+          title: "Efficient & Tailored Solutions",
           description:
-            "Detailed audit results recognized by relevant technical agencies.",
+            "Selecting appropriate engineering methods based on structural conditions, technical requirements, and time and cost efficiency.",
         },
         {
-          title: "Nationwide Service Coverage",
+          title: "Diverse Project Experience",
           description:
-            "Based in Alam Sutera, ready to serve projects across various regions.",
+            "Experienced in handling various building and infrastructure repair and structural strengthening projects.",
+        },
+      ],
+    },
+    alur: {
+      eyebrow: "Our Workflow",
+      heading: "4 Stages of Structural Strengthening",
+      subtitle:
+        "Comprehensive technical solutions to ensure SNI standard compliance and the long-term safety of your building.",
+      steps: [
+        {
+          step: "01",
+          title: "Initial Survey",
+          description:
+            "Site review and technical document collection to determine the scope of testing.",
+        },
+        {
+          step: "02",
+          title: "Field Testing",
+          description:
+            "Material testing using NDT and DT methods to obtain accurate technical data.",
+        },
+        {
+          step: "03",
+          title: "Data Analysis",
+          description:
+            "Test result data is analyzed using modern structural software.",
+        },
+        {
+          step: "04",
+          title: "Report Delivery",
+          description:
+            "Preparation of a complete technical report along with structural repair and reinforcement recommendations.",
         },
       ],
     },
@@ -385,37 +380,69 @@ export const home = {
       ],
     },
     faqSection: {
-      heading: "Frequently Asked Questions About Structural Audit Consultants",
+      heading:
+        "Frequently Asked Questions About Structural Strengthening Services",
       subtitle:
-        "Find answers to frequently asked questions regarding the procedures, costs, time, and legality of building structural audits.",
+        "Find answers to common questions about methods, costs, timelines, and work quality in building structural strengthening projects.",
       items: [
         {
-          question: "What is a structural audit consulting service?",
+          question: "What is building structural strengthening service?",
           answer:
-            "A structural audit consulting service is a comprehensive inspection of a building's health and safety to ensure the structure remains habitable and safe to use.",
+            "Building structural strengthening is a service that increases or restores the capacity of structural elements such as columns, beams, and slabs so that a building remains safe and able to carry its loads. The work is carried out on existing structures without the need to demolish the building entirely.",
         },
         {
-          question: "When does a building need a structural audit?",
+          question: "When does a building need to be strengthened?",
           answer:
-            "A building needs an audit if suspicious cracks appear, the building's function changes (e.g., from a house to a warehouse), after an earthquake or fire, or if the building is more than 20 years old.",
+            "Strengthening is generally needed when there are structural cracks, deteriorated concrete or corroded reinforcement, a change of building use that increases loads, the addition of floors, damage from an earthquake or fire, or when a structural audit shows that an element no longer meets the required capacity.",
         },
         {
-          question: "How much does a structural audit service cost?",
+          question: "What strengthening methods are used?",
           answer:
-            "The cost varies greatly depending on the building's size, location, and the complexity of the required testing. Contact us to get the best price quote.",
+            "Common methods include carbon FRP (fiber reinforced polymer), concrete jacketing, steel plate bonding, epoxy injection and grouting for cracks, and the addition of steel elements. The method is selected based on the condition of the structure, the type of damage, the design loads, and the operational needs of the building.",
         },
         {
           question:
-            "Can a structural audit report be used for processing an SLF?",
+            "What is the difference between structural strengthening and regular renovation or repair?",
           answer:
-            "Yes, reports from PT Join Teknologi Internasional are prepared technically and professionally, so they can serve as supporting data for processing a Certificate of Functional Suitability (SLF).",
+            "Regular renovation or repair usually focuses on appearance or the function of a space. Structural strengthening focuses on load-carrying capacity and safety, so it requires technical evaluation, calculations, and specialized work methods to make sure the structural elements genuinely become stronger.",
+        },
+        {
+          question: "Is a structural audit required before strengthening?",
+          answer:
+            "It is strongly recommended. A structural audit or investigation reveals the actual condition of the building, such as concrete strength, reinforcement condition, and the cause of damage. This data is the basis for deciding which elements need strengthening and which method is most suitable, making the solution more effective and efficient.",
+        },
+        {
+          question: "How much does structural strengthening cost?",
+          answer:
+            "The cost depends on the number and type of elements being strengthened, the work area, the chosen method, the level of damage, and site conditions and access. For this reason, a quotation is prepared after an initial survey. Contact us for an initial consultation and cost estimate.",
+        },
+        {
+          question: "How long does a strengthening project take?",
+          answer:
+            "Duration varies with the scope of work and the method used. Small-scale strengthening can be completed relatively quickly, while large projects require longer stages. A clear work schedule is prepared together with you after the survey and method selection.",
+        },
+        {
+          question:
+            "Does the building have to be vacated during strengthening work?",
+          answer:
+            "Not always. Some methods, such as carbon FRP, can be installed without major demolition, so disruption to building activities is relatively small. The final decision depends on the method, the condition of the structure, and the on-site safety evaluation.",
+        },
+        {
+          question: "What is carbon FRP and what are its advantages?",
+          answer:
+            "Carbon FRP is a composite material made of carbon fiber with epoxy adhesive, applied to concrete surfaces to increase flexural capacity, shear capacity, or column confinement. Its advantages include light weight, high strength, no corrosion, and no significant increase in element dimensions. In buildings with fire risk, FRP needs a protective coating.",
+        },
+        {
+          question: "Which elements and building types can be strengthened?",
+          answer:
+            "Strengthening can be applied to columns, beams, floor slabs, and concrete walls. The service suits many types of buildings and infrastructure, such as offices, factories, warehouses, bridges, and jetties, as long as the structural condition has been evaluated.",
         },
       ],
     },
     artikelSection: {
-      heading: "Latest News & Information",
+      heading: "Latest Articles & News",
       subtitle:
-        "Explore our latest articles and guides to understand the importance of audits, certifications, and technical design in ensuring your project's success.",
+        "Explore our latest articles and guides to understand the importance of building repair, strengthening, safety, and infrastructure in ensuring the success of your project.",
       emptyMessage: "No articles yet.",
       readMoreLabel: "Read More Articles",
       readMoreAriaLabel:
@@ -428,10 +455,10 @@ export const home = {
       logoAlt: "Client Logo",
     },
     ctaSection: {
-      heading: "Ready to Start Your Project?",
+      heading: "Ready to Strengthen Your Building?",
       description:
-        "Consult your structural audit, building design, or geotechnical investigation needs with our professional team, <b>Free of charge!</b>",
-      buttonLabel: "Consultation",
+        " Consult with our team of experts free of charge regarding your building or structural repair and reinforcement needs.",
+      buttonLabel: "Free Consultation",
     },
   },
 } as const;

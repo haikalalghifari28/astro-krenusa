@@ -1,15 +1,18 @@
+
 ---
 import { Icon } from "astro-icon/components";
+import ServicesBg from "../../images/sampul2.webp";
+import WhyUsBg from "../../images/sampul1.webp";
 
 interface ServiceItem {
-    title: string;
-    description: string;
-    link?: string;
+  title: string;
+  description: string;
+  link?: string;
 }
 
 interface ReasonItem {
-    title: string;
-    description: string;
+  title: string;
+  description: string;
 }
 
 interface Props {
@@ -18,119 +21,254 @@ interface Props {
   services: readonly ServiceItem[];
   whyUsHeading: string;
   reasons: readonly ReasonItem[];
+  readMoreLabel?: string;
 }
 
-const { heading, subtitle, services, whyUsHeading, reasons } = Astro.props;
+const {
+  heading,
+  subtitle,
+  services,
+  whyUsHeading,
+  reasons,
+  readMoreLabel = "Selengkapnya",
+} = Astro.props;
 
-// Icon tetap statis — urutan harus sama persis dengan urutan array "services" di home.ts
+// Icon layanan mengikuti urutan array services
 const serviceIcons = [
-  "heroicons:calculator",
   "heroicons:building-office-2",
-  "heroicons:cog-6-tooth",
   "heroicons:wrench-screwdriver",
-  "heroicons:document-check",
-  "heroicons:map",
+  "heroicons:beaker",
+  "heroicons:clipboard-document-check",
 ];
 
+// Icon alasan memilih kami
 const reasonIcons = [
   "heroicons:academic-cap",
-  "heroicons:wrench",
-  "heroicons:document-text",
-  "heroicons:globe-asia-australia",
+  "heroicons:cog-6-tooth",
+  "heroicons:check-badge",
+  "heroicons:building-office-2",
 ];
 
 const servicesWithIcon = services.map((item, index) => ({
   ...item,
-  icon: serviceIcons[index],
+  icon: serviceIcons[index] ?? "heroicons:building-office-2",
 }));
 
 const reasonsWithIcon = reasons.map((item, index) => ({
   ...item,
-  icon: reasonIcons[index],
+  icon: reasonIcons[index] ?? "heroicons:check-circle",
 }));
 ---
 
 <!-- LAYANAN -->
-<section id="services" class="bg-white py-14 lg:py-24">
-  <div class="mx-auto max-w-7xl px-6">
+<section id="services" class="relative bg-white">
 
-    <header class="mx-auto max-w-4xl text-center">
-      <h2 class="text-2xl md:text-3xl lg:text-[40px] font-bold text-amber-950">
-        {heading}
-      </h2>
+  <!-- BANNER -->
+  <div class="relative overflow-hidden bg-sky-700 pb-36 pt-14 lg:pb-52 lg:pt-24">
 
-      <p class="mx-auto mt-6 max-w-3xl text-sm md:text-lg leading-relaxed text-slate-600">
-        {subtitle}
-      </p>
-    </header>
+    <img
+      src={ServicesBg.src}
+      alt=""
+      width={ServicesBg.width}
+      height={ServicesBg.height}
+      loading="lazy"
+      decoding="async"
+      data-parallax
+      data-speed="0.18"
+      class="absolute inset-x-0 top-[-25%] h-[150%] w-full object-cover will-change-transform"
+      aria-hidden="true"
+    />
 
-    <div class="mt-20 grid gap-12 md:grid-cols-2">
+    <div
+      class="absolute inset-0 bg-linear-to-r from-sky-700/95 via-sky-700/85 to-sky-600/60"
+      aria-hidden="true"
+    ></div>
+
+    <div class="relative mx-auto max-w-7xl px-6 lg:px-12">
+      <header class="max-w-2xl" data-aos="fade-up">
+
+        <span
+          class="block h-1 w-12 bg-white"
+          aria-hidden="true"
+        ></span>
+
+        <h2
+          class="mt-5 text-xl font-extrabold leading-[1.2] tracking-tight text-white md:text-3xl lg:text-[34px]"
+        >
+          {heading}
+        </h2>
+
+        <p class="mt-4 text-xs leading-relaxed text-sky-50 md:text-base">
+          {subtitle}
+        </p>
+
+      </header>
+    </div>
+  </div>
+
+  <!-- SERVICE CARDS -->
+  <div
+    class="relative z-10 mx-auto -mt-24 max-w-7xl px-6 pb-14 lg:-mt-36 lg:px-12 lg:pb-24"
+  >
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 lg:gap-5">
+
       {
-        servicesWithIcon.map((service) => (
-          <a href={service.link}
-          class="block"
-          >
-          <article class="flex gap-6">
+        servicesWithIcon.map((service, i) => {
+          const Tag = service.link ? "a" : "article";
 
-            <div class="flex h-20 w-20 md:h-24 md:w-24 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-600">
-              <Icon name={service.icon} class="h-10 w-10 md:h-14 md:w-14" />
-            </div>
+          return (
+            <Tag
+              href={service.link}
+              class="group relative flex h-full flex-col overflow-hidden bg-white p-6 shadow-xl shadow-sky-900/10 ring-1 ring-sky-100 transition duration-300 hover:-translate-y-1 hover:ring-sky-500 focus-visible:outline focus-visible:outline-offset-2 focus-visible:outline-sky-600 lg:p-7"
+              data-aos="fade-up"
+              data-aos-delay={(i % 4) * 100}
+            >
 
-            <div>
-              <h3 class="text-lg md:text-xl font-bold text-amber-950">
+              <!-- Accent -->
+              <span
+                class="absolute left-0 top-0 h-1 w-full origin-left scale-x-0 bg-sky-500 transition-transform duration-300 group-hover:scale-x-100"
+                aria-hidden="true"
+              ></span>
+
+              <!-- Icon & Number -->
+              <div class="flex items-start justify-between">
+
+                <div
+                  class="flex h-12 w-12 items-center justify-center bg-sky-50 text-sky-600 transition-colors duration-300 group-hover:bg-sky-500 group-hover:text-white"
+                >
+                  <Icon name={service.icon} class="h-6 w-6" />
+                </div>
+
+                <span
+                  class="text-3xl font-extrabold text-sky-100"
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+              </div>
+
+              <!-- Content -->
+              <h3 class="mt-6 text-sm font-bold leading-snug text-slate-900 md:text-lg">
                 {service.title}
               </h3>
 
-              <p class="mt-3 leading-relaxed text-xs md:text-base text-slate-600">
+              <p class="mt-3 flex-1 text-xs leading-relaxed text-slate-600">
                 {service.description}
               </p>
-            </div>
 
-          </article>
-          </a>
-        ))
+              <!-- Link -->
+              {service.link && (
+                <span
+                  class="mt-6 inline-flex items-center gap-2 pt-1 text-xs md:text-sm font-bold text-sky-600"
+                >
+                  {readMoreLabel}
+
+                  <svg
+                    class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2.5"
+                      d="M5 12h14m-6-6 6 6-6 6"
+                    />
+                  </svg>
+                </span>
+              )}
+
+            </Tag>
+          );
+        })
       }
-    </div>
 
+    </div>
   </div>
 </section>
 
-<section class="bg-white pt-14 pb-24">
-  <div class="mx-auto w-[85%] md:max-w-7xl px-6">
 
-    <header class="text-center">
-      <h2 class="text-2xl md:text-3xl lg:text-[33px] font-bold text-amber-950">
+<!-- WHY CHOOSE US -->
+<section class="relative overflow-hidden bg-sky-700 py-14 lg:py-24">
+
+  <img
+    src={WhyUsBg.src}
+    alt=""
+    width={WhyUsBg.width}
+    height={WhyUsBg.height}
+    loading="lazy"
+    decoding="async"
+    data-parallax
+    data-speed="0.15"
+    class="absolute inset-x-0 top-[-20%] h-[140%] w-full object-cover will-change-transform"
+    aria-hidden="true"
+  />
+
+  <div
+    class="absolute inset-0 bg-linear-to-b from-sky-700/95 via-sky-700/90 to-sky-600/85"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-6 lg:px-12">
+
+    <!-- Heading -->
+    <header
+      class="mx-auto max-w-2xl text-center"
+      data-aos="fade-up"
+    >
+
+      <span
+        class="mx-auto block h-1 w-12 bg-white"
+        aria-hidden="true"
+      ></span>
+
+      <h2
+        class="mt-5 text-xl font-extrabold leading-[1.2] tracking-tight text-white md:text-2xl lg:text-[34px]"
+      >
         {whyUsHeading}
       </h2>
+
     </header>
 
+    <!-- Reason Cards -->
     <div
-      class="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4"
-      data-aos="fade-up"
-      data-aos-duration="1000"
+      class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4 lg:gap-5"
     >
+
       {
-        reasonsWithIcon.map((reason) => (
-          <article class="rounded-2xl bg-white p-10 text-center shadow-lg transition hover:-translate-y-2 hover:shadow-xl">
+        reasonsWithIcon.map((reason, i) => (
+          <article
+            class="group h-full bg-white p-6 shadow-xl shadow-sky-900/20 transition duration-300 hover:-translate-y-1"
+            data-aos="fade-up"
+            data-aos-delay={(i % 4) * 100}
+          >
 
-            <div class="mx-auto flex h-16 w-16 items-center justify-center text-amber-950">
-              <Icon name={reason.icon} class="h-14 w-14 text-black" />
+            <div
+              class="flex h-12 w-12 items-center justify-center bg-sky-500 text-white"
+            >
+              <Icon name={reason.icon} class="h-6 w-6" />
             </div>
 
-            <div>
-              <h3 class="text-lg md:text-xl lg:text-xl mt-6 font-bold text-amber-950">
-                {reason.title}
-              </h3>
+            <h3 class="mt-5 text-sm font-bold text-slate-900 md:text-lg">
+              {reason.title}
+            </h3>
 
-              <p class="mt-3 leading-relaxed text-slate-600 text-sm md:text-md lg:text-lg">
-                {reason.description}
-              </p>
-            </div>
+            <p class="mt-2 text-xs md:text-sm leading-relaxed text-slate-600">
+              {reason.description}
+            </p>
 
           </article>
         ))
       }
-    </div>
 
+    </div>
   </div>
 </section>
+
+<script>
+  import "../../scripts/parallax";
+</script>
