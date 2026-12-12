@@ -1,15 +1,15 @@
 export const artikel = {
   id: {
     meta: {
-      title: "Artikel & Insight | PT Join Teknologi Internasional",
+      title: "Artikel & Insight | PT Kreasi Nusantara Perkasa",
       description:
         "Pelajari panduan teknis, serta insight seputar Audit Struktur, Geoteknik, PBG, SLF & Konstruksi Bangunan dari tim ahli kami.",
     },
     hero: {
-      badge: "PT. Join Teknologi Internasional",
+      badge: "Artikel & Insight",
       heading: "Artikel & Insight",
       subtitle:
-        "Pelajari panduan teknis, serta insight seputar Audit Struktur, Geoteknik, <br />PBG, SLF & Konstruksi Bangunan dari tim ahli kami",
+        "Pelajari panduan teknis, serta insight seputar Perkuatan Struktur, Rehabilitasi, Perbaikan Retak Beton dan Manajemen Proyek Konstruksi dari tim ahli kami.",
     },
     listing: {
       emptyMessage: "Belum ada artikel.",
@@ -26,15 +26,15 @@ export const artikel = {
   },
   en: {
     meta: {
-      title: "Articles & Insights | PT Join Teknologi Internasional",
+      title: "Articles & Insights | PT Kreasi Nusantara Perkasa",
       description:
         "Explore technical guides and insights on Structural Audits, Geotechnics, Building Permits, SLF & Construction from our expert team.",
     },
     hero: {
-      badge: "PT. Join Teknologi Internasional",
+      badge: "Artikel & Insight",
       heading: "Articles & Insights",
       subtitle:
-        "Explore technical guides and insights on Structural Audits, Geotechnics, <br />Building Permits, SLF & Construction from our expert team",
+        "Explore technical guides and insights on structural strengthening, rehabilitation, concrete crack repair, and construction project management from our team of experts.",
     },
     listing: {
       emptyMessage: "No articles yet.",

@@ -1,7 +1,7 @@
 export const service = {
   id: {
     meta: {
-      title: "Layanan | PT Join Teknologi Internasional",
+      title: "Layanan | PT Kreasi Nusantara Perkasa",
       description:
         "Layanan konsultan bangunan profesional: audit struktur, perizinan PBG, perencanaan MEP, manajemen konstruksi, SLF, hingga penyelidikan tanah & geoteknik.",
     },
@@ -36,7 +36,7 @@ export const service = {
   },
   en: {
     meta: {
-      title: "Services | PT Join Teknologi Internasional",
+      title: "Services | PT Kreasi Nusantara Perkasa",
       description:
         "Professional building consulting services: structural audit, PBG permits, MEP planning, construction management, SLF, and soil & geotechnical investigation.",
     },
@@ -44,7 +44,7 @@ export const service = {
       eyebrow: "Our Services",
       title: "Building Consultant & <br />Professional Structural Audit",
       subtitle:
-        "PT Join Teknologi Internasional is an independent multidisciplinary firm providing structural audit services, engineering consultancy, and construction project management for various industry sectors in Indonesia.",
+        "PT Kreasi Nusantara Perkasa is an independent multidisciplinary firm providing structural audit services, engineering consultancy, and construction project management for various industry sectors in Indonesia.",
     },
     keahlian: {
       heading: "Our Expertise",

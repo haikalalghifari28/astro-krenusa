@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { Icon } from 'astro-icon/components';
 import Layout from '../../layouts/Layout.astro';
 import Navbar from '../../components/Navbar.astro';
 import Footer from '../../components/Footer.astro';
@@ -25,10 +26,12 @@ const lang = getLangFromUrl(Astro.url);
 const t = usePageTranslations(artikel, lang);
 
 const articlesBasePath = getLocalizedPath(lang, 'articles');
+const articlesIndexHref = getRelativeLocaleUrl(lang, articlesBasePath);
+
+const toDate = (date: Date | string) => (date instanceof Date ? date : new Date(date));
 
 function formatDate(date: Date | string) {
-  const d = date instanceof Date ? date : new Date(date);
-  return d.toLocaleDateString(t.detail.dateLocale, {
+  return toDate(date).toLocaleDateString(t.detail.dateLocale, {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -41,131 +44,205 @@ const jsonLd = {
   "headline": article.data.title,
   "description": article.data.description,
   "image": article.data.coverImage,
-  "datePublished": article.data.publishDate instanceof Date
-    ? article.data.publishDate.toISOString()
-    : new Date(article.data.publishDate).toISOString(),
+  "datePublished": toDate(article.data.publishDate).toISOString(),
   "author": {
     "@type": "Person",
     "name": article.data.author,
   },
   "publisher": {
     "@type": "Organization",
-    "name": "PT. JOIN TEKNOLOGI",
+    "name": "PT. Kreasi Nusantara Perkasa",
     "logo": {
       "@type": "ImageObject",
-      "url": "https://jointeknologi.com/logo.png"
+      // Pastikan URL logo ini benar-benar ada di situs Krenusa
+      "url": "https://krenusa.co.id/logo.png"
     }
   }
 };
 
 const allArticles = await getCollection('articles');
-const relatedArticles = allArticles.filter(
-  (a) => a.data.lang === lang && a.id !== article.id
-);
+const relatedArticles = allArticles
+  .filter((a) => a.data.lang === lang && a.id !== article.id)
+  .sort((a, b) => toDate(b.data.publishDate).getTime() - toDate(a.data.publishDate).getTime())
+  .slice(0, 3);
 ---
 
-<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-
 <Layout title={article.data.title} description={article.data.description}>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+
   <Navbar />
 
-  <section class="bg-linear-to-br from-amber-950 via-stone-900 to-black py-24">
-    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(251,191,36,.15),transparent_40%)]"></div>
-    <div class="mx-auto max-w-4xl px-6">
-      <nav aria-label="Breadcrumb" class="mb-4">
-        <ol class="flex flex-wrap items-center gap-2 text-sm text-slate-200">
-          <li>
-            <a href={getRelativeLocaleUrl(lang, '/')} class="hover:text-orange-400 transition-colors">
-              {t.detail.breadcrumbHome}
-            </a>
-          </li>
-          <li class="text-white">/</li>
-          <li>
-            <a href={getRelativeLocaleUrl(lang, '/artikel')} class="hover:text-orange-400 transition-colors">
-              {t.detail.breadcrumbArticles}
-            </a>
-          </li>
-          <li class="text-white">/</li>
-          <li class="text-white font-medium truncate max-w-50">
-            {article.data.title}
-          </li>
-        </ol>
-      </nav>
+  <!-- HEADER: teks kiri, cover kanan -->
+  <header class="relative isolate overflow-hidden bg-white pb-12 pt-28 lg:pb-16 lg:pt-36">
 
-      <span class="inline-flex rounded-full bg-orange-500/20 px-4 py-2 text-sm font-medium text-orange-300">
-        {article.data.category}
-      </span>
+    <!-- Corak: bentuk lembut di belakang cover -->
+    <svg
+      class="pointer-events-none absolute right-0 top-0 -z-10 h-48 w-72 md:h-72 md:w-120"
+      viewBox="0 0 400 260"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M400 0 V230 C 330 250, 250 190, 205 115 C 175 65, 115 20, 60 0 Z" fill="#e0f2fe" />
+      <path d="M400 275 C 320 290, 240 225, 190 148 C 155 92, 100 45, 40 20" stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round" opacity=".5" />
+    </svg>
 
-      <h1 class="mt-6 text-2xl font-bold leading-tight text-white md:text-4xl">
-        {article.data.title}
-      </h1>
+    <!-- Corak: dua garis di kiri bawah -->
+    <svg
+      class="pointer-events-none absolute bottom-0 left-0 -z-10 h-28 w-28 md:h-44 md:w-44"
+      viewBox="0 0 200 200"
+      fill="none"
+      aria-hidden="true"
+    >
+      <g stroke="#7dd3fc" stroke-width="1.5" stroke-linecap="round">
+        <path d="M0 120 L120 0" opacity=".4" />
+        <path d="M0 170 L170 0" opacity=".3" />
+      </g>
+    </svg>
 
-      <div class="mt-8 flex flex-wrap items-center gap-6 text-sm text-slate-200">
-        <span>📅 {t.detail.publishedLabel}: {formatDate(article.data.publishDate)}</span>
-        <span>📂 {t.detail.categoryLabel}: {article.data.category}</span>
-        {article.data.readingTime && (
-          <span>⏱️ {article.data.readingTime} {t.detail.readingTimeLabel}</span>
-        )}
-        <span>✍️ {article.data.author}</span>
+    <div class="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-14 lg:px-12">
+
+      <div class="lg:col-span-7">
+        <nav aria-label="Breadcrumb" class="mb-5">
+          <ol class="flex flex-wrap items-center gap-2 text-xs text-slate-500 md:text-sm">
+            <li>
+              <a href={getRelativeLocaleUrl(lang, '/')} class="transition-colors hover:text-sky-600">
+                {t.detail.breadcrumbHome}
+              </a>
+            </li>
+            <li class="text-slate-300" aria-hidden="true">/</li>
+            <li>
+              <a href={articlesIndexHref} class="transition-colors hover:text-sky-600">
+                {t.detail.breadcrumbArticles}
+              </a>
+            </li>
+            <li class="text-slate-300" aria-hidden="true">/</li>
+            <li class="max-w-48 truncate font-medium text-sky-600 sm:max-w-xs" aria-current="page">
+              {article.data.title}
+            </li>
+          </ol>
+        </nav>
+
+        <span
+          class="inline-flex items-center gap-2 rounded-full bg-sky-50 px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-sky-600 ring-1 ring-sky-200"
+        >
+          <span class="h-2 w-2 rounded-full bg-sky-500" aria-hidden="true"></span>
+          {article.data.category}
+        </span>
+
+        <h1
+          class="mt-5 text-2xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-3xl lg:text-[38px]"
+        >
+          {article.data.title}
+        </h1>
+
+        <p class="mt-5 border-l-4 border-sky-500 pl-4 text-sm leading-relaxed text-slate-600 md:text-base">
+          {article.data.description}
+        </p>
       </div>
-    </div>
-  </section>
 
-  <section class="-mt-12">
-    <div class="mx-auto max-w-4xl px-6">
-      <img
-        src={article.data.coverImage}
-        alt={article.data.coverAlt}
-        class="h-80 md:h-125 w-full rounded-3xl object-cover shadow-2xl"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-      />
-    </div>
-  </section>
+      <div class="lg:col-span-5">
+        <div class="cover relative aspect-4/3 overflow-hidden bg-sky-100">
+          <img
+            src={article.data.coverImage}
+            alt={article.data.coverAlt}
+            class="absolute inset-0 h-full w-full object-cover"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </div>
+      </div>
 
-  <section class="py-20 bg-white">
-    <div class="mx-auto max-w-4xl px-6">
-      <article class="mdx-content max-w-none">
+    </div>
+  </header>
+
+  <!-- ISI + SIDEBAR -->
+  <section class="bg-white pb-12 pt-4 lg:pb-20 lg:pt-8">
+    <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-14 lg:px-12">
+
+      <!-- Isi artikel -->
+      <article class="mdx-content max-w-none lg:col-span-8">
         <Content />
       </article>
-    </div>
-  </section>
 
-  <section class="py-10 lg:py-20 bg-white">
-    <div class="w-full md:max-w-[85%] mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-xl md:text-2xl font-bold text-gray-900 mb-8">
-        {t.detail.relatedHeading}
-      </h2>
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4">
+        <div class="space-y-5 lg:sticky lg:top-28">
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-        {relatedArticles
-          .slice(0, 3)
-          .map(related => (
-            <a
-              href={getRelativeLocaleUrl(lang, `${articlesBasePath}/${related.id}`)}
-              class="group block bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
-            >
-              <img
-                src={related.data.coverImage}
-                alt={related.data.coverAlt}
-                class="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-500"
-                loading="lazy"
-              />
-              <div class="p-5">
-                <h3 class="text-lg font-bold text-gray-900 group-hover:text-[#1a73e8] transition-colors line-clamp-2">
-                  {related.data.title}
-                </h3>
-                <time class="text-xs text-gray-400 mt-2 block">
-                  {formatDate(related.data.publishDate)}
-                </time>
-              </div>
-            </a>
-          ))
-        }
-      </div>
+          <!-- Info artikel -->
+          <div class="bg-sky-50 p-6 ring-1 ring-sky-100">
+            <ul class="space-y-4 text-xs text-slate-600 md:text-sm">
+              <li class="flex items-start gap-3">
+                <Icon name="heroicons:calendar-days" class="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+                <span>{t.detail.publishedLabel}: {formatDate(article.data.publishDate)}</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <Icon name="heroicons:folder" class="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+                <span>{t.detail.categoryLabel}: {article.data.category}</span>
+              </li>
+              {article.data.readingTime && (
+                <li class="flex items-start gap-3">
+                  <Icon name="heroicons:clock" class="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+                  <span>{article.data.readingTime} {t.detail.readingTimeLabel}</span>
+                </li>
+              )}
+              <li class="flex items-start gap-3">
+                <Icon name="heroicons:user" class="mt-0.5 h-4 w-4 shrink-0 text-sky-500" />
+                <span>{article.data.author}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Artikel terkait -->
+          {relatedArticles.length > 0 && (
+            <div class="bg-white p-6 ring-1 ring-sky-100">
+              <span class="block h-1 w-10 bg-sky-500" aria-hidden="true"></span>
+              <h2 class="mt-4 text-base font-extrabold text-slate-900 md:text-lg">
+                {t.detail.relatedHeading}
+              </h2>
+
+              <ul class="mt-5 space-y-5">
+                {relatedArticles.map((related) => (
+                  <li>
+                    <a
+                      href={getRelativeLocaleUrl(lang, `${articlesBasePath}/${related.id}`)}
+                      class="group flex gap-4"
+                    >
+                      <div class="relative h-16 w-20 shrink-0 overflow-hidden bg-sky-100">
+                        <img
+                          src={related.data.coverImage}
+                          alt={related.data.coverAlt}
+                          class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      </div>
+                      <div class="min-w-0">
+                        <h3 class="line-clamp-2 text-sm font-bold leading-snug text-slate-900 transition-colors group-hover:text-sky-600">
+                          {related.data.title}
+                        </h3>
+                        <time class="mt-1 block text-xs text-slate-500">
+                          {formatDate(related.data.publishDate)}
+                        </time>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
+        </div>
+      </aside>
+
     </div>
   </section>
 
   <Footer />
 </Layout>
+
+<style>
+  /* Sudut kanan atas dipotong, selaras dengan section lain */
+  .cover {
+    clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%);
+  }
+</style>

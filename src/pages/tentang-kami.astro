@@ -4,7 +4,6 @@ import '../styles/global.css';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../section/About/Hero.astro'
 import Profile from '../section/About/Profile.astro'
-import Keahlian from '../section/About/Keahlian.astro'
 import Visi from '../section/About/Visi-misi.astro'
 import Alur from '../section/About/Alur-kerja.astro'
 import Layanan from '../section/About/Layanan.astro'
@@ -32,11 +31,6 @@ const tHome = usePageTranslations(home, lang);
       paragraph1={t.profile.paragraph1}
       paragraph2={t.profile.paragraph2}
   />
-  <!-- <Keahlian
-      heading={t.keahlian.heading}
-      subtitle={t.keahlian.subtitle}
-      items={t.keahlian.items}
-  /> -->
   <Visi
         visiLabel={t.visi.visiLabel}
         visiTitle={t.visi.visiTitle}

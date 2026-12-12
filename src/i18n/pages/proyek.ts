@@ -1,7 +1,7 @@
 export const proyek = {
   id: {
     meta: {
-      title: "Proyek Kami | PT Join Teknologi Internasional",
+      title: "Proyek Kami | PT Kreasi Nusantara Perkasa",
       description:
         "Berbagai proyek audit struktur, perencanaan, pengawasan konstruksi, dan pengujian bangunan yang telah kami selesaikan di berbagai wilayah Indonesia.",
     },
@@ -17,7 +17,7 @@ export const proyek = {
   },
   en: {
     meta: {
-      title: "Our Projects | PT Join Teknologi Internasional",
+      title: "Our Projects | PT Kreasi Nusantara Perkasa",
       description:
         "Various structural audit, planning, construction supervision, and building testing projects we have completed across various regions of Indonesia.",
     },

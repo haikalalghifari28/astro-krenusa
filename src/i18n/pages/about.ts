@@ -1,7 +1,7 @@
 export const about = {
   id: {
     meta: {
-      title: "Tentang Kami | PT Join Teknologi Internasional",
+      title: "Tentang Kami | PT Kreasi Nusantara Perkasa",
       description: "",
     },
     hero: {
@@ -17,33 +17,6 @@ export const about = {
         "PT Kreasi Nusantara Perkasa (KRENUSA) merupakan perusahaan yang bergerak di bidang jasa perbaikan dan perkuatan struktur bangunan serta infrastruktur. ",
       paragraph2:
         "Kami menghadirkan solusi teknis melalui penerapan teknologi Fiber Reinforced Polymer (FRP), perbaikan retak beton, rehabilitasi struktur, serta evaluasi kondisi bangunan. Dengan pendekatan yang tepat dan pemilihan metode sesuai kebutuhan struktur, kami berkomitmen membantu menjaga kekuatan, keamanan, dan keandalan bangunan Anda.",
-    },
-    keahlian: {
-      heading: "Keahlian Kami",
-      subtitle:
-        "PT Kreasi Nusantara Perkasa menghadirkan layanan profesional di bidang perbaikan, rehabilitasi, dan perkuatan struktur bangunan serta infrastruktur melalui teknologi modern dan metode pengerjaan yang tepat.",
-      items: [
-        {
-          title: "Jasa Perkuatan Struktur Beton dengan FRP",
-          description:
-            "Solusi perkuatan struktur beton menggunakan teknologi Fiber Reinforced Polymer (FRP) untuk meningkatkan kapasitas, kekuatan, dan ketahanan struktur bangunan secara efektif tanpa menambah beban berlebih.",
-        },
-        {
-          title: "Jasa Rehabilitasi Struktur Bangunan",
-          description:
-            "Layanan pemulihan dan peningkatan kondisi struktur bangunan yang mengalami kerusakan atau penurunan kinerja, guna mengembalikan fungsi, keamanan, dan keandalan struktur sesuai kebutuhan.",
-        },
-        {
-          title: "Jasa Perbaikan Retak Beton (Concrete Injection)",
-          description:
-            "Penanganan retak pada beton melalui metode concrete injection untuk mengisi celah retakan, membantu memulihkan integritas struktur, serta mengurangi risiko kerusakan yang lebih luas.",
-        },
-        {
-          title: "Jasa Konsultasi & Audit Struktur Bangunan",
-          description:
-            "Layanan konsultasi dan pemeriksaan teknis struktur bangunan untuk mengevaluasi kondisi, kapasitas, serta tingkat keamanan struktur sebagai dasar rekomendasi perbaikan dan perkuatan.",
-        },
-      ],
     },
     visi: {
       visiLabel: "VISI",
@@ -94,7 +67,7 @@ export const about = {
   },
   en: {
     meta: {
-      title: "About Us | PT Join Teknologi Internasional",
+      title: "About Us | PT Kreasi Nusantara Perkasa",
       description: "",
     },
     hero: {
@@ -110,33 +83,6 @@ export const about = {
         "PT Kreasi Nusantara Perkasa (KRENUSA) is a company specializing in building and infrastructure repair and structural strengthening services.",
       paragraph2:
         "We provide technical solutions through the application of Fiber Reinforced Polymer (FRP) technology, concrete crack repair, structural rehabilitation, and structural condition assessments. Through the right approach and carefully selected methods tailored to each structural requirement, we are committed to maintaining the strength, safety, and reliability of your buildings.",
-    },
-    keahlian: {
-      heading: "Our Expertise",
-      subtitle:
-        "PT Kreasi Nusantara Perkasa provides professional services in building and infrastructure repair, rehabilitation, and structural strengthening, utilizing modern technology and appropriate engineering methods.",
-      items: [
-        {
-          title: "FRP Concrete Structural Strengthening",
-          description:
-            "Structural strengthening solutions using Fiber Reinforced Polymer (FRP) technology to enhance the load-bearing capacity, strength, and durability of concrete structures without adding excessive weight.",
-        },
-        {
-          title: "Building Structural Rehabilitation",
-          description:
-            "Comprehensive rehabilitation services for damaged or deteriorated building structures, aimed at restoring structural performance, safety, and reliability in accordance with project requirements.",
-        },
-        {
-          title: "Concrete Crack Repair (Concrete Injection)",
-          description:
-            "Specialized concrete crack repair using injection techniques to fill cracks, help restore structural integrity, and minimize the risk of further deterioration.",
-        },
-        {
-          title: "Structural Consulting & Building Assessment",
-          description:
-            "Professional structural consultation and technical assessment to evaluate building conditions, structural capacity, and safety, providing a reliable basis for repair and strengthening recommendations.",
-        },
-      ],
     },
     visi: {
       visiLabel: "VISION",

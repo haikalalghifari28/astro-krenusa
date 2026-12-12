@@ -2,15 +2,15 @@ export const kontak = {
   id: {
     meta: {
       title:
-        "Hubungi Kami - Konsultasi Gratis Jasa Audit Struktur Bangunan | Join Teknologi",
+        "Hubungi Kami - Konsultasi Gratis Jasa Perkuatan Struktur | PT Kreasi Nusantara Perkasa",
       description:
-        "Konsultasikan kebutuhan audit struktur, SLF, atau perizinan bangunan Anda secara gratis. Hubungi tim ahli bersertifikat kami sekarang.",
+        "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami sekarang.",
     },
     hero: {
       eyebrow: "Hubungi Kami",
       title: "Konsultasikan Kebutuhan Proyek Anda",
       subtitle:
-        "Konsultasikan kebutuhan audit struktur, pengurusan SLF, atau manajemen proyek konstruksi Anda bersama tim ahli bersertifikat kami sekarang.",
+        "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami sekarang.",
     },
     form: {
       infoHeading: "Informasi Kontak",
@@ -20,9 +20,9 @@ export const kontak = {
       addressValue:
         "Rukan Summa Village, Jl. Raya Curug Parigi, Sukabakti, Kec. Curug, Kabupaten Tangerang, Banten 15810",
       phoneLabel: "Telepon",
-      phoneValue: "+62-813-7692-8398",
+      phoneValue: "6287881328833",
       emailLabel: "Email",
-      emailValue: "marketing@jointeknologi.co.id",
+      emailValue: "info@krenusa.co.id",
       hoursLabel: "Jam Operasional",
       hoursValue: "Senin - Jumat<br />08.00 - 17.00 WIB",
       whatsappLabel: "Konsultasi",
@@ -40,15 +40,15 @@ export const kontak = {
   en: {
     meta: {
       title:
-        "Contact Us – Free Consultation for Building Structural Audit Services | Join the Technology",
+        "Contact Us – Free Consultation for Structural Strengthening Services | PT Kreasi Nusantara Perkasa",
       description:
-        "Consult your building structural audit, SLF, or construction permit needs for free. Contact our certified expert team now.",
+        "Consult with our team of certified experts regarding your needs for structural strengthening, rehabilitation, concrete crack repair, and construction project management.",
     },
     hero: {
       eyebrow: "Contact Us",
       title: "Consult Your Project Needs",
       subtitle:
-        "Consult your structural audit, SLF processing, or construction project management needs with our certified expert team now.",
+        "Consult with our team of certified experts regarding your needs for structural strengthening, rehabilitation, concrete crack repair, and construction project management.",
     },
     form: {
       infoHeading: "Contact Information",
@@ -58,9 +58,9 @@ export const kontak = {
       addressValue:
         "Rukan Summa Village, Jl. Raya Curug Parigi, Sukabakti, Kec. Curug, Kabupaten Tangerang, Banten 15810",
       phoneLabel: "Phone",
-      phoneValue: "+62-813-7692-8398",
+      phoneValue: "6287881328833",
       emailLabel: "Email",
-      emailValue: "marketing@jointeknologi.co.id",
+      emailValue: "info@krenusa.co.id",
       hoursLabel: "Operating Hours",
       hoursValue: "Monday - Friday<br />08:00 - 17:00 WIB",
       whatsappLabel: "Consultation",

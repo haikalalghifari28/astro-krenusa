@@ -1,6 +1,8 @@
+
 ---
 import { Image } from "astro:assets";
 import { sortedProjects } from "../../data/projects";
+
 interface Props {
   button: string;
 }
@@ -8,84 +10,235 @@ interface Props {
 const { button } = Astro.props;
 ---
 
-<section class="py-10 md:py-14">
-    <div class="mx-auto w-[95%] px-6">
+<section class="relative isolate overflow-hidden bg-slate-50 py-12 sm:py-16 lg:py-20">
 
-        <div id="project-grid" class="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
-            {sortedProjects.map((project, index) => (
-            <article class={`project-card ${index>= 8 ? "hidden-project hidden" : ""}`}>
-                <a
-                    href={`/proyek/${project.slug}/`}
-                    class="group block overflow-hidden rounded-lg border border-slate-200 bg-white text-left transition hover:shadow-xl"
-                    >
-                    <Image src={project.cover} alt={project.title} width={800} height={600} loading="lazy" />
+  <!-- Abstract Background -->
+  <div
+    class="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+    aria-hidden="true"
+  >
 
-                    <div class="p-6">
-                        <h2 class="text-base font-bold text-amber-950">
-                            {project.title}
-                        </h2>
+    <!-- Main gradient -->
+    <div class="absolute inset-0 bg-linear-to-br from-white via-sky-50/70 to-slate-100"></div>
 
-                        <div class="mt-4 border-t"></div>
+    <!-- Top right abstract blob -->
+    <div
+      class="absolute -right-40 -top-40 h-112.5 w-112.5 rounded-full bg-sky-200/40 blur-[90px] md:h-162.5 md:w-162.5"
+    ></div>
 
-                        <div class="mt-4 flex items-center justify-between gap-4">
-                            <p class="line-clamp-2 text-sm text-slate-600">
-                                {project.description}
-                            </p>
+    <!-- Bottom left abstract blob -->
+    <div
+      class="absolute -bottom-48 -left-40 h-112.5 w-112.5 rounded-full bg-blue-200/30 blur-[100px] md:h-150 md:w-150"
+    ></div>
 
-                            <span class="shrink-0 text-sm text-slate-500">
-                                {project.location}, {project.year}
-                            </span>
-                        </div>
-                    </div>
-                </a>
-            </article>
-            ))}
-        </div>
+    <!-- Middle blue glow -->
+    <div
+      class="absolute left-[35%] top-[35%] h-80 w-80 rounded-full bg-cyan-100/40 blur-[100px]"
+    ></div>
 
-        <div class="mt-12 text-center">
+    <!-- Large abstract curved shapes -->
+    <svg
+      class="absolute -right-24 -top-10 w-125 opacity-60 sm:w-175 lg:w-212.5"
+      viewBox="0 0 800 650"
+      fill="none"
+    >
+      <path
+        d="M800 0H420C470 110 570 150 600 280C630 420 720 490 800 520V0Z"
+        fill="#BAE6FD"
+        fill-opacity=".35"
+      />
 
-            <button id="load-more"
-                class="
-                    rounded-full
-                    bg-orange-500
-                    px-4
-                    py-2
-                    md:px-6
-                    md:py-3
-                    font-semibold
-                    text-white
-                    transition
-                    hover:bg-orange-600
-                  ">
-                {button}
-            </button>
+      <path
+        d="M800 70C650 70 600 140 580 250C550 400 680 500 800 560"
+        stroke="#38BDF8"
+        stroke-width="1.5"
+        opacity=".5"
+      />
 
-        </div>
+      <path
+        d="M800 115C670 115 630 180 610 280C580 410 690 520 800 590"
+        stroke="#0EA5E9"
+        stroke-width="1.5"
+        opacity=".3"
+      />
 
+      <path
+        d="M800 165C700 165 660 220 640 315C615 425 710 540 800 620"
+        stroke="#7DD3FC"
+        stroke-width="2"
+        opacity=".4"
+      />
+
+      <circle cx="650" cy="250" r="100" stroke="#7DD3FC" stroke-width="1" opacity=".3"/>
+      <circle cx="650" cy="250" r="140" stroke="#7DD3FC" stroke-width="1" opacity=".2"/>
+    </svg>
+
+    <!-- Bottom left abstract waves -->
+    <svg
+      class="absolute -bottom-10 -left-24 w-112.5 opacity-70 sm:w-150 lg:w-187.5"
+      viewBox="0 0 800 500"
+      fill="none"
+    >
+      <path
+        d="M0 500V300C150 200 240 240 350 330C470 430 600 450 800 500H0Z"
+        fill="#DBEAFE"
+        fill-opacity=".6"
+      />
+
+      <path
+        d="M0 350C150 250 240 280 370 370C490 450 620 480 800 500"
+        stroke="#38BDF8"
+        stroke-width="2"
+        opacity=".4"
+      />
+
+      <path
+        d="M0 390C150 290 260 320 390 405C520 485 650 500 800 500"
+        stroke="#0EA5E9"
+        stroke-width="1.5"
+        opacity=".3"
+      />
+
+      <path
+        d="M0 430C160 330 270 360 410 440C550 510 680 510 800 500"
+        stroke="#7DD3FC"
+        stroke-width="1.5"
+        opacity=".4"
+      />
+    </svg>
+
+    <!-- Geometric diagonal lines -->
+    <div class="absolute inset-0 abstract-lines opacity-30"></div>
+
+    <!-- Dot patterns -->
+    <div class="absolute right-8 top-1/3 h-40 w-40 dot-pattern opacity-40 sm:right-20 sm:h-56 sm:w-56"></div>
+
+    <div class="absolute bottom-20 left-1/3 hidden h-40 w-40 dot-pattern opacity-30 md:block"></div>
+
+    <!-- Floating geometric outline -->
+    <div class="absolute right-[12%] top-[45%] hidden h-20 w-20 rotate-45 rounded-xl border border-sky-300/40 lg:block"></div>
+
+    <div class="absolute bottom-[15%] right-[25%] hidden h-12 w-12 rotate-12 rounded-lg border border-blue-300/40 lg:block"></div>
+
+  </div>
+
+  <!-- Project Content -->
+  <div class="relative mx-auto w-full max-w-400 px-4 sm:px-6 lg:px-10">
+
+    <div
+      id="project-grid"
+      class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-7"
+    >
+      {sortedProjects.map((project, index) => (
+        <article class={`project-card ${index >= 8 ? "hidden-project hidden" : ""}`}>
+          <a
+            href={`/proyek/${project.slug}/`}
+            class="group block h-full overflow-hidden rounded-xl border border-white/80 bg-white/90 text-left shadow-sm backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-sky-200 hover:shadow-xl hover:shadow-sky-900/10"
+          >
+
+            <div class="relative overflow-hidden bg-slate-100">
+              <Image
+                src={project.cover}
+                alt={project.title}
+                width={800}
+                height={600}
+                loading="lazy"
+                class="aspect-4/3 w-full object-cover transition duration-500 group-hover:scale-105"
+              />
+
+              <div class="absolute inset-0 bg-linear-to-t from-slate-900/20 to-transparent opacity-0 transition duration-300 group-hover:opacity-100"></div>
+            </div>
+
+            <div class="flex flex-col p-5 sm:p-6">
+
+              <h2 class="text-sm md:text-base font-bold leading-snug text-slate-900 transition group-hover:text-sky-700">
+                {project.title}
+              </h2>
+
+              <div class="mt-4 h-px w-full bg-slate-200"></div>
+
+              <div class="mt-4 flex flex-col gap-3">
+
+                <p class="line-clamp-2 text-xs md:text-sm leading-relaxed text-slate-600">
+                  {project.description}
+                </p>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-slate-500">
+                  <span class="flex items-center gap-1.5">
+                    <svg class="h-3.5 w-3.5 text-sky-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                      <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                    {project.location}
+                  </span>
+
+                  <span>{project.year}</span>
+                </div>
+
+              </div>
+            </div>
+
+          </a>
+        </article>
+      ))}
     </div>
+
+    <!-- Load More -->
+    <div class="mt-10 text-center sm:mt-14">
+      <button
+        id="load-more"
+        class="inline-flex items-center justify-center gap-2 rounded-full bg-linear-to-r from-sky-600 to-blue-700 px-7 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-600/20 transition hover:-translate-y-0.5 hover:from-sky-700 hover:to-blue-800 hover:shadow-xl active:translate-y-0"
+      >
+        {button}
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="m6 9 6 6 6-6"/>
+        </svg>
+      </button>
+    </div>
+
+  </div>
 </section>
 
+<style>
+  /* Abstract diagonal pattern */
+  .abstract-lines {
+    background-image:
+      repeating-linear-gradient(
+        135deg,
+        transparent 0px,
+        transparent 70px,
+        rgba(14, 116, 190, 0.07) 71px,
+        transparent 72px
+      );
+  }
+
+  /* Dot pattern */
+  .dot-pattern {
+    background-image: radial-gradient(
+      rgba(14, 116, 190, 0.3) 1.2px,
+      transparent 1.2px
+    );
+    background-size: 16px 16px;
+    mask-image: radial-gradient(circle, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(circle, black 20%, transparent 75%);
+  }
+</style>
+
 <script>
-    let visible = 8;
+  let visible = 8;
 
-    const cards = document.querySelectorAll(".hidden-project");
+  const cards = document.querySelectorAll(".hidden-project");
+  const loadMoreButton = document.getElementById("load-more");
 
-    document
-        .getElementById("load-more")
-        ?.addEventListener("click", () => {
+  loadMoreButton?.addEventListener("click", () => {
+    for (let i = visible - 8; i < visible; i++) {
+      cards[i]?.classList.remove("hidden");
+    }
 
-            for (
-                let i = visible - 8; i < visible; i++
-            ) {
-                cards[i]?.classList.remove("hidden");
-            }
+    visible += 8;
 
-            visible += 8;
-
-            if (visible > cards.length + 8) {
-                document
-                    .getElementById("load-more")
-                    ?.remove();
-            }
-        });
+    if (visible >= cards.length + 8) {
+      loadMoreButton.remove();
+    }
+  });
 </script>

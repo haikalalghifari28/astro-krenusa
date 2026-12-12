@@ -1,19 +1,19 @@
 export const klien = {
   id: {
     meta: {
-      title: "Klien Kami | PT Join Teknologi Internasional",
+      title: "Klien Kami | PT Kreasi Nusantara Perkasa",
       description:
-        "PT Join Teknologi Internasional telah membantu berbagai perusahaan swasta, instansi pemerintah, industri, hingga pengembang properti dalam audit struktur, konsultansi teknik, dan manajemen konstruksi.",
+        "PT Kreasi Nusantara Perkasa telah membantu berbagai perusahaan swasta, instansi pemerintah, industri, hingga pengembang properti dalam audit struktur, konsultansi teknik, dan manajemen konstruksi.",
     },
     hero: {
       eyebrow: "Klien Kami",
       title:
         "Dipercayai Oleh Berbagai Instansi <br />dan Perusahaan di Indonesia",
       subtitle:
-        "PT Join Teknologi Internasional telah membantu berbagai perusahaan swasta, instansi pemerintah, industri, hingga pengembang properti dalam audit struktur, konsultansi teknik, dan manajemen konstruksi.",
+        "PT Kreasi Nusantara Perkasa telah membantu berbagai perusahaan swasta, instansi pemerintah, industri, hingga pengembang properti dalam audit struktur, konsultansi teknik, dan manajemen konstruksi.",
     },
     klienSection: {
-      eyebrow: "KLIEN KAMI",
+      eyebrow: "Klien Kami",
       heading: "Dipercayai Oleh Instansi & Perusahaan Terkemuka",
       logoAlt: "Logo Klien",
     },
@@ -68,18 +68,18 @@ export const klien = {
   },
   en: {
     meta: {
-      title: "Our Clients | PT Join Teknologi Internasional",
+      title: "Our Clients | PT Kreasi Nusantara Perkasa",
       description:
-        "PT Join Teknologi Internasional has assisted various private companies, government institutions, industries, and property developers in structural audits, engineering consultancy, and construction management.",
+        "PT Kreasi Nusantara Perkasa has assisted various private companies, government institutions, industries, and property developers in structural audits, engineering consultancy, and construction management.",
     },
     hero: {
       eyebrow: "Our Clients",
       title: "Trusted by Various Institutions <br />and Companies in Indonesia",
       subtitle:
-        "PT Join Teknologi Internasional has assisted various private companies, government institutions, industries, and property developers in structural audits, engineering consultancy, and construction management.",
+        "PT Kreasi Nusantara Perkasa has assisted various private companies, government institutions, industries, and property developers in structural audits, engineering consultancy, and construction management.",
     },
     klienSection: {
-      eyebrow: "OUR CLIENTS",
+      eyebrow: "Our Clients",
       heading: "Trusted by Leading Institutions & Companies",
       logoAlt: "Client Logo",
     },

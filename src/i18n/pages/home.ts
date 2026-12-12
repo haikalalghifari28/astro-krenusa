@@ -3,7 +3,7 @@ export const home = {
   id: {
     meta: {
       title:
-        "Jasa Konsultan Bangunan & Audit Struktur Terpercaya | PT Join Teknologi Internasional",
+        "Jasa Konsultan Bangunan & Audit Struktur Terpercaya | PT Kreasi Nusantara Perkasa",
       description:
         "Jasa konsultan bangunan profesional: audit struktur, desain struktur, investigasi geoteknik, dan manajemen konstruksi terpercaya di Indonesia.",
     },
@@ -18,7 +18,6 @@ export const home = {
       heading: "Spesialis Perbaikan & Perkuatan<br />Struktur Bangunan",
       headingSubtitle:
         "Solusi inovatif untuk memulihkan kekuatan, meningkatkan kapasitas, dan memperpanjang usia layanan bangunan.",
-      cardTitle: "Tentang Kami",
       cardDescription:
         "PT Kreasi Nusantara Perkasa (KRENUSA) merupakan perusahaan yang bergerak di bidang jasa perbaikan dan perkuatan struktur bangunan serta infrastruktur. Kami menghadirkan solusi teknis melalui penerapan teknologi Fiber Reinforced Polymer (FRP), perbaikan retak beton, rehabilitasi struktur, serta evaluasi kondisi bangunan. Dengan pendekatan yang tepat dan pemilihan metode sesuai kebutuhan struktur, kami berkomitmen membantu menjaga kekuatan, keamanan, dan keandalan bangunan Anda.",
       readMore: "Selengkapnya",
@@ -78,8 +77,7 @@ export const home = {
       ],
     },
     alur: {
-      eyebrow: "Alur Kerja Kami",
-      heading: "4 Tahap Perkuatan Struktur",
+      heading: "Alur Kerja Kami",
       subtitle:
         "Solusi teknis menyeluruh untuk memastikan kepatuhan standar SNI dan keamanan jangka panjang bangunan Anda.",
       steps: [
@@ -111,7 +109,7 @@ export const home = {
     },
     proyekSection: {
       eyebrow: "PORTOFOLIO",
-      heading: "Proyek Kami",
+      heading: "Proyek Terbaru Kami",
       subtitle:
         "Pengalaman kami mencakup berbagai proyek konstruksi, investigasi teknis, dan konsultasi yang telah membantu banyak perusahaan dan instansi di Indonesia.",
       projects: [
@@ -214,11 +212,10 @@ export const home = {
       emptyMessage: "Belum ada artikel.",
       readMoreLabel: "Baca Lebih Banyak Artikel",
       readMoreAriaLabel:
-        "Baca lebih banyak artikel dari PT. Join Teknologi Internasional",
+        "Baca lebih banyak artikel dari PT. Kreasi Nusantara Perkasa",
       dateLocale: "id-ID",
     },
     klienSection: {
-      eyebrow: "KLIEN KAMI",
       heading: "Dipercayai Oleh Instansi & Perusahaan Terkemuka",
       logoAlt: "Logo Klien",
     },
@@ -234,7 +231,7 @@ export const home = {
   en: {
     meta: {
       title:
-        "Trusted Building Consultancy & Structural Audit Services | PT Join Teknologi Internasional",
+        "Trusted Building Consultancy & Structural Audit Services | PT Kreasi Nusantara Perkasa",
       description:
         "Professional building consultancy services: structural audits, structural design, geotechnical investigations, and trusted construction management in Indonesia.",
     },
@@ -249,7 +246,6 @@ export const home = {
       heading: "Specialists in Building Repair &<br />Structural Strengthening",
       headingSubtitle:
         "Innovative solutions to restore structural strength, enhance load-bearing capacity, and extend the service life of buildings.",
-      cardTitle: "About Us",
       cardDescription:
         "PT Kreasi Nusantara Perkasa (KRENUSA) is a company specializing in building and infrastructure repair and structural strengthening services. We provide technical solutions through the application of Fiber Reinforced Polymer (FRP) technology, concrete crack repair, structural rehabilitation, and structural condition assessments. Through the right approach and carefully selected methods tailored to each structural requirement, we are committed to maintaining the strength, safety, and reliability of your buildings.",
       readMore: "Learn More",
@@ -309,8 +305,7 @@ export const home = {
       ],
     },
     alur: {
-      eyebrow: "Our Workflow",
-      heading: "4 Stages of Structural Strengthening",
+      heading: "Our Workflow",
       subtitle:
         "Comprehensive technical solutions to ensure SNI standard compliance and the long-term safety of your building.",
       steps: [
@@ -342,7 +337,7 @@ export const home = {
     },
     proyekSection: {
       eyebrow: "PORTFOLIO",
-      heading: "Our Projects",
+      heading: "Our Latest Projects",
       subtitle:
         "Our experience covers various construction projects, technical investigations, and consulting that have helped many companies and institutions in Indonesia.",
       projects: [
@@ -445,12 +440,10 @@ export const home = {
         "Explore our latest articles and guides to understand the importance of building repair, strengthening, safety, and infrastructure in ensuring the success of your project.",
       emptyMessage: "No articles yet.",
       readMoreLabel: "Read More Articles",
-      readMoreAriaLabel:
-        "Read more articles from PT. Join Teknologi Internasional",
+      readMoreAriaLabel: "Read more articles from PT. Kreasi Nusantara Perkasa",
       dateLocale: "en-US",
     },
     klienSection: {
-      eyebrow: "OUR CLIENTS",
       heading: "Trusted by Leading Institutions & Companies",
       logoAlt: "Client Logo",
     },
