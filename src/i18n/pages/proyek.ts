@@ -7,9 +7,9 @@ export const proyek = {
     },
     hero: {
       eyebrow: "Portfolio Kami",
-      title: "Proyek Kami di Berbagai <br />Wilayah Indonesia",
+      title: "Proyek Perkuatan Struktur <br />di seluruh Indonesia",
       subtitle:
-        "Berbagai proyek audit struktur, perencanaan, pengawasan konstruksi, dan pengujian bangunan yang telah kami selesaikan di berbagai wilayah Indonesia.",
+        "Kami telah menyelesaikan berbagai proyek perbaikan, rehabilitasi, dan perkuatan struktur bangunan maupun infrastruktur di berbagai wilayah Indonesia.",
     },
     proyekSection: {
       button: "Lihat Lebih Banyak",
@@ -23,9 +23,9 @@ export const proyek = {
     },
     hero: {
       eyebrow: "Our Portfolio",
-      title: "Our Projects Across <br />Various Regions of Indonesia",
+      title: "Structural Strengthening Projects <br />throughout Indonesia",
       subtitle:
-        "Various structural audit, planning, construction supervision, and building testing projects we have completed across various regions of Indonesia.",
+        "We have completed various repair, rehabilitation, and structural strengthening projects for buildings and infrastructure across various regions in Indonesia.",
     },
     proyekSection: {
       button: "See More",

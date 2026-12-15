@@ -1,0 +1,80 @@
+---
+import { Icon } from "astro-icon/components";
+
+interface ProblemItem {
+  title: string;
+  description: string;
+  solution: string;
+}
+
+interface Props {
+  heading: string;
+  subtitle: string;
+  solutionLabel: string;
+  items: readonly ProblemItem[];
+}
+
+const { heading, subtitle, solutionLabel, items } = Astro.props;
+
+// Icon mengikuti urutan array items
+const icons = [
+  "heroicons:exclamation-triangle",
+  "heroicons:bolt",
+  "heroicons:arrows-pointing-out",
+  "heroicons:building-office",
+  "heroicons:fire",
+  "heroicons:beaker",
+];
+---
+
+<section class="bg-white py-12 lg:py-20">
+  <div class="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
+
+    <!-- Judul (menempel saat scroll di desktop) -->
+    <header class="lg:col-span-4" data-aos="fade-right">
+      <div class="lg:sticky lg:top-28">
+        <span class="block h-1 w-12 bg-sky-500" aria-hidden="true"></span>
+        <h2
+          class="mt-5 text-xl font-extrabold leading-[1.2] tracking-tight text-slate-900 md:text-3xl lg:text-[34px]"
+        >
+          {heading}
+        </h2>
+        <p class="mt-4 text-xs leading-relaxed text-slate-600 md:text-base">
+          {subtitle}
+        </p>
+      </div>
+    </header>
+
+    <!-- Daftar masalah -->
+    <div class="grid gap-4 sm:grid-cols-2 lg:col-span-8">
+      {
+        items.map((item, i) => (
+          <article
+            class="group relative bg-sky-50 p-6 ring-1 ring-sky-100 transition duration-300 hover:bg-white hover:ring-sky-500"
+            data-aos="fade-up"
+            data-aos-delay={(i % 2) * 100}
+          >
+            <div class="flex items-center gap-4">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center bg-white text-sky-600 ring-1 ring-sky-200 transition-colors duration-300 group-hover:bg-sky-500 group-hover:text-white group-hover:ring-sky-500">
+                <Icon name={icons[i % icons.length]} class="h-5 w-5" />
+              </span>
+              <h3 class="text-sm font-bold leading-snug text-slate-900 md:text-base">
+                {item.title}
+              </h3>
+            </div>
+
+            <p class="mt-4 text-xs leading-relaxed text-slate-600 md:text-sm">
+              {item.description}
+            </p>
+
+            <p class="mt-4 border-t border-sky-100 pt-4 text-xs md:text-sm">
+              <span class="font-bold text-sky-600">{solutionLabel}:</span>
+              <span class="text-slate-700"> {item.solution}</span>
+            </p>
+          </article>
+        ))
+      }
+    </div>
+
+  </div>
+</section>

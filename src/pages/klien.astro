@@ -5,9 +5,10 @@ import '../styles/global.css';
 import { Icon } from 'astro-icon/components'
 import Navbar from '../components/Navbar.astro';
 import Hero from '../section/Klien/Hero.astro';
-import Statistik from '../section/Klien/Statistik.astro';
-import Kategori from '../section/Klien/Kategori.astro';
 import ListKlien from '../section/Klien/List-Klien.astro';
+import BekerjaDengan from '../section/Klien/Bekerja-Dengan.astro';
+import Masalah from '../section/Klien/Masalah.astro';
+import Persiapan from '../section/Klien/Persiapan.astro';
 import Footer from '../components/Footer.astro';
 import { getLangFromUrl, usePageTranslations } from '../i18n/utils';
 import { klien } from '../i18n/pages/klien';
@@ -50,12 +51,22 @@ const clientsBottom = [
 		heading={t.klienSection.heading}
 		logoAlt={t.klienSection.logoAlt}
 	/>
-	<Kategori
-      eyebrow={t.sektor.eyebrow}
-      heading={t.sektor.heading}
-      subtitle={t.sektor.subtitle}
-      items={t.sektor.items}
-    />
-	<Statistik items={tHome.stats.items} />
+  <BekerjaDengan
+    heading={t.bekerjaDengan.heading}
+    subtitle={t.bekerjaDengan.subtitle}
+    items={t.bekerjaDengan.items}
+  />
+  <Masalah
+    heading={t.masalah.heading}
+    subtitle={t.masalah.subtitle}
+    solutionLabel={t.masalah.solutionLabel}
+    items={t.masalah.items}
+  />
+  <Persiapan
+    heading={t.persiapan.heading}
+    subtitle={t.persiapan.subtitle}
+    buttonLabel={t.persiapan.buttonLabel}
+    items={t.persiapan.items}
+  />
 	<Footer />
 </Layout>

@@ -8,7 +8,8 @@ export const kontak = {
     },
     hero: {
       eyebrow: "Hubungi Kami",
-      title: "Konsultasikan Kebutuhan Proyek Anda",
+      title:
+        "Konsultasikan Kebutuhan Proyek Anda<br />Dengan Tim Ahli Bersertifikat Kami",
       subtitle:
         "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami sekarang.",
     },
@@ -46,7 +47,8 @@ export const kontak = {
     },
     hero: {
       eyebrow: "Contact Us",
-      title: "Consult Your Project Needs",
+      title:
+        "Consult on Your Project Needs<br />With Our Team of Certified Experts",
       subtitle:
         "Consult with our team of certified experts regarding your needs for structural strengthening, rehabilitation, concrete crack repair, and construction project management.",
     },

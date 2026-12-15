@@ -25,31 +25,56 @@ export const home = {
     layananSection: {
       heading: "Layanan Perbaikan & Perkuatan Struktur Bangunan Terpercaya",
       subtitle:
-        "PT Kreasi Nusantara Perkasa menghadirkan layanan profesional di bidang perbaikan, rehabilitasi, dan perkuatan struktur bangunan serta infrastruktur melalui teknologi modern dan metode pengerjaan yang tepat.",
+        "PT Kreasi Nusantara Perkasa meghadirkan jasa perbaikan dan perkuatan struktur bangunan maupun infrastruktur profesional melalui teknologi modern dan metode pengerjaan yang tepat. Berikut adalah layanan yang kami tawarkan untuk memastikan keamanan dan kelayakan struktur bangunan Anda.",
       services: [
         {
-          title: "Jasa Perkuatan Struktur Beton dengan FRP",
+          title:
+            "Jasa Perkuatan Struktur dengan Menggunakan Material Komposite FRP",
           description:
-            "Solusi perkuatan kolom, balok, dan elemen beton menggunakan teknologi Fiber Reinforced Polymer (FRP) berbahan serat karbon maupun serat kaca untuk meningkatkan kapasitas dan kekuatan struktur.",
+            "Layanan kami memperkuat struktur bangunan dan infrastruktur menggunakan material komposit FRP untuk kekuatan dan keandalan yang optimal.",
           link: "/layanan/perkuatan-struktur-frp/",
         },
         {
-          title: "Jasa Rehabilitasi Struktur Bangunan",
+          title: "Perkuatan Struktur dengan Baja",
           description:
-            "Penanganan dan pemulihan struktur bangunan yang mengalami penurunan kondisi, kerusakan, korosi, maupun perubahan kebutuhan kapasitas untuk mengembalikan fungsi dan keandalan struktur.",
-          link: "/layanan/rehabilitasi-struktur/",
+            "Layanan kami memperkuat struktur menggunakan baja untuk meningkatkan kekuatan dan ketahanan bangunan serta infrastruktur.",
+          link: "/layanan/perkuatan-struktur-baja/",
         },
         {
-          title: "Jasa Perbaikan Retak Beton (Concrete Injection)",
+          title: "Injeksi Crack Struktur Beton",
           description:
-            "Penanganan retak pada beton menggunakan metode injeksi material khusus seperti epoxy sesuai karakteristik kerusakan untuk mengisi celah dan memulihkan integritas beton.",
-          link: "/layanan/perbaikan-retak-beton/",
+            "Layanan kami menyediakan injeksi crack untuk memperbaiki dan memperkuat struktur bangunan dengan solusi presisi dan efisien.",
+          link: "/layanan/injeksi-crack/",
         },
         {
-          title: "Jasa Konsultasi & Audit Struktur Bangunan",
+          title: "Injeksi Waterproofing",
           description:
-            "Pemeriksaan dan evaluasi kondisi struktur melalui inspeksi visual, pengujian teknis, serta analisis struktur untuk mengidentifikasi kerusakan dan menentukan rekomendasi perbaikan maupun perkuatan.",
-          link: "/layanan/konsultasi-audit-struktur/",
+            "Layanan kami menyediakan injeksi waterproofing untuk melindungi dan mencegah kebocoran pada struktur bangunan dengan efektif dan tahan lama.",
+          link: "/layanan/injeksi-waterproofing/",
+        },
+        {
+          title: "Concrete Repair",
+          description:
+            "Kami menyediakan layanan perbaikan beton untuk memulihkan kekuatan dan integritas struktural bangunan dengan hasil yang terpercaya.",
+          link: "/layanan/concrete-repair/",
+        },
+        {
+          title: "Grouting",
+          description:
+            "Kami menyediakan layanan grouting untuk memperbaiki dan mengisi celah atau ruang di dalam struktur bangunan dengan presisi.",
+          link: "/layanan/grouting/",
+        },
+        {
+          title: "Patching",
+          description:
+            "Layanan kami dalam patching menyediakan solusi cepat dan efektif untuk memperbaiki area yang rusak pada struktur bangunan.",
+          link: "/layanan/patching/",
+        },
+        {
+          title: "Concrete Jacketing",
+          description:
+            "Layanan concrete jacketing untuk meningkatkan kekuatan dan kapasitas struktur beton melalui penambahan lapisan beton bertulang pada elemen eksisting seperti kolom, balok, dan pelat.",
+          link: "/layanan/concrete-jacketing/",
         },
       ],
       whyUsHeading: "Mengapa Memilih KRENUSA?",
@@ -77,33 +102,33 @@ export const home = {
       ],
     },
     alur: {
-      heading: "Alur Kerja Kami",
+      heading: "Alur Kerja Perkuatan Struktur Kami",
       subtitle:
-        "Solusi teknis menyeluruh untuk memastikan kepatuhan standar SNI dan keamanan jangka panjang bangunan Anda.",
+        "Tahapan kerja yang terukur, dari survei hingga serah terima, untuk memastikan struktur bangunan Anda kuat dan aman dalam jangka panjang.",
       steps: [
         {
           step: "01",
-          title: "Survei Awal",
+          title: "Survei dan Konsultasi",
           description:
-            "Peninjauan lokasi dan pengumpulan dokumen teknis untuk menentukan ruang lingkup pengujian.",
+            "Peninjauan lokasi, pemeriksaan kondisi struktur, dan pengumpulan data teknis untuk memahami kebutuhan perkuatan bangunan Anda.",
         },
         {
           step: "02",
-          title: "Pengujian Lapangan",
+          title: "Evaluasi dan Desain Perkuatan",
           description:
-            "Pengujian material menggunakan metode NDT dan DT untuk memperoleh data teknis yang akurat.",
+            "Analisis kapasitas struktur dan penentuan metode yang tepat, seperti carbon FRP, jacketing, atau steel plate bonding, lengkap dengan metode pelaksanaan.",
         },
         {
           step: "03",
-          title: "Analisis Data",
+          title: "Pelaksanaan Perkuatan",
           description:
-            "Data hasil pengujian dianalisis menggunakan perangkat lunak struktur modern.",
+            "Pekerjaan perkuatan oleh tim berpengalaman dengan material berkualitas, persiapan permukaan yang benar, dan pengawasan mutu di lapangan.",
         },
         {
           step: "04",
-          title: "Penyerahan Laporan",
+          title: "Pemeriksaan dan Serah Terima",
           description:
-            "Penyusunan laporan teknis lengkap beserta rekomendasi perbaikan dan penguatan struktur.",
+            "Pemeriksaan hasil pekerjaan serta penyerahan dokumentasi dan laporan pekerjaan sebagai bukti kualitas perkuatan.",
         },
       ],
     },
@@ -141,9 +166,9 @@ export const home = {
       heading: "Statistik Perusahaan",
       items: [
         { target: 100, label: "Proyek" },
-        { target: 23, label: "Kota" },
-        { target: 50, label: "Klien" },
-        { target: 8, label: "Tahun Pengalaman" },
+        { target: 20, label: "Kota" },
+        { target: 70, label: "Klien" },
+        { target: 6, label: "Tahun Pengalaman" },
       ],
     },
     faqSection: {
@@ -253,31 +278,56 @@ export const home = {
     layananSection: {
       heading: "Trusted Building Repair & Structural Strengthening Services",
       subtitle:
-        "PT Kreasi Nusantara Perkasa provides professional building and infrastructure repair, rehabilitation, and structural strengthening services through modern technologies and proven engineering methods.",
+        "PT Kreasi Nusantara Perkasa presents professional building and infrastructure repair and structural strengthening services through modern technology and appropriate construction methods. The following are the services we offer to ensure the safety and integrity of your building structures.",
       services: [
         {
-          title: "FRP Concrete Structural Strengthening",
+          title:
+            "Structural Strengthening Services Using FRP Composite Materials",
           description:
-            "Structural strengthening solutions for concrete columns, beams, and other structural elements using Fiber Reinforced Polymer (FRP) technology, including carbon and glass fiber materials, to enhance structural capacity and strength.",
-          link: "/en/services/frp-structural-strengthening/",
+            "Our services strengthen building and infrastructure structures using FRP composite materials for optimal strength and reliability.",
+          link: "/layanan/perkuatan-struktur-frp/",
         },
         {
-          title: "Building Structural Rehabilitation",
+          title: "Structural Strengthening with Steel",
           description:
-            "Repair and rehabilitation of buildings experiencing structural deterioration, damage, corrosion, or changing load requirements to restore structural functionality and reliability.",
-          link: "/en/services/structural-rehabilitation/",
+            "Our services strengthen structures using steel to increase the strength and durability of buildings and infrastructure.",
+          link: "/layanan/perkuatan-struktur-baja/",
         },
         {
-          title: "Concrete Crack Repair (Injection Method)",
+          title: "Concrete Crack Injection",
           description:
-            "Concrete crack repair using specialized injection methods, including epoxy injection, selected according to the characteristics of the damage to fill cracks and restore concrete integrity.",
-          link: "/en/services/concrete-crack-repair/",
+            "Our services provide crack injection to repair and strengthen building structures with precise and efficient solutions.",
+          link: "/layanan/injeksi-crack/",
         },
         {
-          title: "Structural Engineering Consultation & Assessment",
+          title: "Waterproofing Injection",
           description:
-            "Structural inspections and condition assessments through visual inspections, technical testing, and structural analysis to identify damage and determine appropriate repair and strengthening recommendations.",
-          link: "/en/services/structural-consultation-assessment/",
+            "Our services provide waterproofing injection to protect and prevent leaks in building structures effectively and durably.",
+          link: "/layanan/injeksi-waterproofing/",
+        },
+        {
+          title: "Concrete Repair",
+          description:
+            "We provide concrete repair services to restore the strength and structural integrity of buildings with reliable results.",
+          link: "/layanan/concrete-repair/",
+        },
+        {
+          title: "Grouting",
+          description:
+            "We provide grouting services to repair and fill gaps or voids within building structures with precision.",
+          link: "/layanan/grouting/",
+        },
+        {
+          title: "Patching",
+          description:
+            "Our patching services provide fast and effective solutions to repair damaged areas of building structures.",
+          link: "/layanan/patching/",
+        },
+        {
+          title: "Concrete Jacketing",
+          description:
+            "Concrete jacketing services to increase the strength and capacity of concrete structures through the addition of reinforced concrete layers on existing elements such as columns, beams, and slabs.",
+          link: "/layanan/concrete-jacketing/",
         },
       ],
       whyUsHeading: "Why Choose KRENUSA?",
@@ -305,33 +355,33 @@ export const home = {
       ],
     },
     alur: {
-      heading: "Our Workflow",
+      heading: "Our Structural Strengthening Workflow",
       subtitle:
-        "Comprehensive technical solutions to ensure SNI standard compliance and the long-term safety of your building.",
+        "A measured work process, from survey to handover, to make sure your building's structure is strong and safe for the long term.",
       steps: [
         {
           step: "01",
-          title: "Initial Survey",
+          title: "Survey and Consultation",
           description:
-            "Site review and technical document collection to determine the scope of testing.",
+            "Site visit, structural condition inspection, and technical data collection to understand your building's strengthening needs.",
         },
         {
           step: "02",
-          title: "Field Testing",
+          title: "Evaluation and Strengthening Design",
           description:
-            "Material testing using NDT and DT methods to obtain accurate technical data.",
+            "Structural capacity analysis and selection of the right method, such as carbon FRP, jacketing, or steel plate bonding, complete with a construction method.",
         },
         {
           step: "03",
-          title: "Data Analysis",
+          title: "Strengthening Works",
           description:
-            "Test result data is analyzed using modern structural software.",
+            "Strengthening work by an experienced team using quality materials, proper surface preparation, and on-site quality supervision.",
         },
         {
           step: "04",
-          title: "Report Delivery",
+          title: "Inspection and Handover",
           description:
-            "Preparation of a complete technical report along with structural repair and reinforcement recommendations.",
+            "Inspection of the finished work and handover of documentation and work reports as evidence of strengthening quality.",
         },
       ],
     },

@@ -6,13 +6,12 @@ interface WorkflowStep {
 }
 
 interface Props {
-  eyebrow: string;
   heading: string;
   subtitle: string;
   steps: readonly WorkflowStep[];
 }
 
-const { eyebrow, heading, subtitle, steps } = Astro.props;
+const { heading, subtitle, steps } = Astro.props;
 const lastIndex = steps.length - 1;
 ---
 

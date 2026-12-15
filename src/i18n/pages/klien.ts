@@ -7,61 +7,124 @@ export const klien = {
     },
     hero: {
       eyebrow: "Klien Kami",
-      title:
-        "Dipercayai Oleh Berbagai Instansi <br />dan Perusahaan di Indonesia",
+      title: "Diandalkan oleh Berbagai <br />Perusahaan di Indonesia",
       subtitle:
-        "PT Kreasi Nusantara Perkasa telah membantu berbagai perusahaan swasta, instansi pemerintah, industri, hingga pengembang properti dalam audit struktur, konsultansi teknik, dan manajemen konstruksi.",
+        "PT Kreasi Nusantara Perkasa telah membantu berbagai perusahaan swasta, instansi pemerintah, industri, hingga pengembang properti dalam perkuatan dan perbaikan struktur, serta konsultasi teknik.",
     },
     klienSection: {
       eyebrow: "Klien Kami",
-      heading: "Dipercayai Oleh Instansi & Perusahaan Terkemuka",
+      heading: "Menjadi Pilihan & Dipercaya Oleh Perusahaan Terkemuka",
       logoAlt: "Logo Klien",
     },
-    sektor: {
-      eyebrow: "Sektor Layanan",
-      heading: "Sektor yang Kami Layani",
+    bekerjaDengan: {
+      heading: "Dengan Siapa Kami Bekerja Sama?",
       subtitle:
-        "Pengalaman kami mencakup berbagai sektor industri, instansi pemerintah, dan perusahaan swasta di seluruh Indonesia.",
+        "Kami terbiasa bekerja dalam berbagai pola kerja sama, sesuai kebutuhan proyek Anda.",
       items: [
         {
-          title: "Instansi Pemerintah",
+          title: "Pemilik dan Pengelola Bangunan",
           description:
-            "Mendukung audit struktur, kajian teknis, serta pengurusan dokumen bangunan untuk berbagai instansi pemerintah pusat maupun daerah.",
+            "Kerja sama langsung untuk mengatasi masalah struktur pada gedung, pabrik, atau fasilitas Anda.",
+          points: [
+            "Survei dan konsultasi awal",
+            "Solusi perkuatan sesuai kondisi bangunan",
+            "Pelaksanaan hingga serah terima",
+          ],
         },
         {
-          title: "BUMN",
+          title: "Kontraktor Utama",
           description:
-            "Berpengalaman menangani kebutuhan audit bangunan, inspeksi struktur, dan konsultansi teknik pada berbagai proyek BUMN.",
+            "Sebagai spesialis perkuatan, kami mendukung kontraktor utama pada pekerjaan perkuatan dan perbaikan struktur.",
+          points: [
+            "Metode kerja yang jelas",
+            "Koordinasi jadwal dengan tim proyek",
+            "Dokumentasi pekerjaan lengkap",
+          ],
         },
         {
-          title: "Perusahaan Manufaktur",
+          title: "Konsultan Perencana dan MK",
           description:
-            "Evaluasi keamanan struktur pabrik, gudang, fasilitas produksi, serta perencanaan pengembangan bangunan industri.",
+            "Kami mewujudkan rekomendasi konsultan menjadi pelaksanaan perkuatan di lapangan.",
+          points: [
+            "Pelaksanaan sesuai gambar dan spesifikasi",
+            "Dukungan data teknis",
+            "Pelaporan progres berkala",
+          ],
+        },
+      ],
+    },
+    masalah: {
+      heading: "Masalah yang Sering Kami Tangani",
+      subtitle:
+        "Kenali kondisi bangunan yang umumnya membutuhkan jasa perkuatan struktur dan solusi yang kami tawarkan.",
+      solutionLabel: "Solusi",
+      items: [
+        {
+          title: "Retak Struktural",
+          description:
+            "Retak pada kolom, balok, atau pelat yang berpotensi mengurangi kapasitas struktur.",
+          solution: "Injeksi epoksi dan perkuatan FRP",
         },
         {
-          title: "Developer Properti",
+          title: "Korosi Tulangan",
           description:
-            "Pendampingan teknis mulai dari studi kelayakan, audit struktur, hingga pengawasan konstruksi proyek properti.",
+            "Tulangan berkarat dan beton terkelupas akibat kelembapan, air laut, atau usia bangunan.",
+          solution: "Rehabilitasi beton dan perbaikan tulangan",
         },
         {
-          title: "Rumah Sakit",
+          title: "Perubahan Fungsi Bangunan",
           description:
-            "Audit dan pemeriksaan struktur bangunan fasilitas kesehatan untuk memastikan keamanan operasional jangka panjang.",
+            "Beban bertambah karena fungsi baru, misalnya rumah menjadi gudang atau kantor.",
+          solution: "Carbon FRP dan jacketing",
         },
         {
-          title: "Universitas & Sekolah",
+          title: "Penambahan Lantai",
           description:
-            "Pemeriksaan gedung, laboratorium, dan fasilitas pendidikan sesuai standar teknis dan keselamatan bangunan.",
+            "Struktur existing perlu diperkuat agar sanggup menopang lantai tambahan.",
+          solution: "Jacketing dan steel plate bonding",
         },
         {
-          title: "Gedung Perkantoran",
+          title: "Pasca Gempa atau Kebakaran",
           description:
-            "Analisis kondisi struktur bangunan perkantoran guna menjaga keamanan, kenyamanan, dan kepatuhan regulasi.",
+            "Kerusakan struktur setelah bencana yang perlu dievaluasi dan diperbaiki.",
+          solution: "Evaluasi struktur dan perkuatan",
         },
         {
-          title: "Industri & Pabrik",
+          title: "Mutu Beton Rendah",
           description:
-            "Layanan audit struktur, inspeksi fasilitas industri, serta rekomendasi perkuatan bangunan apabila diperlukan.",
+            "Hasil pengujian menunjukkan kekuatan beton tidak memenuhi persyaratan.",
+          solution: "Perkuatan elemen sesuai hasil evaluasi",
+        },
+      ],
+    },
+    persiapan: {
+      heading: "Persiapan Sebelum Konsultasi",
+      subtitle:
+        "Data berikut membantu kami memberi arahan awal yang lebih tepat dan mempercepat survei.",
+      buttonLabel: "Kirim Data via WhatsApp",
+      items: [
+        {
+          title: "Foto Kondisi Bangunan",
+          description:
+            "Foto kerusakan atau area bermasalah dari beberapa sudut.",
+        },
+        {
+          title: "Gambar Bangunan",
+          description: "Denah atau gambar as-built, jika tersedia.",
+        },
+        {
+          title: "Informasi Bangunan",
+          description:
+            "Fungsi, usia, jumlah lantai, dan rencana perubahan beban.",
+        },
+        {
+          title: "Lokasi Proyek",
+          description: "Alamat dan akses lokasi untuk menjadwalkan survei.",
+        },
+        {
+          title: "Hasil Audit atau Pengujian",
+          description:
+            "Laporan audit struktur atau uji beton jika sudah pernah dilakukan.",
         },
       ],
     },
@@ -74,60 +137,124 @@ export const klien = {
     },
     hero: {
       eyebrow: "Our Clients",
-      title: "Trusted by Various Institutions <br />and Companies in Indonesia",
+      title: "Trusted by Various <br />Companies in Indonesia",
       subtitle:
-        "PT Kreasi Nusantara Perkasa has assisted various private companies, government institutions, industries, and property developers in structural audits, engineering consultancy, and construction management.",
+        "PT Kreasi Nusantara Perkasa has assisted various private companies, government agencies, industrial entities, and property developers with structural strengthening and repair, as well as engineering consultancy.",
     },
     klienSection: {
       eyebrow: "Our Clients",
-      heading: "Trusted by Leading Institutions & Companies",
+      heading: "The Preferred & Trusted Choice of Leading Companies",
       logoAlt: "Client Logo",
     },
-    sektor: {
-      eyebrow: "Service Sectors",
-      heading: "Sectors We Serve",
+    bekerjaDengan: {
+      heading: "Who We Work With?",
       subtitle:
-        "Our experience spans various industry sectors, government institutions, and private companies across Indonesia.",
+        "We are used to working in various collaboration models, depending on your project needs.",
       items: [
         {
-          title: "Government Institutions",
+          title: "Building Owners and Managers",
           description:
-            "Supporting structural audits, technical studies, and building document processing for various central and regional government institutions.",
+            "Direct collaboration to solve structural problems in your building, factory, or facility.",
+          points: [
+            "Initial survey and consultation",
+            "Strengthening solutions suited to the building's condition",
+            "Execution through to handover",
+          ],
         },
         {
-          title: "State-Owned Enterprises",
+          title: "Main Contractors",
           description:
-            "Experienced in handling building audit needs, structural inspections, and engineering consultancy for various state-owned enterprise projects.",
+            "As a strengthening specialist, we support main contractors with structural strengthening and repair works.",
+          points: [
+            "Clear work methods",
+            "Schedule coordination with the project team",
+            "Complete work documentation",
+          ],
         },
         {
-          title: "Manufacturing Companies",
+          title: "Design and Supervision Consultants",
           description:
-            "Safety evaluation of factory, warehouse, and production facility structures, along with industrial building development planning.",
+            "We turn consultants' recommendations into strengthening works on site.",
+          points: [
+            "Execution in line with drawings and specifications",
+            "Technical data support",
+            "Regular progress reporting",
+          ],
+        },
+      ],
+    },
+    masalah: {
+      heading: "Problems We Often Handle",
+      subtitle:
+        "Recognize the building conditions that typically call for structural strengthening services, and the solutions we offer.",
+      solutionLabel: "Solution",
+      items: [
+        {
+          title: "Structural Cracks",
+          description:
+            "Cracks in columns, beams, or slabs that may reduce the capacity of the structure.",
+          solution: "Epoxy injection and FRP strengthening",
         },
         {
-          title: "Property Developers",
+          title: "Reinforcement Corrosion",
           description:
-            "Technical assistance from feasibility studies, structural audits, to construction supervision for property projects.",
+            "Rusted reinforcement and spalling concrete caused by moisture, seawater, or building age.",
+          solution: "Concrete rehabilitation and reinforcement repair",
         },
         {
-          title: "Hospitals",
+          title: "Change of Building Use",
           description:
-            "Auditing and inspection of healthcare facility building structures to ensure long-term operational safety.",
+            "Increased loads from a new function, for example a house converted into a warehouse or office.",
+          solution: "Carbon FRP and jacketing",
         },
         {
-          title: "Universities & Schools",
+          title: "Adding Floors",
           description:
-            "Inspection of buildings, laboratories, and educational facilities according to technical and building safety standards.",
+            "Existing structures need strengthening to carry additional floors.",
+          solution: "Jacketing and steel plate bonding",
         },
         {
-          title: "Office Buildings",
+          title: "After Earthquake or Fire",
           description:
-            "Analysis of office building structural conditions to maintain safety, comfort, and regulatory compliance.",
+            "Structural damage after a disaster that needs to be evaluated and repaired.",
+          solution: "Structural evaluation and strengthening",
         },
         {
-          title: "Industry & Factories",
+          title: "Low Concrete Strength",
           description:
-            "Structural audit services, industrial facility inspections, and building reinforcement recommendations when needed.",
+            "Test results show the concrete strength does not meet the requirements.",
+          solution: "Element strengthening based on the evaluation results",
+        },
+      ],
+    },
+    persiapan: {
+      heading: "Preparing for Your Consultation",
+      subtitle:
+        "The following data helps us give more accurate initial guidance and speeds up the survey.",
+      buttonLabel: "Send Data via WhatsApp",
+      items: [
+        {
+          title: "Photos of the Building",
+          description:
+            "Photos of the damage or problem area from several angles.",
+        },
+        {
+          title: "Building Drawings",
+          description: "Floor plans or as-built drawings, if available.",
+        },
+        {
+          title: "Building Information",
+          description:
+            "Function, age, number of floors, and planned changes in load.",
+        },
+        {
+          title: "Project Location",
+          description: "Address and site access so we can schedule a survey.",
+        },
+        {
+          title: "Audit or Test Results",
+          description:
+            "A structural audit report or concrete test results, if previously carried out.",
         },
       ],
     },

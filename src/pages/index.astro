@@ -32,7 +32,6 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 	<About
         heading={t.about.heading}
         headingSubtitle={t.about.headingSubtitle}
-        cardTitle={t.about.cardTitle}
         cardDescription={t.about.cardDescription}
         readMore={t.about.readMore}
         readMoreHref={getRelativeLocaleUrl(lang, '/tentang-kami')}
@@ -56,12 +55,10 @@ import { getRelativeLocaleUrl } from 'astro:i18n';
 		reasons={t.layananSection.reasons}
 	/>
 	<Klien
-		eyebrow={t.klienSection.eyebrow}
 		heading={t.klienSection.heading}
 		logoAlt={t.klienSection.logoAlt}
 	/>
 	<Alur
-        eyebrow={t.alur.eyebrow}
         heading={t.alur.heading}
         subtitle={t.alur.subtitle}
         steps={t.alur.steps}
