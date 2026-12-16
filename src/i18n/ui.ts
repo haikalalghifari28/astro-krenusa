@@ -15,12 +15,8 @@ export const ui = {
     "nav.klien": "KLIEN",
     "nav.kontak": "KONTAK",
     "nav.artikel": "ARTIKEL",
-    "layanan.audit": "Audit & Hitung Struktur Bangunan",
-    "layanan.pbg": "Perizinan Bangunan Gedung",
-    "layanan.mep": "Perencanaan MEP",
-    "layanan.mkp": "Manajemen Konstruksi & Pengawasan",
-    "layanan.slf": "Sertifikat Laik Fungsi",
-    "layanan.ptg": "Penyelidikan Tanah & Geoteknik",
+    "layanan.perkuatan": "Perkuatan Struktur Bangunan",
+    "layanan.injeksi": "Injeksi Crack",
 
     // Footer
     "footer.companyDesc":
@@ -28,12 +24,8 @@ export const ui = {
     "footer.navHeading": "Navigasi",
     "footer.servicesHeading": "Layanan",
     "footer.contactHeading": "Hubungi Kami",
-    "footer.service.audit": "Audit Struktur",
-    "footer.service.pbg": "Perizinan Bangunan Gedung",
-    "footer.service.geoteknik": "Penyelidikan Tanah & Geoteknik",
-    "footer.service.mep": "Perencanaan MEP",
-    "footer.service.slf": "Sertifikat Laik Fungsi",
-    "footer.service.mkp": "Manajemen Konstruksi & Pengawasan",
+    "footer.service.perkuatan": "PERKUATAN STRUKTUR",
+    "footer.service.injeksi": "INJEKSI CRACK",
     "footer.address":
       "Ruko Rutisi Green No. DD.26, Jl. Raya Binong, Suka Bakti, Tangerang, Banten - 15810",
     "footer.rights": "All rights reserved.",
@@ -47,12 +39,8 @@ export const ui = {
     "nav.klien": "CLIENTS",
     "nav.kontak": "CONTACT",
     "nav.artikel": "ARTICLES",
-    "layanan.audit": "Building Structure Audit & Analysis",
-    "layanan.pbg": "Building Permits",
-    "layanan.mep": "MEP Planning",
-    "layanan.mkp": "Construction Management & Supervision",
-    "layanan.slf": "Certificate of Functional Suitability",
-    "layanan.ptg": "Soil & Geotechnical Research",
+    "layanan.perkuatan": "Building Structure Strengthening",
+    "layanan.injeksi": "Crack Injection",
 
     // Footer
     "footer.companyDesc":
@@ -60,12 +48,8 @@ export const ui = {
     "footer.navHeading": "Navigation",
     "footer.servicesHeading": "Services",
     "footer.contactHeading": "Contact Us",
-    "footer.service.audit": "Structural Audit",
-    "footer.service.pbg": "Building Permits",
-    "footer.service.geoteknik": "Geotechnical Investigation",
-    "footer.service.mep": "MEP Planning",
-    "footer.service.slf": "Certificate of Functional Suitability",
-    "footer.service.mkp": "Construction Management & Supervision",
+    "footer.service.perkuatan": "STRUCTURAL STRENGTHENING",
+    "footer.service.injeksi": "CRACK INJECTION",
     "footer.address":
       "Ruko Rutisi Green No. DD.26, Jl. Raya Binong, Suka Bakti, Tangerang, Banten - 15810",
     "footer.rights": "All rights reserved.",

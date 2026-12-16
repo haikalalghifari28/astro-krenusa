@@ -8,23 +8,13 @@ export const routes = {
   articles: { id: "/artikel", en: "/articles" },
 
   // Sub-halaman Layanan
-  serviceAudit: {
-    id: "/layanan/audit-struktur",
-    en: "/services/structural-audit",
+  serviceStrengthening: {
+    id: "/layanan/perkuatan-struktur",
+    en: "/services/structural-strengthening",
   },
-  servicePbg: {
-    id: "/layanan/perizinan-pbg",
-    en: "/services/building-permits",
-  },
-  serviceMep: { id: "/layanan/perencanaan-mep", en: "/services/mep-planning" },
-  serviceMkp: {
-    id: "/layanan/manajemen-konstruksi",
-    en: "/services/construction-management",
-  },
-  serviceSlf: { id: "/layanan/slf", en: "/services/slf" },
-  servicePtg: {
-    id: "/layanan/penyelidikan-tanah-geoteknik",
-    en: "/services/geotechnical-investigation",
+  serviceCrackInjection: {
+    id: "/layanan/injeksi-crack",
+    en: "/services/crack-injection",
   },
 } as const;
 

@@ -4,14 +4,14 @@ export const kontak = {
       title:
         "Hubungi Kami - Konsultasi Gratis Jasa Perkuatan Struktur | PT Kreasi Nusantara Perkasa",
       description:
-        "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami sekarang.",
+        "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami.",
     },
     hero: {
       eyebrow: "Hubungi Kami",
       title:
         "Konsultasikan Kebutuhan Proyek Anda<br />Dengan Tim Ahli Bersertifikat Kami",
       subtitle:
-        "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami sekarang.",
+        "Konsultasikan kebutuhan perkuatan struktur, rehabilitasi, perbaikan retak beton dan kebutuhan manajemen proyek konstruksi Anda dengan tim ahli bersertifikat kami.",
     },
     form: {
       infoHeading: "Informasi Kontak",

@@ -17,7 +17,7 @@ export const home = {
     about: {
       heading: "Spesialis Perbaikan & Perkuatan<br />Struktur Bangunan",
       headingSubtitle:
-        "Solusi inovatif untuk memulihkan kekuatan, meningkatkan kapasitas, dan memperpanjang usia layanan bangunan.",
+        "Solusi inovatif untuk memulihkan kekuatan, meningkatkan kapasitas, dan memperpanjang usia bangunan anda.",
       cardDescription:
         "PT Kreasi Nusantara Perkasa (KRENUSA) merupakan perusahaan yang bergerak di bidang jasa perbaikan dan perkuatan struktur bangunan serta infrastruktur. Kami menghadirkan solusi teknis melalui penerapan teknologi Fiber Reinforced Polymer (FRP), perbaikan retak beton, rehabilitasi struktur, serta evaluasi kondisi bangunan. Dengan pendekatan yang tepat dan pemilihan metode sesuai kebutuhan struktur, kami berkomitmen membantu menjaga kekuatan, keamanan, dan keandalan bangunan Anda.",
       readMore: "Selengkapnya",
@@ -270,7 +270,7 @@ export const home = {
     about: {
       heading: "Specialists in Building Repair &<br />Structural Strengthening",
       headingSubtitle:
-        "Innovative solutions to restore structural strength, enhance load-bearing capacity, and extend the service life of buildings.",
+        "Innovative solutions to restore structural strength, enhance load-bearing capacity, and extend the life of your buildings.",
       cardDescription:
         "PT Kreasi Nusantara Perkasa (KRENUSA) is a company specializing in building and infrastructure repair and structural strengthening services. We provide technical solutions through the application of Fiber Reinforced Polymer (FRP) technology, concrete crack repair, structural rehabilitation, and structural condition assessments. Through the right approach and carefully selected methods tailored to each structural requirement, we are committed to maintaining the strength, safety, and reliability of your buildings.",
       readMore: "Learn More",
