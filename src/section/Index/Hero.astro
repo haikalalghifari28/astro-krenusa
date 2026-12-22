@@ -1,5 +1,6 @@
 ---
-import HeroImage from "../../images/tes.jpg";
+import HeroImage from "../../images/2.webp";
+import HeroImage2 from "../../images/3.webp";
 const { title, subtitle, ctaLabel } = Astro.props;
 ---
 
@@ -94,9 +95,9 @@ const { title, subtitle, ctaLabel } = Astro.props;
         <figure class="photo-second absolute bottom-0 left-0 aspect-4/3 w-[60%] bg-(--brand-100) p-1.5 sm:p-2">
           <div class="relative h-full w-full overflow-hidden bg-(--brand-900)">
             <img
-              src={HeroImage.src}
-              width={HeroImage.width}
-              height={HeroImage.height}
+              src={HeroImage2.src}
+              width={HeroImage2.width}
+              height={HeroImage2.height}
               loading="eager"
               decoding="async"
               class="absolute inset-0 h-full w-full object-cover"
