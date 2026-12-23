@@ -11,11 +11,13 @@ const rawPath = Astro.url.pathname.replace(/^\/en/, '') || '/';
 const routeKey = getRouteKeyFromPath(rawPath);
 const pathWithoutLang = rawPath;
 
-const mobileMenus = [
+const mobileMenusBeforeServices = [
     { key: "nav.beranda", href: "/" },
     { key: "nav.tentang", href: "/tentang-kami" },
-    { key: "nav.layanan", href: "/layanan" },
     { key: "nav.proyek", href: "/proyek" },
+] as const;
+
+const mobileMenusAfterServices = [
     { key: "nav.klien", href: "/klien" },
     { key: "nav.kontak", href: "/kontak" },
     { key: "nav.artikel", href: "/artikel" },
@@ -179,14 +181,68 @@ const layanan = [
         id="mobile-menu"
         class="hidden max-h-[calc(100vh-5rem)] overflow-y-auto border-t border-slate-200 bg-white lg:hidden"
     >
-
         <nav class="flex flex-col py-4">
 
+            <!-- Menu sebelum layanan -->
             {
-                mobileMenus.map((item) => (
+                mobileMenusBeforeServices.map((item) => (
                     <a
                         href={getRelativeLocaleUrl(lang, item.href)}
-                        class="px-6 py-4 text-sm font-semibold text-slate-700 hover:bg-slate-100"
+                        class="px-6 py-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-sky-500"
+                    >
+                        {t(item.key)}
+                    </a>
+                ))
+            }
+
+            <!-- DROPDOWN LAYANAN MOBILE -->
+            <details class="group">
+                <summary
+                    class="flex cursor-pointer list-none items-center justify-between px-6 py-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-sky-500 [&::-webkit-details-marker]:hidden"
+                >
+                    <span>{t('nav.layanan')}</span>
+
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-4 w-4 transition-transform duration-300 group-open:rotate-180"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                    >
+                        <path
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            stroke-width="2"
+                            d="M19 9l-7 7-7-7"
+                        />
+                    </svg>
+                </summary>
+
+                <!-- Submenu -->
+                <div class="border-y border-slate-100 bg-slate-50 py-2">
+                    {
+                        layanan.map((item) => (
+                            <a
+                                href={getRelativeLocaleUrl(
+                                    lang,
+                                    getLocalizedPath(lang, item.routeKey)
+                                )}
+                                class="block py-3 pl-10 pr-6 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-sky-500"
+                            >
+                                <span class="mr-2 text-sky-500">—</span>
+                                {t(item.key)}
+                            </a>
+                        ))
+                    }
+                </div>
+            </details>
+
+            <!-- Menu setelah layanan -->
+            {
+                mobileMenusAfterServices.map((item) => (
+                    <a
+                        href={getRelativeLocaleUrl(lang, item.href)}
+                        class="px-6 py-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-100 hover:text-sky-500"
                     >
                         {t(item.key)}
                     </a>
@@ -196,23 +252,35 @@ const layanan = [
             <!-- Tombol Ganti Bahasa -->
             <div class="mt-2 flex items-center gap-3 border-t border-slate-100 px-6 pt-4 text-sm font-semibold">
 
-                <a href={getRelativeLocaleUrl('id', pathWithoutLang)}
-                    class={lang === 'id' ? 'text-sky-500' : 'text-slate-400 hover:text-sky-500'}
+                <a
+                    href={routeKey
+                        ? getRelativeLocaleUrl('id', getLocalizedPath('id', routeKey))
+                        : getRelativeLocaleUrl('id', pathWithoutLang)}
+                    class={lang === 'id'
+                        ? 'text-sky-500'
+                        : 'text-slate-400 hover:text-sky-500'}
                 >
                     ID
                 </a>
+
                 <span class="text-slate-300">/</span>
 
-                <a href={getRelativeLocaleUrl('en', pathWithoutLang)}
-                    class={lang === 'en' ? 'text-sky-500' : 'text-slate-400 hover:text-sky-500'}
+                <a
+                    href={routeKey
+                        ? getRelativeLocaleUrl('en', getLocalizedPath('en', routeKey))
+                        : getRelativeLocaleUrl('en', pathWithoutLang)}
+                    class={lang === 'en'
+                        ? 'text-sky-500'
+                        : 'text-slate-400 hover:text-sky-500'}
                 >
                     EN
                 </a>
+
             </div>
 
         </nav>
-
     </div>
+
 </header>
 
 <style>

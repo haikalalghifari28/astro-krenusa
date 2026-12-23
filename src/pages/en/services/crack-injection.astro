@@ -1,0 +1,431 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import '../../../styles/global.css';
+import { Icon } from 'astro-icon/components';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import Navbar from '../../../components/Navbar.astro';
+import Footer from '../../../components/Footer.astro';
+
+// Ganti dengan foto proyek / pekerjaan injeksi crack Krenusa
+import HeroImage from '../../../images/proyek/ruko-kramat-raya/4.webp';
+import Project1 from '../../../images/proyek/lippo-plaza-kupang/1.webp';
+import Project2 from '../../../images/proyek/lippo-plaza-kupang/1.webp';
+import Project3 from '../../../images/proyek/lippo-plaza-kupang/1.webp';
+
+import { getLangFromUrl, usePageTranslations, getLocalizedPath } from '../../../i18n/utils';
+import { injeksiCrack } from '../../../i18n/pages/layanan/injeksi-crack';
+
+const lang = getLangFromUrl(Astro.url);
+const t = usePageTranslations(injeksiCrack, lang);
+
+const WHATSAPP = 'https://wa.me/6287881328833';
+
+const homeHref = getRelativeLocaleUrl(lang, '/');
+const servicesHref = getRelativeLocaleUrl(lang, '/layanan');
+const projectsHref = getRelativeLocaleUrl(lang, getLocalizedPath(lang, 'projects'));
+const relatedHref = getRelativeLocaleUrl(lang, t.related.href);
+
+const projectImages = [Project1, Project2, Project3];
+const projectItems = t.projects.items.map((p: any, i: number) => ({ ...p, image: projectImages[i] }));
+
+// Tiga panel material: warna berbeda agar tidak terasa seperti kartu seragam
+const panelStyles = [
+  { wrap: 'bg-sky-600 text-white', muted: 'text-sky-100', icon: 'text-white', line: 'border-white/25', tag: 'bg-white text-sky-700', check: 'text-sky-200' },
+  { wrap: 'bg-slate-900 text-white', muted: 'text-slate-300', icon: 'text-sky-400', line: 'border-white/15', tag: 'bg-sky-500 text-white', check: 'text-sky-400' },
+  { wrap: 'bg-sky-50 text-slate-900', muted: 'text-slate-600', icon: 'text-sky-600', line: 'border-sky-200', tag: 'bg-sky-600 text-white', check: 'text-sky-600' },
+];
+
+// ---------- Data terstruktur (SEO) ----------
+const pageUrl = Astro.url.href;
+const origin = Astro.url.origin;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: t.schema.serviceName,
+      serviceType: t.schema.serviceType,
+      description: t.meta.description,
+      url: pageUrl,
+      areaServed: { '@type': 'Country', name: 'Indonesia' },
+      provider: {
+        '@type': 'Organization',
+        name: 'PT Kreasi Nusantara Perkasa',
+        url: origin,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Tangerang',
+          addressRegion: 'Banten',
+          addressCountry: 'ID',
+        },
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t.breadcrumb.home, item: new URL(homeHref, origin).href },
+        { '@type': 'ListItem', position: 2, name: t.breadcrumb.services, item: new URL(servicesHref, origin).href },
+        { '@type': 'ListItem', position: 3, name: t.breadcrumb.current, item: pageUrl },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: t.faq.items.map((f: { question: string; answer: string }) => ({
+        '@type': 'Question',
+        name: f.question,
+        acceptedAnswer: { '@type': 'Answer', text: f.answer },
+      })),
+    },
+  ],
+};
+
+const arrow = 'M5 12h14m-6-6 6 6-6 6';
+---
+
+<Layout title={t.meta.title} description={t.meta.description}>
+	<script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+	<Navbar />
+
+<!-- ============ 1. HERO: navy, foto miring di kanan, garis retak ============ -->
+<section class="relative isolate overflow-hidden bg-slate-900 pb-16 pt-28 text-white lg:pb-28 lg:pt-40">
+  <img
+    src={HeroImage.src}
+    width={HeroImage.width}
+    height={HeroImage.height}
+    alt={t.hero.imageAlt}
+    loading="eager"
+    fetchpriority="high"
+    decoding="async"
+    class="absolute inset-0 -z-20 h-full w-full object-cover"
+  />
+
+  <div
+    class="absolute inset-0 -z-10 bg-gradient-to-r from-slate-950/95 via-slate-900/80 to-slate-900/30"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <div class="max-w-3xl">
+      <h1 class="mt-3 text-3xl font-extrabold leading-[1.1] tracking-tight md:text-4xl lg:text-[54px]">
+        <Fragment set:html={t.hero.title} />
+      </h1>
+
+      <p class="mt-6 max-w-xl text-sm leading-relaxed text-slate-200 md:text-lg">
+        {t.hero.subtitle}
+      </p>
+
+      <ul class="mt-7 flex flex-wrap gap-x-7 gap-y-2 text-sm text-white">
+        {t.hero.points.map((p) => (
+          <li class="flex items-center gap-2">
+            <Icon name="heroicons:check-circle" class="h-5 w-5 shrink-0 text-sky-400" />
+            {p}
+          </li>
+        ))}
+      </ul>
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <a
+          href={WHATSAPP}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="group inline-flex items-center justify-between gap-4 rounded-full bg-sky-500 py-1.5 pl-6 pr-1.5 text-sm font-bold text-white transition hover:bg-sky-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:justify-start md:text-base"
+        >
+          {t.hero.ctaLabel}
+
+          <span class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-sky-600">
+            <Icon name="heroicons:arrow-up-right" class="h-5 w-5" />
+          </span>
+        </a>
+
+        <a
+          href={projectsHref}
+          class="inline-flex items-center justify-center rounded-full border-2 border-white/40 px-6 py-2.5 text-sm font-bold text-white transition hover:border-white hover:bg-white/10 md:text-base"
+        >
+          {t.hero.secondaryLabel}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. APA ITU ============ -->
+<section id="apa-itu" class="bg-white py-14 lg:py-24">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
+    <div class="lg:col-span-7">
+      <h2 class="text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.intro.heading}</h2>
+      <div class="mt-6 space-y-5 text-sm leading-relaxed text-slate-600 md:text-lg md:leading-8">
+        {t.intro.paragraphs.map((p) => <p set:html={p} />)}
+      </div>
+    </div>
+
+    <aside class="chamfer self-start bg-sky-600 p-8 text-white lg:col-span-5 lg:p-10">
+      <h3 class="text-lg font-bold md:text-xl">{t.intro.highlightsTitle}</h3>
+      <ul class="mt-6 divide-y divide-white/20 text-sm md:text-base">
+        {t.intro.highlights.map((item) => (
+          <li class="flex items-start gap-3 py-4 first:pt-0 last:pb-0">
+            <Icon name="heroicons:check-circle" class="mt-0.5 h-5 w-5 shrink-0 text-sky-200" />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<!-- ============ 3. PENYEBAB RETAK: kolom bergaris kiri ============ -->
+<section id="penyebab-retak" class="bg-sky-50 py-14 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <header class="max-w-3xl">
+      <h2 class="text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.causes.heading}</h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-lg">{t.causes.subtitle}</p>
+    </header>
+
+    <ul class="mt-12 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:mt-16 lg:grid-cols-3">
+      {t.causes.items.map((item) => (
+        <li class="border-l-4 border-sky-500 pl-5">
+          <Icon name={item.icon} class="h-8 w-8 text-sky-600" />
+          <h3 class="mt-3 text-base font-bold text-slate-900 md:text-xl">{item.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600 md:text-base">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 4. MATERIAL: tiga panel penuh berwarna berbeda ============ -->
+<section id="material-injeksi" class="bg-white">
+  <div class="mx-auto max-w-7xl px-6 pb-10 pt-14 lg:px-12 lg:pb-14 lg:pt-24">
+    <header class="mx-auto max-w-3xl text-center">
+      <h2 class="text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.materials.heading}</h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-lg">{t.materials.subtitle}</p>
+    </header>
+  </div>
+
+  <div class="grid lg:grid-cols-3">
+    {t.materials.items.map((m, i) => {
+      const s = panelStyles[i];
+      return (
+        <article class={`flex flex-col px-6 py-12 sm:px-12 lg:px-10 lg:py-16 xl:px-14 ${s.wrap}`}>
+          <Icon name={m.icon} class={`h-12 w-12 ${s.icon}`} />
+          <span class={`mt-6 inline-block self-start px-3 py-1 text-xs font-bold ${s.tag}`}>{m.tag}</span>
+          <h3 class="mt-4 text-xl font-extrabold md:text-2xl">{m.title}</h3>
+          <p class={`mt-3 text-sm leading-relaxed md:text-base ${s.muted}`}>{m.description}</p>
+
+          <ul class={`mt-6 space-y-2 border-t pt-6 text-sm md:text-base ${s.line}`}>
+            {m.points.map((p) => (
+              <li class="flex items-start gap-2">
+                <Icon name="heroicons:check" class={`mt-1 h-4 w-4 shrink-0 ${s.check}`} />
+                {p}
+              </li>
+            ))}
+          </ul>
+
+          <p class={`mt-auto pt-8 text-sm leading-relaxed ${s.muted}`}>
+            <strong class="font-bold">{t.materials.bestForLabel}:</strong> {m.bestFor}
+          </p>
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<!-- ============ 5. KEUNGGULAN: latar foto, daftar dua kolom ============ -->
+<section id="keunggulan" class="relative isolate overflow-hidden bg-slate-900 py-14 text-white lg:py-24">
+  <img src={Project3.src} width={Project3.width} height={Project3.height} alt="" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover" aria-hidden="true" />
+  <div class="absolute inset-0 -z-10 bg-slate-950/88" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
+    <header class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <span class="block h-1 w-12 bg-sky-400" aria-hidden="true"></span>
+        <h2 class="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight md:text-4xl">{t.benefits.heading}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-300 md:text-base">{t.benefits.subtitle}</p>
+      </div>
+    </header>
+
+    <ul class="grid gap-x-10 sm:grid-cols-2 lg:col-span-8">
+      {t.benefits.items.map((item) => (
+        <li class="border-t border-white/20 py-7">
+          <div class="flex items-center gap-3">
+            <Icon name={item.icon} class="h-7 w-7 text-sky-400" />
+            <h3 class="text-base font-bold md:text-lg">{item.title}</h3>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed text-slate-300 md:text-base">{item.description}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 6. TAHAPAN: baris editorial dengan angka besar ============ -->
+<section id="tahapan-kerja" class="bg-white py-14 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <header class="max-w-3xl">
+      <h2 class="text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.workflow.heading}</h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-lg">{t.workflow.subtitle}</p>
+    </header>
+
+    <ol class="mt-10 lg:mt-14">
+      {t.workflow.steps.map((item) => (
+        <li class="grid items-start gap-2 border-t border-slate-200 py-7 last:border-b md:grid-cols-12 md:gap-8 lg:py-9">
+          <span class="text-5xl font-extrabold leading-none text-sky-500 md:col-span-2 lg:text-6xl">{item.step}</span>
+          <h3 class="text-lg font-bold text-slate-900 md:col-span-4 md:pt-1 md:text-2xl">{item.title}</h3>
+          <p class="text-sm leading-relaxed text-slate-600 md:col-span-6 md:pt-1.5 md:text-base md:leading-7">{item.description}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<!-- ============ 7. PENERAPAN ============ -->
+<section id="penerapan" class="bg-sky-50 py-14 lg:py-24">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
+    <header class="lg:col-span-5">
+      <span class="block h-1 w-12 bg-sky-500" aria-hidden="true"></span>
+      <h2 class="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.applications.heading}</h2>
+      <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-lg">{t.applications.subtitle}</p>
+    </header>
+
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-1 self-center lg:col-span-7">
+      {t.applications.items.map((item) => (
+        <li class="flex items-center gap-3 border-b border-sky-200 py-4 text-sm font-semibold text-slate-900 md:text-lg">
+          <span class="h-2 w-2 shrink-0 bg-sky-500" aria-hidden="true"></span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 8. HUBUNGAN DENGAN PERKUATAN STRUKTUR (tautan internal) ============ -->
+<section id="perkuatan-struktur" class="bg-white py-14 lg:py-20">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <div class="chamfer relative overflow-hidden bg-gradient-to-br from-sky-600 to-sky-700 px-6 py-10 text-white md:px-12 md:py-14 lg:px-16">
+      <div class="relative grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div class="lg:col-span-8">
+          <h2 class="text-xl font-extrabold leading-[1.2] tracking-tight md:text-3xl">{t.related.heading}</h2>
+          <p class="mt-4 max-w-2xl text-sm leading-relaxed text-sky-50 md:text-base md:leading-7">{t.related.description}</p>
+        </div>
+        <div class="lg:col-span-4 lg:flex lg:justify-end">
+          <a
+            href={relatedHref}
+            class="group inline-flex w-full items-center justify-between gap-4 rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-bold text-sky-700 transition hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto md:text-base"
+          >
+            {t.related.buttonLabel}
+            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-sky-600 text-white">
+              <Icon name="heroicons:arrow-up-right" class="h-5 w-5" />
+            </span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. PROYEK: grid asimetris ============ -->
+<section id="proyek" class="bg-sky-50 py-14 lg:py-24">
+  <div class="mx-auto max-w-7xl px-6 lg:px-12">
+    <header class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <h2 class="text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.projects.heading}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-lg">{t.projects.subtitle}</p>
+      </div>
+      <a href={projectsHref} class="group inline-flex items-center gap-3 self-start text-sm font-bold text-sky-700 hover:text-sky-900 md:text-base lg:self-auto">
+        {t.projects.linkLabel}
+        <svg class="h-4 w-4 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d={arrow} />
+        </svg>
+      </a>
+    </header>
+
+    <div class="mt-10 grid gap-4 lg:mt-14 lg:grid-cols-3 lg:grid-rows-2 lg:gap-5">
+      {projectItems.map((item, i) => (
+        <a
+          href={projectsHref}
+          class={`group relative block overflow-hidden bg-sky-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-600 ${i === 0 ? "aspect-[4/3] lg:col-span-2 lg:row-span-2 lg:aspect-auto lg:min-h-[480px]" : "aspect-[4/3]"}`}
+        >
+          <img src={item.image.src} width={item.image.width} height={item.image.height} alt={item.title} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-900/90 via-slate-900/40 to-transparent p-5 pt-20 lg:p-7">
+            <span class="inline-block bg-sky-500 px-3 py-1 text-xs font-bold text-white">{item.tag}</span>
+            <h3 class={`mt-3 font-bold text-white ${i === 0 ? "text-lg md:text-2xl" : "text-base md:text-lg"}`}>{item.title}</h3>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FAQ ============ -->
+<section id="faq" class="bg-white py-14 lg:py-24">
+  <div class="mx-auto grid max-w-7xl gap-10 px-6 lg:grid-cols-12 lg:gap-16 lg:px-12">
+    <header class="lg:col-span-4">
+      <div class="lg:sticky lg:top-28">
+        <span class="block h-1 w-12 bg-sky-500" aria-hidden="true"></span>
+        <h2 class="mt-5 text-2xl font-extrabold leading-[1.15] tracking-tight text-slate-900 md:text-4xl">{t.faq.heading}</h2>
+        <p class="mt-4 text-sm leading-relaxed text-slate-600 md:text-base">{t.faq.subtitle}</p>
+      </div>
+    </header>
+
+    <div class="lg:col-span-8">
+      {t.faq.items.map((item, i) => (
+        <details class="group border-t border-slate-200 last:border-b" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 [&::-webkit-details-marker]:hidden">
+            <h3 class="text-sm font-bold text-slate-900 group-open:text-sky-700 md:text-lg">{item.question}</h3>
+            <span class="flex h-8 w-8 shrink-0 items-center justify-center bg-sky-100 text-sky-700 transition-transform duration-300 group-open:rotate-45" aria-hidden="true">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 5v14M5 12h14" />
+              </svg>
+            </span>
+          </summary>
+          <p class="pb-6 pr-12 text-sm leading-relaxed text-slate-600 md:text-base md:leading-7">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- ============ 11. CTA: latar foto ============ -->
+<section class="relative isolate overflow-hidden bg-slate-900 py-16 text-white lg:py-24">
+  <img src={Project1.src} width={Project1.width} height={Project1.height} alt="" loading="lazy" decoding="async" class="absolute inset-0 -z-20 h-full w-full object-cover" aria-hidden="true" />
+  <div class="absolute inset-0 -z-10 bg-gradient-to-r from-sky-700/95 via-sky-700/85 to-slate-900/80" aria-hidden="true"></div>
+
+  <div class="mx-auto grid max-w-7xl items-center gap-8 px-6 lg:grid-cols-12 lg:gap-12 lg:px-12">
+    <div class="lg:col-span-8">
+      <h2 class="text-2xl font-extrabold leading-[1.15] tracking-tight md:text-4xl">{t.cta.heading}</h2>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-white md:text-lg">
+        <Fragment set:html={t.cta.description} />
+      </p>
+    </div>
+    <div class="lg:col-span-4 lg:flex lg:justify-end">
+      <a
+        href={WHATSAPP}
+        target="_blank"
+        rel="noopener"
+        class="group inline-flex w-full items-center justify-between gap-4 rounded-full bg-white py-1.5 pl-6 pr-1.5 text-sm font-bold text-sky-700 transition hover:bg-sky-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto md:text-base"
+      >
+        {t.cta.buttonLabel}
+        <span class="flex h-10 w-10 items-center justify-center rounded-full bg-sky-600 text-white transition group-hover:scale-105">
+          <Icon name="heroicons:arrow-up-right" class="h-5 w-5" />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+	<Footer />
+</Layout>
+
+<style>
+  .weave {
+    background-image:
+      repeating-linear-gradient(45deg, rgba(56, 189, 248, 0.07) 0 1px, transparent 1px 14px),
+      repeating-linear-gradient(-45deg, rgba(56, 189, 248, 0.07) 0 1px, transparent 1px 14px);
+  }
+  .hero-img {
+    clip-path: polygon(0 0, calc(100% - 48px) 0, 100% 48px, 100% 100%, 0 100%);
+  }
+  .chamfer {
+    clip-path: polygon(0 0, calc(100% - 40px) 0, 100% 40px, 100% 100%, 0 100%);
+  }
+</style>

@@ -108,6 +108,26 @@ import ScarletSerpong2 from "../images/proyek/scarlet-serpong/2.webp";
 import ScarletSerpong3 from "../images/proyek/scarlet-serpong/3.webp";
 import ScarletSerpong4 from "../images/proyek/scarlet-serpong/4.webp";
 import ScarletSerpong5 from "../images/proyek/scarlet-serpong/5.webp";
+import SditBintaro1 from "../images/proyek/sdit-bintaro/1.webp";
+import SditBintaro2 from "../images/proyek/sdit-bintaro/2.webp";
+import SditBintaro3 from "../images/proyek/sdit-bintaro/3.webp";
+import SditBintaro4 from "../images/proyek/sdit-bintaro/4.webp";
+import SditBintaro5 from "../images/proyek/sdit-bintaro/5.webp";
+import SditBintaro6 from "../images/proyek/sdit-bintaro/6.webp";
+import SditBintaro7 from "../images/proyek/sdit-bintaro/7.webp";
+import SditBintaro8 from "../images/proyek/sdit-bintaro/8.webp";
+import SditBintaro9 from "../images/proyek/sdit-bintaro/9.webp";
+import SditBintaro10 from "../images/proyek/sdit-bintaro/10.webp";
+import LegianHotel1 from "../images/proyek/the-legian-hotel/1.webp";
+import LegianHotel2 from "../images/proyek/the-legian-hotel/2.webp";
+import LegianHotel3 from "../images/proyek/the-legian-hotel/3.webp";
+import LegianHotel4 from "../images/proyek/the-legian-hotel/4.webp";
+import LegianHotel5 from "../images/proyek/the-legian-hotel/5.webp";
+import LegianHotel6 from "../images/proyek/the-legian-hotel/6.webp";
+import LegianHotel7 from "../images/proyek/the-legian-hotel/7.webp";
+import LegianHotel8 from "../images/proyek/the-legian-hotel/8.webp";
+import LegianHotel9 from "../images/proyek/the-legian-hotel/9.webp";
+import LegianHotel10 from "../images/proyek/the-legian-hotel/10.webp";
 
 export const projects = [
   {
@@ -413,6 +433,50 @@ export const projects = [
       ScarletSerpong3,
       ScarletSerpong4,
       ScarletSerpong5,
+    ],
+  },
+  {
+    id: 19,
+    slug: "perkuatan-struktur-sdit-bintaro",
+    title: "SDIT Bintaro",
+    description: "Deskripsi...",
+    location: "Tangerang",
+    year: 0,
+    category: "Perkuatan Struktur",
+    cover: SditBintaro1,
+    gallery: [
+      SditBintaro1,
+      SditBintaro2,
+      SditBintaro3,
+      SditBintaro4,
+      SditBintaro5,
+      SditBintaro6,
+      SditBintaro7,
+      SditBintaro8,
+      SditBintaro9,
+      SditBintaro10,
+    ],
+  },
+  {
+    id: 20,
+    slug: "perkuatan-struktur-legian-hotel",
+    title: "The Legian Hotel Bali",
+    description: "Deskripsi...",
+    location: "Bali",
+    year: 2025,
+    category: "Perkuatan Struktur",
+    cover: LegianHotel1,
+    gallery: [
+      LegianHotel1,
+      LegianHotel2,
+      LegianHotel3,
+      LegianHotel4,
+      LegianHotel5,
+      LegianHotel6,
+      LegianHotel7,
+      LegianHotel8,
+      LegianHotel9,
+      LegianHotel10,
     ],
   },
 ];
