@@ -8,6 +8,8 @@ coverAlt: "Structural Consulting Services"
 publishDate: "2026-08-12"
 author: "PT. JOIN TEKNOLOGI Expert Team"
 readingTime: 5
+lang: "en"
+slug: "structural-consulting-services"
 tags:
   [
     "structural consulting services",
@@ -16,7 +18,6 @@ tags:
     "SNI",
     "structural calculation services",
   ]
-lang: "en"
 ---
 
 <div style="text-align: justify;">

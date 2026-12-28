@@ -9,6 +9,7 @@ publishDate: "2026-09-24"
 author: "Expert Team of PT. JOIN TEKNOLOGI"
 readingTime: 6
 lang: "en"
+slug: "structural-audit-method"
 tags:
   [
     "structural audit",

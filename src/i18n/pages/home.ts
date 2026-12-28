@@ -2,10 +2,9 @@ export const home = {
   // Indonesia
   id: {
     meta: {
-      title:
-        "Jasa Konsultan Bangunan & Audit Struktur Terpercaya | PT Kreasi Nusantara Perkasa",
+      title: "Jasa Perkuatan Struktur Bangunan | PT Kreasi Nusantara Perkasa",
       description:
-        "Jasa konsultan bangunan profesional: audit struktur, desain struktur, investigasi geoteknik, dan manajemen konstruksi terpercaya di Indonesia.",
+        "Jasa Perkuatan Struktur Bangunan & Infrastruktur Terpercaya di Indonesia.",
     },
     hero: {
       title:
@@ -248,9 +247,9 @@ export const home = {
   en: {
     meta: {
       title:
-        "Trusted Building Consultancy & Structural Audit Services | PT Kreasi Nusantara Perkasa",
+        "Structural Strengthening Services for Buildings | PT Kreasi Nusantara Perkasa",
       description:
-        "Professional building consultancy services: structural audits, structural design, geotechnical investigations, and trusted construction management in Indonesia.",
+        "Trusted Structural Strengthening Services for Buildings & Infrastructure in Indonesia.",
     },
     hero: {
       title:
