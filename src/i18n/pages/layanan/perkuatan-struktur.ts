@@ -301,9 +301,9 @@ export const perkuatanStruktur = {
         "Sebagian proyek yang telah kami tangani untuk berbagai jenis infrastruktur dan bangunan.",
       linkLabel: "Lihat Semua Proyek",
       items: [
-        { title: "Proyek Retaining Wall", tag: "Geoteknik" },
-        { title: "Proyek Dermaga Kendal", tag: "Infrastruktur" },
-        { title: "Proyek JPO Polda", tag: "Fasilitas Publik" },
+        { title: "Lippo Plaza Kupang", tag: "Gedung" },
+        { title: "Gedung OJK Banjarmasin", tag: "Gedung" },
+        { title: "Dipo Tower Jakarta", tag: "Gedung" },
       ],
     },
     faq: {
@@ -393,7 +393,7 @@ export const perkuatanStruktur = {
         "Building structural strengthening with carbon FRP on concrete elements",
     },
     intro: {
-      heading: "What Is Building <br /> Structural Strengthening?",
+      heading: "What Is Building Structural Strengthening?",
       paragraphs: [
         "Building structural strengthening is an engineering service that increases or restores the capacity of existing structural elements, such as columns, beams, floor slabs, and concrete walls, so the building stays safe under its design loads.",
         "PT Kreasi Nusantara Perkasa uses <strong>FRP (Fiber Reinforced Polymer)</strong> composite materials, especially carbon FRP, bonded to the concrete surface with epoxy adhesive. The method is lightweight, thin, and does not significantly increase element dimensions, making it suitable for buildings that cannot stop operating.",
@@ -668,9 +668,9 @@ export const perkuatanStruktur = {
         "A selection of projects we have handled for various infrastructure and building types.",
       linkLabel: "View All Projects",
       items: [
-        { title: "Retaining Wall Project", tag: "Geotechnical" },
-        { title: "Kendal Jetty Project", tag: "Infrastructure" },
-        { title: "Polda Pedestrian Bridge Project", tag: "Public Facility" },
+        { title: "Lippo Plaza Kupang", tag: "Bulding" },
+        { title: "OJK Banjarmasin Building", tag: "Building" },
+        { title: "Dipo Tower Jakarta", tag: "Building" },
       ],
     },
     faq: {

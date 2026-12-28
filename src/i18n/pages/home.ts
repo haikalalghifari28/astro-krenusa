@@ -139,24 +139,16 @@ export const home = {
         "Pengalaman kami mencakup berbagai proyek konstruksi, investigasi teknis, dan konsultasi yang telah membantu banyak perusahaan dan instansi di Indonesia.",
       projects: [
         {
-          title: "Retaining Wall Jakarta",
-          description:
-            "Terdapat retakan pada struktur Retaining Wall. PT JTI melakukan pengujian UPV Crack untuk mengetahui kedalaman retak pada struktur beton tersebut.",
+          title: "The Legian Hotel Bali",
+          description: "Deskripsi...",
         },
         {
-          title: "Bangunan MTS",
-          description:
-            "Bangunan sudah berumur, dan ingin menambah lantai. PT JTI melakukan Pengujian UPV (Ultrasonic Pulse Velocity) menggunakan metode Non-Destructive Testing (NDT) yang digunakan untuk mengevaluasi mutu dan integritas beton",
+          title: "PT. Huathai Construction Indonesia",
+          description: "Deskripsi...",
         },
         {
-          title: "Dermaga Kendal, Jawa Tengah",
-          description:
-            "PT JTI di tunjuk untuk mengecek struktur dermaga untuk memastikan kelayakan pada dermaga. Item pengujian yang kami lakukan adalah pengujian HAMMER TEST dan Analisis Struktur Dermaga",
-        },
-        {
-          title: "JPO Polda Jakarta",
-          description:
-            "Terjadi pengecekan struktur bangunan berkala setiap 5 tahun sekali. Item pengujian yang digunakan adalah UPV Tes, Hammer Tes, Covermeter Tes dan Levelling verticality",
+          title: "PT. GS Battery Karawang",
+          description: "Deskripsi...",
         },
       ],
       detailLabel: "Lihat Detail",
@@ -392,24 +384,16 @@ export const home = {
         "Our experience covers various construction projects, technical investigations, and consulting that have helped many companies and institutions in Indonesia.",
       projects: [
         {
-          title: "Retaining Wall Jakarta",
-          description:
-            "Cracks were found in the Retaining Wall structure. PT JTI performed UPV Crack testing to determine the depth of the crack in the concrete structure.",
+          title: "The Legian Hotel Bali",
+          description: "Deskripsi...",
         },
         {
-          title: "MTS Building",
-          description:
-            "The building is aging and needs an additional floor. PT JTI performed UPV (Ultrasonic Pulse Velocity) testing using the Non-Destructive Testing (NDT) method to evaluate the quality and integrity of the concrete.",
+          title: "PT. Huathai Construction Indonesia",
+          description: "Deskripsi...",
         },
         {
-          title: "Kendal Pier, Central Java",
-          description:
-            "PT JTI was appointed to inspect the pier structure to ensure its feasibility. The testing items we performed were HAMMER TEST and Pier Structure Analysis.",
-        },
-        {
-          title: "JPO Polda Jakarta",
-          description:
-            "Periodic building structure inspection every 5 years. The testing items used were UPV Test, Hammer Test, Covermeter Test, and verticality leveling.",
+          title: "PT. GS Battery Karawang",
+          description: "Deskripsi...",
         },
       ],
       detailLabel: "View Details",
